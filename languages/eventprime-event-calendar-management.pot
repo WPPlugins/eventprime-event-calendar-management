@@ -1,0 +1,2354 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EventPrime\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-02-18 06:29+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.2.0; wp-5.0.3"
+
+#: includes/templates/venues.php:99
+msgid " No venues found."
+msgstr ""
+
+#: includes/templates/booking_details.php:13
+msgid "**Booking cancelled Successfully. Refund will be issued shortly."
+msgstr ""
+
+#: includes/templates/booking_details.php:16
+msgid "**Booking has been completed."
+msgstr ""
+
+#: includes/templates/booking_details.php:10
+msgid "**Ticket download link will be available after Confirmation."
+msgstr ""
+
+#: includes/templates/booking_details.php:19
+msgid "**We have issued a refund for this booking."
+msgstr ""
+
+#: includes/service/class-em-notification.php:233
+#, php-format
+msgid "A refund of %s%0.2f has been issued to booking #%d for %s"
+msgstr ""
+
+#: includes/templates/user_profile.php:157
+msgid "Account"
+msgstr ""
+
+#: includes/templates/booking_details.php:53
+#: includes/admin/template/event_types.php:33
+msgid "Action"
+msgstr ""
+
+#: includes/admin/template/bookings.php:76
+msgid "Actions"
+msgstr ""
+
+#: includes/service/class-em-extensions.php:99
+msgid "Activate Now"
+msgstr ""
+
+#: includes/service/class-em-event.php:1085
+msgid "Active"
+msgstr ""
+
+#: includes/class-em-post-types.php:156
+msgid "Add Booking"
+msgstr ""
+
+#: includes/class-em-post-types.php:89 includes/admin/template/events.php:112
+msgid "Add Event"
+msgstr ""
+
+#: includes/admin/template/events.php:170
+msgid "Add Event Title"
+msgstr ""
+
+#: includes/service/class-em-event.php:943
+msgid "Add Event Type"
+msgstr ""
+
+#: includes/admin/template/event_types.php:16
+#: includes/admin/template/events.php:17
+#: includes/admin/template/performers.php:15
+#: includes/admin/template/venues.php:18
+msgid "Add New"
+msgstr ""
+
+#: includes/class-em-post-types.php:157
+msgid "Add New Booking"
+msgstr ""
+
+#: includes/class-em-post-types.php:90 includes/admin/class-em-admin.php:48
+#: includes/admin/class-em-admin.php:48
+msgid "Add New Event"
+msgstr ""
+
+#: includes/class-em-post-types.php:189
+msgid "Add New Performer"
+msgstr ""
+
+#: includes/service/class-em-event.php:888
+msgid "Add New Site"
+msgstr ""
+
+#: includes/class-em-post-types.php:125
+msgid "Add New Ticket"
+msgstr ""
+
+#: includes/class-em-post-types.php:188
+msgid "Add Performer"
+msgstr ""
+
+#: includes/class-em-post-types.php:124
+msgid "Add Ticket"
+msgstr ""
+
+#: includes/admin/template/events.php:120
+#: includes/admin/template/events.php:180
+msgid "Add Title"
+msgstr ""
+
+#: includes/templates/user_profile.php:81
+#: includes/templates/user_profile.php:87 includes/templates/event.php:120
+#: includes/templates/event.php:129
+msgid "Add To Calendar"
+msgstr ""
+
+#: includes/admin/template/new_event.php:5
+msgid "Add/Edit Event"
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:6
+msgid "Add/Edit Event Type"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:72
+#: includes/admin/template/dashboard/venue.php:48
+#: includes/admin/template/dashboard/venue.php:102
+msgid "Address"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:84
+#: includes/admin/template/dashboard/venue.php:60
+msgid "Addresses"
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:46
+msgid "Age Group"
+msgstr ""
+
+#: includes/service/class-em-event-type.php:68
+#: includes/admin/template/venue_add.php:78
+#: includes/admin/template/bookings.php:41
+#: includes/admin/template/dashboard/venue.php:54
+msgid "All"
+msgstr ""
+
+#: includes/templates/event.php:231 includes/service/class-em-event-type.php:69
+#: includes/service/class-em-print.php:39
+msgid "All ages but parental guidance"
+msgstr ""
+
+#: includes/admin/template/events.php:134
+#: includes/admin/template/events.php:196
+#: includes/admin/template/dashboard/setting.php:243
+msgid "All Day"
+msgstr ""
+
+#: includes/templates/event.php:104 includes/templates/event.php:105
+msgid "All Day Event"
+msgstr ""
+
+#: includes/admin/template/frontend.php:19
+msgid "All Event Types"
+msgstr ""
+
+#: includes/admin/class-em-admin.php:34 includes/admin/template/frontend.php:12
+msgid "All Events"
+msgstr ""
+
+#: includes/templates/booking.php:89
+msgid "ALL EYES THIS WAY"
+msgstr ""
+
+#: includes/admin/template/frontend.php:26
+msgid "All Performers"
+msgstr ""
+
+#: includes/admin/template/frontend.php:35
+msgid "All Sites/Locations"
+msgstr ""
+
+#: includes/service/class-em-booking.php:45
+msgid "All the seats are booked"
+msgstr ""
+
+#: includes/class-em-ajax.php:900
+msgid "All the seats are booked."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:206
+msgid "Allow Cancellations"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:166
+msgid "Allow Social Sharing"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:211
+msgid ""
+"Allow users to request for booking cancellation from User Profile page. "
+"Seats will be revoked and freed up for selection just after cancellation "
+"request."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:206
+msgid ""
+"Allow users to share events through Google Calendar. Calendar API lets you "
+"display, create and modify Events."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:174
+msgid "Allow visitors to share Events on Facebook and Twitter."
+msgstr ""
+
+#: includes/service/class-em-venue.php:75
+msgid "Alphabetically"
+msgstr ""
+
+#: includes/templates/user_registration.php:65
+msgid "Already have an Account?"
+msgstr ""
+
+#: includes/templates/user_profile.php:236
+msgid "Amount"
+msgstr ""
+
+#: includes/admin/template/booking.php:47
+msgid "Amount Due"
+msgstr ""
+
+#: includes/admin/template/booking.php:43
+msgid "Amount Received"
+msgstr ""
+
+#: includes/admin/template/events.php:62
+msgid "at"
+msgstr ""
+
+#: includes/admin/class-em-admin.php:39
+msgid "Attendee"
+msgstr ""
+
+#: includes/admin/class-em-admin.php:38 includes/admin/template/bookings.php:6
+#: includes/admin/template/dashboard/dashboard.php:104
+msgid "Attendees"
+msgstr ""
+
+#: includes/templates/booking.php:65
+msgid "Available"
+msgstr ""
+
+#: includes/admin/template/booking.php:117
+msgid "Back"
+msgstr ""
+
+#: includes/service/class-em-event.php:1144
+#: includes/templates/event_views/card.php:103
+msgid "Book Now"
+msgstr ""
+
+#: includes/templates/booking.php:66 includes/admin/template/events.php:69
+#: includes/admin/template/events.php:75
+msgid "Booked"
+msgstr ""
+
+#: includes/templates/user_profile.php:238
+msgid "BOOKED ON"
+msgstr ""
+
+#: includes/admin/template/booking.php:39
+msgid "Booked On"
+msgstr ""
+
+#: includes/class-em-post-types.php:155
+msgid "Booking"
+msgstr ""
+
+#: includes/class-em-ajax.php:655 includes/service/class-em-booking.php:103
+msgid "Booking can't be done as no seats are available."
+msgstr ""
+
+#: includes/service/class-em-notification.php:140
+#: includes/service/class-em-notification.php:151
+msgid "Booking Cancellation"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:324
+msgid "Booking Cancellation Email"
+msgstr ""
+
+#: includes/templates/venue.php:204 includes/templates/venue.php:216
+#: includes/templates/event.php:73 includes/templates/event.php:85
+#: includes/templates/single-performer.php:103
+#: includes/templates/single-performer.php:115
+#: includes/service/class-em-event.php:1138
+#: includes/service/class-em-event.php:1148
+#: includes/templates/event_views/card.php:98
+#: includes/templates/event_views/card.php:110
+msgid "Booking Closed"
+msgstr ""
+
+#: includes/service/class-em-notification.php:50
+#: includes/service/class-em-notification.php:56
+msgid "Booking Confirmation"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:300
+msgid "Booking Confirmation Email"
+msgstr ""
+
+#: includes/templates/event.php:166
+msgid "Booking Ends"
+msgstr ""
+
+#: includes/templates/venue.php:202 includes/templates/event.php:71
+#: includes/templates/single-performer.php:101
+#: includes/service/class-em-event.php:1135
+#: includes/templates/event_views/card.php:96
+msgid "Booking Expired"
+msgstr ""
+
+#: includes/service/class-em-booking.php:39
+msgid "Booking expired"
+msgstr ""
+
+#: includes/templates/booking_details.php:25
+#: includes/admin/template/booking.php:11
+#: includes/admin/template/bookings.php:72
+msgid "Booking ID"
+msgstr ""
+
+#: includes/class-em-post-types.php:165
+msgid "Booking Image"
+msgstr ""
+
+#: includes/templates/booking.php:15
+msgid "Booking is closed"
+msgstr ""
+
+#: includes/templates/venue.php:206 includes/templates/event.php:75
+#: includes/templates/single-performer.php:105
+#: includes/service/class-em-event.php:1141
+#: includes/templates/event_views/card.php:100
+msgid "Booking is not started"
+msgstr ""
+
+#: includes/templates/user_profile.php:45
+msgid "Booking is Pending"
+msgstr ""
+
+#: includes/service/class-em-notification.php:98
+#: includes/service/class-em-notification.php:103
+msgid "Booking Pending"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:277
+msgid "Booking Pending Email"
+msgstr ""
+
+#: includes/service/class-em-notification.php:226
+msgid "Booking Refund"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:356
+msgid "Booking Refund Email"
+msgstr ""
+
+#: includes/service/class-em-notification.php:232
+#, php-format
+msgid "Booking Refund on Booking ID# %d"
+msgstr ""
+
+#: includes/templates/event.php:159
+msgid "Booking Starts"
+msgstr ""
+
+#: includes/templates/event.php:182 includes/service/class-em-event.php:1197
+#: includes/service/class-em-event.php:1325
+#: includes/admin/template/bookings.php:53
+msgid "Booking Status"
+msgstr ""
+
+#: includes/class-em-post-types.php:154
+msgid "Bookings"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:111
+msgid "Bookings Page"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:120
+msgid "Bookings Page will navigate to selected page."
+msgstr ""
+
+#: includes/templates/venue.php:209
+#: includes/service/class-em-extensions.php:105
+msgid "Buy Now"
+msgstr ""
+
+#: includes/templates/event.php:78 includes/templates/single-performer.php:108
+msgid "Buy Tickets"
+msgstr ""
+
+#: includes/templates/event.php:406
+msgid "Can hold"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:197
+#: includes/admin/template/new_event.php:77
+#: includes/admin/template/performer_add.php:108
+#: includes/admin/template/event_type_add.php:98
+#: includes/admin/template/dashboard/venue.php:92
+#: includes/admin/template/dashboard/performers.php:87
+#: includes/admin/template/dashboard/setting.php:301
+#: includes/admin/template/dashboard/social.php:30
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-em-post-types.php:239
+#, php-format
+msgid "Cancelled <span class=\"count\">(%s)</span>"
+msgid_plural "Cancelled <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/templates/venue.php:80 includes/templates/venues.php:55
+#: includes/admin/template/dashboard/venue.php:77
+msgid "Capacity"
+msgstr ""
+
+#: includes/admin/template/dashboard/venue.php:82
+msgid "Capacity exceeded than Venue."
+msgstr ""
+
+#: includes/templates/events.php:41
+msgid "Card"
+msgstr ""
+
+#: includes/admin/template/events.php:28
+msgid "Cards"
+msgstr ""
+
+#: includes/templates/booking.php:140 includes/templates/booking.php:157
+msgid "Change"
+msgstr ""
+
+#: includes/templates/user_registration.php:100
+msgid "Click Here"
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:33
+#: includes/admin/template/event_type_add.php:107
+msgid "Color"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:71
+msgid "Color of your Event Type for better identification by users"
+msgstr ""
+
+#: includes/admin/template/event_types.php:32
+msgid "Color Sprite"
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:41
+msgid "Color sprite to identify Event type."
+msgstr ""
+
+#: includes/admin/template/venue_add.php:213
+msgid "Columns"
+msgstr ""
+
+#: includes/class-em-post-types.php:266
+#, php-format
+msgid "Completed <span class=\"count\">(%s)</span>"
+msgid_plural "Completed <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/template/global_settings.php:311
+msgid ""
+"Confirmation email is sent to the user once his/ her payment has been "
+"received and seats reserved."
+msgstr ""
+
+#: includes/templates/user_profile.php:47
+msgid "Congratulations, your booking has been confirmed!"
+msgstr ""
+
+#: includes/templates/venue.php:90
+msgid "Coordinator"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:183
+msgid "Copied to clipboard."
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:182
+msgid "Copy"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:184
+msgid "Could not be copied. Please try manually."
+msgstr ""
+
+#: includes/admin/template/performer_add.php:63
+msgid "Cover Image"
+msgstr ""
+
+#: includes/admin/template/performer_add.php:71
+msgid "Cover image of Performer. Will be displayed on Performer page."
+msgstr ""
+
+#: includes/service/class-em-event-type.php:70
+#: includes/admin/template/event_type_add.php:60
+msgid "Custom Age"
+msgstr ""
+
+#: includes/service/class-em-event.php:1335
+#: includes/admin/template/events.php:82 includes/admin/template/events.php:157
+#: includes/admin/template/events.php:221
+msgid "Dashboard"
+msgstr ""
+
+#: includes/templates/event.php:100
+msgid "Date and Time"
+msgstr ""
+
+#: includes/templates/events.php:42 includes/admin/template/events.php:26
+msgid "Day"
+msgstr ""
+
+#: includes/admin/template/new_event.php:62
+#: includes/admin/template/dashboard/setting.php:147
+#: includes/admin/template/dashboard/setting.php:314
+msgid "Day Ends"
+msgstr ""
+
+#: includes/admin/template/new_event.php:48
+#: includes/admin/template/dashboard/setting.php:133
+#: includes/admin/template/dashboard/setting.php:312
+msgid "Day Starts"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:50
+msgid "Default Pages"
+msgstr ""
+
+#: includes/admin/template/event_types.php:17
+#: includes/admin/template/events.php:19
+#: includes/admin/template/performers.php:16
+#: includes/admin/template/bookings.php:22
+#: includes/admin/template/venues.php:19
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:51
+#: includes/admin/template/performer_add.php:77
+#: includes/admin/template/dashboard/setting.php:78
+msgid "Description"
+msgstr ""
+
+#: includes/templates/user_profile.php:192 includes/templates/venues.php:76
+#: includes/templates/venues.php:76
+msgid "Details"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:67
+msgid ""
+"Details about the Event Site. Will be displayed on Event and Event Site page."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:94
+msgid ""
+"Details about the Event that will be visible to the users on events page."
+msgstr ""
+
+#: includes/templates/user_profile.php:127
+#: includes/templates/user_profile.php:223 includes/templates/venue.php:52
+msgid "Directions"
+msgstr ""
+
+#: includes/templates/booking.php:187
+msgid "Discount"
+msgstr ""
+
+#: includes/admin/template/frontend.php:49
+msgid "Display Individual Event"
+msgstr ""
+
+#: includes/admin/template/frontend.php:72
+msgid "Display Individual Event Site/Location"
+msgstr ""
+
+#: includes/admin/template/frontend.php:58
+msgid "Display Individual Event Type"
+msgstr ""
+
+#: includes/admin/template/frontend.php:65
+msgid "Display Individual Performer"
+msgstr ""
+
+#: includes/admin/template/performer_add.php:97
+msgid "Display on list of performers"
+msgstr ""
+
+#: includes/admin/template/bookings.php:25
+msgid "Displaying For"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:183
+msgid "Displays multiple images of the Event Site as gallery."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:128
+msgid ""
+"Displays multiple images related to the event as gallery view on Event page."
+msgstr ""
+
+#: includes/templates/user_registration.php:102
+msgid "Don't have an account."
+msgstr ""
+
+#: includes/admin/template/booking.php:87
+msgid "Download Booking Details"
+msgstr ""
+
+#: includes/templates/user_profile.php:62 includes/templates/venue.php:151
+#: includes/templates/single-performer.php:25
+#: includes/templates/single-performer.php:54
+#: includes/templates/performer.php:7 includes/templates/venues.php:36
+#: includes/templates/event_views/card.php:17
+msgid "Dummy Image"
+msgstr ""
+
+#: includes/admin/template/events.php:18
+msgid "Duplicate"
+msgstr ""
+
+#: includes/class-em-post-types.php:91 includes/class-em-post-types.php:126
+#: includes/class-em-post-types.php:158 includes/class-em-post-types.php:190
+#: includes/admin/template/performers.php:38
+msgid "Edit"
+msgstr ""
+
+#: includes/class-em-post-types.php:159
+msgid "Edit Booking"
+msgstr ""
+
+#: includes/class-em-post-types.php:92
+msgid "Edit Event"
+msgstr ""
+
+#: includes/class-em-post-types.php:191
+msgid "Edit Performer"
+msgstr ""
+
+#: includes/admin/template/venues.php:61
+msgid "Edit Site"
+msgstr ""
+
+#: includes/class-em-post-types.php:127
+msgid "Edit Ticket"
+msgstr ""
+
+#: includes/templates/user_profile.php:279
+#: includes/templates/user_registration.php:43
+#: includes/admin/template/booking.php:15
+#: includes/admin/template/bookings.php:74
+msgid "Email"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:25
+msgid "Email Notifications"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:288
+msgid ""
+"Email with pending notification is sent to the user when either payment has "
+"not been made, or there is any issue related to it."
+msgstr ""
+
+#: includes/templates/user_registration.php:84
+msgid "Email/Username"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:161
+msgid "Enable Bookings"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:248
+msgid "Enable this option if your event has no specific start & end time."
+msgstr ""
+
+#: includes/admin/template/new_event.php:68
+msgid "End date should be greater than start date"
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:67
+msgid ""
+"Enter Age advisory for this type for example Age should be between 21-28."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:159
+msgid ""
+"Enter Google Map API Key after registering your application for Google Maps."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:190
+msgid "Enter your Facebook API key."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:239
+msgid "Enter your Google Calendar API Key."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:222
+msgid "Enter your Google Calendar Client ID."
+msgstr ""
+
+#: includes/templates/venue.php:67 includes/admin/template/venue_add.php:119
+#: includes/admin/template/dashboard/venue.php:57
+msgid "Established"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:81
+msgid "Establishments"
+msgstr ""
+
+#: includes/class-em-post-types.php:88 includes/admin/template/booking.php:23
+msgid "Event"
+msgstr ""
+
+#: includes/templates/user_profile.php:95 includes/templates/event.php:139
+msgid "Event Added"
+msgstr ""
+
+#: includes/widgets/event_calendar.php:11
+msgid "Event Calendar to show all the events"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:40
+msgid "Event category. Example: Musical Fest, Seminar, Sports etc."
+msgstr ""
+
+#: includes/admin/class-em-admin.php:35
+msgid "Event Dashboard"
+msgstr ""
+
+#: includes/templates/user_profile.php:168
+msgid "Event Date"
+msgstr ""
+
+#: includes/class-em-ajax.php:843
+msgid "Event deleted"
+msgstr ""
+
+#: includes/templates/event.php:273
+msgid "Event Details"
+msgstr ""
+
+#: includes/service/class-em-print.php:186
+msgid "Event does not exist in database."
+msgstr ""
+
+#: includes/admin/template/new_event.php:72
+#: includes/admin/template/dashboard/setting.php:156
+msgid "Event end date and time. Should always be later than the Start Date."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:113
+msgid "Event Gallery"
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:18
+msgid "Event has Performer(s)"
+msgstr ""
+
+#: includes/class-em-post-types.php:98
+msgid "Event Image"
+msgstr ""
+
+#: includes/templates/user_profile.php:167
+#: includes/templates/user_profile.php:235
+msgid "Event Name"
+msgstr ""
+
+#: includes/class-em-ajax.php:349
+msgid "Event name can not be empty."
+msgstr ""
+
+#: includes/templates/event.php:281
+msgid "Event Photos"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:231
+msgid "Event Registration Form"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:36
+#: includes/admin/template/dashboard/setting.php:5
+msgid "Event Settings"
+msgstr ""
+
+#: includes/templates/events.php:103
+#: includes/admin/template/dashboard/venue.php:25
+msgid "Event Site"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:151
+msgid "Event Site coordinator name or contact details."
+msgstr ""
+
+#: includes/em-core-functions.php:525
+msgid "Event Site Manager"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:5
+#: includes/admin/template/dashboard/dashboard.php:46
+msgid "Event Site/Location"
+msgstr ""
+
+#: includes/admin/class-em-admin.php:46 includes/admin/class-em-admin.php:47
+#: includes/admin/class-em-admin.php:47
+msgid "Event Site/Locations"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:84
+msgid "Event Sites"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:93
+msgid "Event Sites & Locations"
+msgstr ""
+
+#: includes/widgets/event_slider.php:9
+msgid "Event Slider to show all the events"
+msgstr ""
+
+#: includes/admin/template/new_event.php:57
+#: includes/admin/template/dashboard/setting.php:142
+msgid "Event start date and time."
+msgstr ""
+
+#: includes/class-em-ajax.php:273
+msgid "Event Start date should be prior to end date."
+msgstr ""
+
+#: includes/service/class-em-event.php:572
+msgid "Event Start date should be prior to Event End date."
+msgstr ""
+
+#: includes/class-em-post-types.php:234
+msgctxt "Event status"
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-em-post-types.php:261
+msgctxt "Event status"
+msgid "Completed"
+msgstr ""
+
+#: includes/class-em-post-types.php:243
+msgctxt "Event status"
+msgid "Pending"
+msgstr ""
+
+#: includes/class-em-post-types.php:252
+msgctxt "Event status"
+msgid "Refunded"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:293
+msgid ""
+"Event status (Expired or Active). Booking is not allowed for expired Events. "
+"System automatically changes status to Expired based on Event dates."
+msgstr ""
+
+#: includes/templates/events.php:62
+#: includes/admin/template/dashboard/setting.php:31
+#: includes/admin/template/dashboard/setting.php:316
+msgid "Event Type"
+msgstr ""
+
+#: includes/em-core-functions.php:524
+msgid "Event Type Manager"
+msgstr ""
+
+#: includes/admin/class-em-admin.php:44
+#: includes/admin/template/dashboard/dashboard.php:83
+msgid "Event Types"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:137
+msgid "Event Types Page"
+msgstr ""
+
+#: includes/admin/template/venues.php:52
+msgid "Event(s)"
+msgstr ""
+
+#. Name of the plugin
+#. Author of the plugin
+#: includes/admin/class-em-admin.php:33 includes/admin/template/frontend.php:8
+msgid "EventPrime"
+msgstr ""
+
+#: includes/widgets/event_slider.php:9
+msgid "EventPrime - Event Slider"
+msgstr ""
+
+#. Description of the plugin
+msgid ""
+"EventPrime is a complete event management system featuring a backend "
+"calendar for event creation, event sites, performers, and many more."
+msgstr ""
+
+#: includes/templates/performer.php:23
+msgid "Events"
+msgstr ""
+
+#: includes/em-core-functions.php:523
+msgid "Events Manager"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:97
+msgid "Events Page"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:106
+msgid "Events Page will navigate to selected page."
+msgstr ""
+
+#: includes/class-em-post-types.php:230
+#, php-format
+msgid "Expired <span class=\"count\">(%s)</span>"
+msgid_plural "Expired <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/template/bookings.php:13
+msgid "Export All"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:38
+msgid "External Integration"
+msgstr ""
+
+#: includes/templates/venue.php:97
+msgid "Facebook"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:182
+msgid "Facebook API Key"
+msgstr ""
+
+#: includes/templates/event.php:257 includes/admin/template/venue_add.php:156
+#: includes/admin/template/dashboard/social.php:17
+msgid "Facebook Page"
+msgstr ""
+
+#: includes/admin/template/dashboard/social.php:25
+msgid ""
+"Facebook page URL for the Event, if available. Eg.:https://www.facebook."
+"com/XYZ/"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:164
+msgid ""
+"Facebook page URL of the Event Site, if available. Eg.:https://www.facebook."
+"com/XYZ/"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:99
+msgid "Feature Image"
+msgstr ""
+
+#: includes/templates/event.php:297
+msgid "FEATURING"
+msgstr ""
+
+#: includes/templates/user_registration.php:30
+msgid "First Name"
+msgstr ""
+
+#: includes/templates/user_registration.php:100
+msgid "Forgot Password?"
+msgstr ""
+
+#: includes/admin/template/new_event.php:53
+#: includes/admin/template/new_event.php:67
+#: includes/admin/template/dashboard/setting.php:138
+#: includes/admin/template/dashboard/setting.php:152
+#: includes/admin/template/dashboard/setting.php:174
+#: includes/admin/template/dashboard/setting.php:187
+msgid "Format should be DD/MM/YYYY"
+msgstr ""
+
+#: includes/dao/class-em-booking.php:134 includes/dao/class-em-booking.php:135
+#: includes/templates/booking_details.php:4
+#: includes/service/class-em-event.php:1129
+#: includes/service/class-em-event.php:1269
+#: includes/service/class-em-print.php:63
+#: includes/service/class-em-print.php:202
+#: includes/templates/event_views/card.php:88
+msgid "Free"
+msgstr ""
+
+#: includes/admin/template/bookings.php:48
+msgid "From"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:87
+#: includes/admin/template/dashboard/venue.php:63
+msgid "Geocodes"
+msgstr ""
+
+#: includes/admin/class-em-admin.php:40
+#: includes/admin/template/global_settings.php:9
+#: includes/admin/template/dashboard/dashboard.php:77
+#: includes/admin/template/dashboard/dashboard.php:124
+msgid "Global Settings"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:389
+msgid "Go to Settings Area"
+msgstr ""
+
+#: includes/templates/user_profile.php:31
+msgid "Go to User Profile Page"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:231
+msgid "Google Calendar API Key"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:214
+msgid "Google Calendar Client ID"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:198
+msgid "Google Calendar Sharing"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:151
+msgid "Google Map API Key"
+msgstr ""
+
+#: includes/service/class-em-performer.php:109
+#: includes/admin/template/dashboard/performers.php:59
+msgid "Group"
+msgstr ""
+
+#: includes/class-em-post-types.php:170
+msgid "Here you can add new bookings."
+msgstr ""
+
+#: includes/class-em-post-types.php:103 includes/class-em-post-types.php:138
+msgid "Here you can add new events."
+msgstr ""
+
+#: includes/class-em-post-types.php:202
+msgid "Here you can add new rerformers."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:196
+msgid "Hide Booking Status"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:263
+msgid "Hide from Events Directory"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:253
+msgid "Hide on Events Calendar Widget"
+msgstr ""
+
+#: includes/admin/template/events.php:21
+msgid "Hide Past Events"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:375
+msgid "Hide Past Events from Events Directory"
+msgstr ""
+
+#: includes/admin/template/performer_add.php:102
+msgid "Hide/Show Performer in Performers directory."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:201
+msgid "Hides booking status from the viewers on Event page."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:258
+msgid "Hides Event from calendar widget."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:268
+msgid "Hides Event from Event's directory."
+msgstr ""
+
+#. URI of the plugin
+#. Author URI of the plugin
+msgid "http://eventprime.net"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:351
+msgid ""
+"In case user requests password reset, admin may initiate it from Booking "
+"Manager Page, triggering this email with new password to the requesting user."
+msgstr ""
+
+#: includes/class-em-ajax.php:354
+msgid "Invalid event dates."
+msgstr ""
+
+#: includes/class-em-ajax.php:248 includes/class-em-ajax.php:254
+msgid "Invalid event ID"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:160
+#: includes/admin/template/dashboard/social.php:21
+msgid "Invalid Facebook URL"
+msgstr ""
+
+#: includes/templates/events.php:53
+msgid "Keyword"
+msgstr ""
+
+#: includes/class-em-post-types.php:87
+msgid "Kikfyre Events"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:108
+msgid ""
+"Large image for the Event. This will be displayed above Description "
+"prominently."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:183
+msgid "Last Booking Date"
+msgstr ""
+
+#: includes/class-em-ajax.php:280 includes/service/class-em-event.php:576
+msgid "Last booking date can not be greater than End date."
+msgstr ""
+
+#: includes/templates/user_registration.php:36
+msgid "Last Name"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:95
+#: includes/admin/template/venue_add.php:100
+msgid "Latitude"
+msgstr ""
+
+#: includes/templates/events.php:40 includes/admin/template/events.php:25
+msgid "List"
+msgstr ""
+
+#: includes/templates/venue.php:157 includes/templates/event.php:450
+#: includes/templates/single-performer.php:63
+#: includes/widgets/event_calendar.php:47
+msgid "Live"
+msgstr ""
+
+#: includes/templates/event.php:197 includes/templates/event.php:354
+msgid "Location"
+msgstr ""
+
+#: includes/service/class-em-venue.php:38
+msgid ""
+"Location field is not active as Google Map API not configured. You can "
+"confiure it from Global Settings"
+msgstr ""
+
+#: includes/templates/user_profile.php:226
+msgid "Locations not available."
+msgstr ""
+
+#: includes/admin/template/venue_add.php:105
+#: includes/admin/template/venue_add.php:110
+msgid "Longitude"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:203
+#: includes/admin/template/performer_add.php:112
+#: includes/admin/template/event_type_add.php:104
+#: includes/admin/template/dashboard/venue.php:98
+#: includes/admin/template/dashboard/setting.php:308
+msgid ""
+"Looks like you missed out filling some required fields (*). You will not be "
+"able to save until all required fields are filled in. Here’s what's missing"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:39
+msgid "Map Integration, Social Sharing..."
+msgstr ""
+
+#: includes/widgets/venue_map.php:9
+msgid "Map to show all the venue locations"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:91
+msgid ""
+"Mark map location for the Event Site. This will be displayed on Event page."
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:73
+msgid "Match"
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:78
+msgid "Match between two performers."
+msgstr ""
+
+#: includes/admin/template/dashboard/venue.php:87
+msgid ""
+"Maximum number of bookings allowed for this Event. Leave blank or 0 for "
+"unlimited bookings."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:272
+msgid "Message to be sent in email when user is registered."
+msgstr ""
+
+#: includes/templates/events.php:44 includes/admin/template/events.php:24
+msgid "Month"
+msgstr ""
+
+#: includes/templates/event.php:222
+msgid "More Information"
+msgstr ""
+
+#: includes/templates/user_profile.php:154
+msgid "My Bookings"
+msgstr ""
+
+#: includes/class-em-ajax.php:935 includes/templates/user_profile.php:278
+#: includes/admin/template/venue_add.php:25
+#: includes/admin/template/venue_add.php:205
+#: includes/admin/template/event_types.php:31
+#: includes/admin/template/new_event.php:20
+#: includes/admin/template/performer_add.php:37
+#: includes/admin/template/performer_add.php:114
+#: includes/admin/template/event_type_add.php:20
+#: includes/admin/template/event_type_add.php:106
+#: includes/admin/template/dashboard/setting.php:18
+#: includes/admin/template/dashboard/setting.php:310
+msgid "Name"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:33
+msgid "Name of the Event Site. Should be unique."
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:47
+msgid "Name of the Performer."
+msgstr ""
+
+#: includes/admin/template/dashboard/venue.php:43
+msgid "Name of the Venue where Event will be hosted."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:57
+msgid "Name of your Event Category.Should be unique."
+msgstr ""
+
+#: includes/admin/template/new_event.php:28
+#: includes/admin/template/dashboard/setting.php:26
+msgid "Name of your Event. Should be unique."
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:28
+msgid "Name the Event type."
+msgstr ""
+
+#: includes/class-em-post-types.php:160
+msgid "New Booking"
+msgstr ""
+
+#: includes/class-em-post-types.php:93
+msgid "New Event"
+msgstr ""
+
+#: includes/admin/template/dashboard/venue.php:35
+#: includes/admin/template/dashboard/venue.php:100
+msgid "New Event Site Name"
+msgstr ""
+
+#: includes/admin/class-em-admin.php:45
+msgid "New Event Type"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:62
+msgid "New Event Type Color"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:47
+msgid "New Event Type Name"
+msgstr ""
+
+#: includes/admin/template/booking.php:93
+msgid "New Note"
+msgstr ""
+
+#: includes/service/class-em-notification.php:179
+msgid "New Password"
+msgstr ""
+
+#: includes/class-em-post-types.php:192 includes/service/class-em-event.php:915
+msgid "New Performer"
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:40
+#: includes/admin/template/dashboard/performers.php:95
+msgid "New Performer Name"
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:97
+msgid "New Performer Slug"
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:52
+#: includes/admin/template/dashboard/performers.php:96
+msgid "New Performer Type"
+msgstr ""
+
+#: includes/class-em-post-types.php:128
+msgid "New Ticket"
+msgstr ""
+
+#: includes/widgets/event_countdown.php:69
+msgid "New Title"
+msgstr ""
+
+#: includes/service/class-em-notification.php:257
+#, php-format
+msgid "New user %s has Registered"
+msgstr ""
+
+#: includes/service/class-em-notification.php:256
+msgid "New User Registered"
+msgstr ""
+
+#: includes/admin/template/bookings.php:91
+msgid "No Attendee Matches your Criteria"
+msgstr ""
+
+#: includes/class-em-post-types.php:163
+msgid "No Booking found"
+msgstr ""
+
+#: includes/class-em-post-types.php:164
+msgid "No Booking found in trash"
+msgstr ""
+
+#: includes/class-em-ajax.php:676
+msgid "No Booking with such ID"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:153
+msgid "No bookings yet."
+msgstr ""
+
+#: includes/templates/event_types.php:35
+msgid "No Event type found"
+msgstr ""
+
+#: includes/class-em-post-types.php:96
+msgid "No Events found"
+msgstr ""
+
+#: includes/class-em-post-types.php:97
+msgid "No Events found in trash"
+msgstr ""
+
+#: includes/templates/event_views/card.php:139
+msgid "No events match your criterion."
+msgstr ""
+
+#: includes/class-em-post-types.php:195
+msgid "No Performer found"
+msgstr ""
+
+#: includes/class-em-post-types.php:196
+msgid "No Performer found in trash"
+msgstr ""
+
+#: includes/templates/user_profile.php:36
+#, php-format
+msgid "No such booking exists for Booking ID #%d"
+msgstr ""
+
+#: includes/class-em-shortcodes.php:137
+msgid "No such Event Type exists"
+msgstr ""
+
+#: includes/class-em-shortcodes.php:74
+msgid "No such performer found"
+msgstr ""
+
+#: includes/class-em-shortcodes.php:107
+msgid "No such site exists."
+msgstr ""
+
+#: includes/class-em-post-types.php:131
+msgid "No Tickets found"
+msgstr ""
+
+#: includes/class-em-post-types.php:132
+msgid "No Tickets found in trash"
+msgstr ""
+
+#: includes/service/class-em-booking.php:355
+msgid "No Transaction Log Available"
+msgstr ""
+
+#: includes/templates/event.php:454
+msgid "No upcoming events at this venue."
+msgstr ""
+
+#: includes/templates/single-performer.php:127
+msgid "No upcoming events found."
+msgstr ""
+
+#: includes/service/class-em-venue.php:74
+msgid "No. of events"
+msgstr ""
+
+#: includes/service/class-em-print.php:82
+msgid "No. of Person(s)"
+msgstr ""
+
+#: includes/admin/template/booking.php:27
+msgid "No. of Persons"
+msgstr ""
+
+#: includes/admin/template/bookings.php:75
+msgid "No. Of Tickets"
+msgstr ""
+
+#: includes/service/class-em-event.php:876
+msgid "None"
+msgstr ""
+
+#: includes/service/class-em-print.php:42
+msgid "Not Specified. Contact organizer for details."
+msgstr ""
+
+#: includes/templates/event.php:246
+msgid "Note"
+msgstr ""
+
+#: includes/templates/booking.php:62
+msgid "Note : Maximum seats allowed per booking - "
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:273
+msgid "Note for Attendees"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:280
+msgid ""
+"Notice for audience on Event page. Can be used for important instructions "
+"related to the event."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:26
+msgid "Notification Contents"
+msgstr ""
+
+#: includes/admin/template/booking.php:55
+msgid "Notifications"
+msgstr ""
+
+#: includes/templates/booking.php:232
+msgid "OK"
+msgstr ""
+
+#: includes/admin/template/events.php:65
+msgid "on"
+msgstr ""
+
+#: includes/templates/booking.php:111
+msgid "Once you are done, click proceed to checkout."
+msgstr ""
+
+#: includes/admin/template/dashboard/venue.php:81
+msgid "Only numeric value allowed"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:146
+msgid "Operator"
+msgstr ""
+
+#: includes/service/class-em-extensions.php:93
+msgid "OPTIONS"
+msgstr ""
+
+#: includes/service/class-em-booking.php:80
+#: includes/service/class-em-booking.php:106
+msgid "Order"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:51
+msgid "Pages with shortcodes"
+msgstr ""
+
+#: includes/service/class-em-print.php:69
+msgid "PAID"
+msgstr ""
+
+#: includes/templates/user_registration.php:90
+msgid "Password"
+msgstr ""
+
+#: includes/service/class-em-user.php:75
+msgid "Password cannot be blank."
+msgstr ""
+
+#: includes/service/class-em-notification.php:186
+#, php-format
+msgid "Password of user %s is Reset."
+msgstr ""
+
+#: includes/class-em-post-types.php:248
+#, php-format
+msgid "Pending <span class=\"count\">(%s)</span>"
+msgid_plural "Pending <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/templates/venue.php:82 includes/templates/event.php:406
+#: includes/templates/venues.php:57
+msgid "People"
+msgstr ""
+
+#: includes/templates/booking.php:61 includes/templates/booking.php:114
+msgid "per seat"
+msgstr ""
+
+#: includes/class-em-post-types.php:187
+msgid "Performer"
+msgstr ""
+
+#: includes/class-em-post-types.php:197
+msgid "Performer Image"
+msgstr ""
+
+#: includes/admin/template/performer_add.php:20
+#: includes/admin/template/performer_add.php:113
+msgid "Performer Type"
+msgstr ""
+
+#: includes/admin/template/performer_add.php:6
+#: includes/admin/template/dashboard/dashboard.php:55
+#: includes/admin/template/dashboard/performers.php:5
+msgid "Performer(s)"
+msgstr ""
+
+#: includes/class-em-post-types.php:186 includes/admin/class-em-admin.php:36
+#: includes/admin/class-em-admin.php:36 includes/admin/class-em-admin.php:43
+#: includes/admin/class-em-admin.php:43
+#: includes/service/class-em-event.php:1192
+#: includes/service/class-em-event.php:1321
+#: includes/admin/template/dashboard/dashboard.php:114
+#: includes/admin/template/dashboard/performers.php:27
+msgid "Performers"
+msgstr ""
+
+#: includes/em-core-functions.php:526
+msgid "Performers Manager"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:71
+msgid "Performers Page"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:78
+msgid "Performers Page will navigate to selected page."
+msgstr ""
+
+#: includes/admin/template/performer_add.php:92
+msgid "Performer’s details."
+msgstr ""
+
+#: includes/admin/template/performer_add.php:58
+msgid ""
+"Performer’s role. Example: Presenter, Stand-up comedian, musician, puppeteer,"
+" singer, etc."
+msgstr ""
+
+#: includes/service/class-em-performer.php:108
+#: includes/admin/template/dashboard/performers.php:56
+msgid "Person"
+msgstr ""
+
+#: includes/admin/template/performer_add.php:45
+msgid ""
+"Person/Group name who is performing at event. Will be visible on Event page."
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:34
+msgid ""
+"Person/Group who will be performing at the Event. You can choose multiple "
+"performers. For additional entries, select “New Performer”."
+msgstr ""
+
+#: includes/templates/user_registration.php:50
+#: includes/admin/template/booking.php:19
+msgid "Phone"
+msgstr ""
+
+#: includes/templates/booking.php:108
+msgid "Please Enter number of tickets you wish to book."
+msgstr ""
+
+#: includes/admin/template/venue_add.php:199
+#: includes/admin/template/event_type_add.php:100
+msgid "Please fill all required fields."
+msgstr ""
+
+#: includes/templates/user_registration.php:102
+msgid "Please Register"
+msgstr ""
+
+#: includes/admin/template/dashboard/performers.php:94
+msgid "Please select a performer."
+msgstr ""
+
+#: includes/templates/booking.php:49 includes/templates/booking.php:107
+msgid "Please Select your seat(s) below"
+msgstr ""
+
+#: includes/class-em-ajax.php:265 includes/service/class-em-event.php:559
+msgid "Please use different Event Type"
+msgstr ""
+
+#: includes/service/class-em-event-type.php:100
+msgid "Please use different name."
+msgstr ""
+
+#: includes/service/class-em-venue.php:196
+#: includes/service/class-em-event.php:551
+msgid "Please use different Venue name"
+msgstr ""
+
+#: includes/templates/booking.php:61 includes/templates/booking.php:114
+msgid "Price"
+msgstr ""
+
+#: includes/templates/booking.php:199 includes/templates/booking.php:204
+msgid "Proceed"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:125
+msgid "Profile Page"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:132
+msgid "Profile Page will navigate to selected page."
+msgstr ""
+
+#: includes/admin/class-em-admin.php:37
+msgid "Publish Shortcodes"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:367
+msgid ""
+"Refund Mail is sent to the user when admin accepts cancellation request and "
+"issues a refund."
+msgstr ""
+
+#: includes/service/class-em-booking.php:268
+msgid "Refund process completed."
+msgstr ""
+
+#: includes/service/class-em-booking.php:262
+#: includes/service/class-em-booking.php:273
+msgid "Refund process could not completed."
+msgstr ""
+
+#: includes/class-em-post-types.php:257
+#, php-format
+msgid "Refunded <span class=\"count\">(%s)</span>"
+msgid_plural "Refunded <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/templates/venue.php:220 includes/templates/event.php:89
+#: includes/templates/single-performer.php:119
+#: includes/service/class-em-event.php:1152
+#: includes/templates/event_views/card.php:114
+msgid "Register Now"
+msgstr ""
+
+#: includes/class-em-ajax.php:936 includes/templates/user_profile.php:280
+msgid "Registered On"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:261
+msgid "Registration Email Body"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:248
+msgid "Registration Email Subject"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:61
+#: includes/admin/template/global_settings.php:62
+msgid "Regular Settings"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:120
+msgid "Remove"
+msgstr ""
+
+#: includes/class-em-post-types.php:167
+msgid "Remove Booking image"
+msgstr ""
+
+#: includes/class-em-post-types.php:100
+msgid "Remove event image"
+msgstr ""
+
+#: includes/class-em-post-types.php:199
+msgid "Remove Performer image"
+msgstr ""
+
+#: includes/class-em-post-types.php:135
+msgid "Remove ticket image"
+msgstr ""
+
+#: includes/admin/template/booking.php:60
+msgid "Resend Booking Confirm Mail"
+msgstr ""
+
+#: includes/admin/template/booking.php:62
+msgid "Resend Booking Pending Mail"
+msgstr ""
+
+#: includes/admin/template/booking.php:61
+msgid "Resend Booking Refund Mail"
+msgstr ""
+
+#: includes/admin/template/booking.php:59
+msgid "Resend Cancellation Mail"
+msgstr ""
+
+#: includes/templates/booking.php:67
+msgid "Reserved"
+msgstr ""
+
+#: includes/templates/events.php:37
+msgid "Reset Filters"
+msgstr ""
+
+#: includes/service/class-em-notification.php:185
+#: includes/admin/template/global_settings.php:340
+msgid "Reset User Password"
+msgstr ""
+
+#: includes/admin/template/performer_add.php:50
+msgid "Role"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:211
+msgid "Rows"
+msgstr ""
+
+#: includes/templates/user_profile.php:166
+msgid "S.No."
+msgstr ""
+
+#: includes/admin/template/venue_add.php:198
+#: includes/admin/template/new_event.php:78
+#: includes/admin/template/global_settings.php:390
+#: includes/admin/template/events.php:158
+#: includes/admin/template/events.php:222
+#: includes/admin/template/performer_add.php:109
+#: includes/admin/template/event_type_add.php:99
+#: includes/admin/template/dashboard/venue.php:93
+#: includes/admin/template/dashboard/performers.php:88
+#: includes/admin/template/dashboard/setting.php:302
+#: includes/admin/template/dashboard/social.php:31
+msgid "Save"
+msgstr ""
+
+#: includes/templates/events.php:117 includes/admin/template/bookings.php:50
+msgid "Search"
+msgstr ""
+
+#: includes/templates/events.php:85
+msgid "Search by Date"
+msgstr ""
+
+#: includes/templates/events.php:94
+msgid "Search by Event Site"
+msgstr ""
+
+#: includes/templates/events.php:61
+msgid "Search by Event Type"
+msgstr ""
+
+#: includes/templates/events.php:51
+msgid "Search by keyword"
+msgstr ""
+
+#: includes/service/class-em-print.php:77
+#: includes/admin/template/booking.php:35
+msgid "Seat No."
+msgstr ""
+
+#: includes/admin/template/venue_add.php:209
+#: includes/admin/template/dashboard/venue.php:104
+msgid "Seating Capacity"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:133
+#: includes/admin/template/venue_add.php:207
+msgid "Seating Type"
+msgstr ""
+
+#: includes/templates/booking_details.php:41
+#: includes/admin/template/venues.php:46
+msgid "Seats"
+msgstr ""
+
+#: includes/service/class-em-venue.php:151
+#: includes/service/class-em-event.php:902
+#: includes/service/class-em-event.php:930
+#: includes/service/class-em-event.php:956
+msgid "Select"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:238
+msgid ""
+"Select a RegistrationMagic form as your event registration form. Please note "
+"that choosing RegistrationMagic form is optional. However, we do recommended "
+"that you make use of its advanced form features to make the event "
+"registration process even better."
+msgstr ""
+
+#: includes/admin/template/events.php:20
+#: includes/admin/template/performers.php:17
+#: includes/admin/template/venues.php:21
+msgid "Select All"
+msgstr ""
+
+#: includes/service/class-em-booking.php:435
+#: includes/widgets/event_countdown.php:90
+msgid "Select Event"
+msgstr ""
+
+#: includes/service/class-em-booking.php:425
+msgid "Select Status"
+msgstr ""
+
+#: includes/admin/template/dashboard/venue.php:30
+msgid "Select the Site. To quickly add a new one, choose \"Add New Site\"."
+msgstr ""
+
+#: includes/templates/booking.php:68
+msgid "Selected"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:317
+msgid "Send Booking Cancellation Mail"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:293
+msgid "Send Booking Confirmation Mail"
+msgstr ""
+
+#: includes/class-em-post-types.php:166
+msgid "Set Booking image"
+msgstr ""
+
+#: includes/class-em-post-types.php:99
+msgid "Set event image"
+msgstr ""
+
+#: includes/class-em-post-types.php:198
+msgid "Set Performer image"
+msgstr ""
+
+#: includes/class-em-post-types.php:134
+msgid "Set ticket image"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:181
+msgid "Shortcode"
+msgstr ""
+
+#: includes/admin/template/frontend.php:8
+msgid "Shortcodes"
+msgstr ""
+
+#: includes/templates/booking.php:46 includes/templates/booking.php:104
+msgid "Show Cart"
+msgstr ""
+
+#: includes/admin/template/dashboard/venue.php:11
+msgid "Site & Location"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:169
+msgid "Site Gallery"
+msgstr ""
+
+#: includes/templates/venue.php:63
+msgid "Site Information"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:38
+#: includes/admin/template/new_event.php:33
+msgid "Slug"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:46
+msgid ""
+"Slug is the user friendly URL for the Venue. Example: /minnesotagrounds,"
+"/sydneyolympicpark, /millersstadium etc."
+msgstr ""
+
+#: includes/admin/template/new_event.php:41
+msgid ""
+"Slug is the user friendly URL of an Event. Example: /popatbrooklyn, "
+"/jazznight,/monstertruckracing etc."
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:70
+#: includes/admin/template/dashboard/social.php:5
+msgid "Social Integration"
+msgstr ""
+
+#: includes/templates/event_views/card.php:78
+msgid "Sold"
+msgstr ""
+
+#: includes/service/class-em-booking.php:74
+#: includes/service/class-em-booking.php:95
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/service/class-em-booking.php:258
+msgid ""
+"Something went wrong. Refund transaction was  unsuccessful. Please try from "
+"merchant interface."
+msgstr ""
+
+#: includes/templates/booking.php:231
+msgid ""
+"Sorry, the time window for checkout has expired. Selected seats have been "
+"released for bookings. You can click here to go back to the Event page and "
+"try booking again."
+msgstr ""
+
+#: includes/admin/template/venues.php:23
+msgid "Sort By"
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:73
+#: includes/admin/template/event_type_add.php:93
+msgid "Special Instructions"
+msgstr ""
+
+#: includes/admin/template/bookings.php:46
+msgid "Specific Period"
+msgstr ""
+
+#: includes/templates/venue.php:77 includes/service/class-em-venue.php:152
+#: includes/admin/template/venues.php:47
+msgid "Standing"
+msgstr ""
+
+#: includes/templates/venues.php:52
+msgid "Standings"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:170
+msgid "Start Booking Date"
+msgstr ""
+
+#: includes/class-em-ajax.php:290 includes/service/class-em-event.php:586
+msgid "Start booking date must be earlier than end booking date."
+msgstr ""
+
+#: includes/class-em-ajax.php:287 includes/service/class-em-event.php:583
+msgid "Start booking date must be earlier than Event Start date."
+msgstr ""
+
+#: includes/class-em-ajax.php:284 includes/service/class-em-event.php:580
+msgid "Start booking date should be earlier than the Last Booking date."
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:194
+msgid "Start Date"
+msgstr ""
+
+#: includes/class-em-ajax.php:357
+msgid "Start date should be prior to End date."
+msgstr ""
+
+#: includes/templates/user_profile.php:237
+#: includes/templates/booking_details.php:47
+#: includes/admin/template/booking.php:51
+#: includes/admin/template/dashboard/dashboard.php:175
+#: includes/admin/template/dashboard/setting.php:285
+msgid "Status"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:256
+msgid "Subject for email that will be sent to the user on registration."
+msgstr ""
+
+#: includes/admin/template/events.php:14
+msgid "Submit Support Ticket"
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:178
+msgid "The date from which booking opens."
+msgstr ""
+
+#: includes/admin/template/dashboard/setting.php:191
+msgid "The date on which booking closes."
+msgstr ""
+
+#: includes/admin/template/venues.php:69
+msgid ""
+"The Event Site you create will appear here as neat looking Event Site Cards. "
+"Presently, you do not have any Event Site created."
+msgstr ""
+
+#: includes/admin/template/event_types.php:50
+msgid ""
+"The Event Types you create will appear here in tabular Format . Presently, "
+"you do not have any event type created."
+msgstr ""
+
+#: includes/admin/template/events.php:91
+msgid ""
+"The Events you create will appear here as neat looking Event Cards. "
+"Presently, you do not have any event scheduled."
+msgstr ""
+
+#: includes/admin/template/performers.php:44
+msgid ""
+"The Performer you create will appear here as neat looking Performer Cards. "
+"Presently, you do not have any performer created."
+msgstr ""
+
+#: includes/templates/event_views/card.php:143
+msgid "There are no Events available right now."
+msgstr ""
+
+#: includes/templates/booking.php:25
+msgid ""
+"This event was created using Seating extension which is not active/installed."
+" Please change venue type to standing and try again."
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:24
+msgid "This is  required field."
+msgstr ""
+
+#: includes/admin/template/venue_add.php:29
+#: includes/admin/template/venue_add.php:42
+#: includes/admin/template/venue_add.php:137
+#: includes/admin/template/new_event.php:24
+#: includes/admin/template/new_event.php:37
+#: includes/admin/template/new_event.php:52
+#: includes/admin/template/new_event.php:66
+#: includes/admin/template/global_settings.php:186
+#: includes/admin/template/global_settings.php:218
+#: includes/admin/template/global_settings.php:235
+#: includes/admin/template/performer_add.php:28
+#: includes/admin/template/performer_add.php:41
+#: includes/admin/template/dashboard/venue.php:39
+#: includes/admin/template/dashboard/performers.php:63
+#: includes/admin/template/dashboard/setting.php:22
+#: includes/admin/template/dashboard/setting.php:35
+#: includes/admin/template/dashboard/setting.php:52
+#: includes/admin/template/dashboard/setting.php:137
+#: includes/admin/template/dashboard/setting.php:151
+#: includes/admin/template/dashboard/setting.php:289
+msgid "This is a required field."
+msgstr ""
+
+#: includes/admin/template/bookings.php:44
+msgid "This Month"
+msgstr ""
+
+#: includes/admin/template/bookings.php:43
+msgid "This Week"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:382
+msgid "This will hide past events from Events Directory page."
+msgstr ""
+
+#: includes/admin/template/bookings.php:45
+msgid "This Year"
+msgstr ""
+
+#: includes/class-em-post-types.php:123
+msgid "Ticket"
+msgstr ""
+
+#: includes/class-em-post-types.php:133
+msgid "Ticket Image"
+msgstr ""
+
+#: includes/class-em-post-types.php:122 includes/templates/booking.php:134
+#: includes/templates/booking_details.php:30
+msgid "Tickets"
+msgstr ""
+
+#: includes/admin/template/bookings.php:40
+msgid "Time"
+msgstr ""
+
+#: includes/admin/template/bookings.php:49
+msgid "To"
+msgstr ""
+
+#: includes/admin/template/bookings.php:42
+msgid "Today"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:15
+msgid "Toggle Event"
+msgstr ""
+
+#: includes/templates/booking.php:191
+msgid "Total Due"
+msgstr ""
+
+#: includes/templates/booking_details.php:35
+msgid "Total Price"
+msgstr ""
+
+#: includes/templates/user_profile.php:156
+msgid "Transactions"
+msgstr ""
+
+#: includes/templates/venue.php:76 includes/templates/venues.php:51
+msgid "Type"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:141
+msgid "Type of seating arrangement- Standing or Seating."
+msgstr ""
+
+#: includes/service/class-em-event.php:1085
+msgid "Unpublished"
+msgstr ""
+
+#: includes/templates/venue.php:127 includes/templates/single-performer.php:43
+#: includes/templates/venues.php:73 includes/widgets/event_calendar.php:35
+msgid "Upcoming Events"
+msgstr ""
+
+#: includes/templates/event.php:436
+msgid "Upcoming Events Here"
+msgstr ""
+
+#: includes/templates/booking.php:45 includes/templates/booking.php:103
+msgid "Update Cart"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:171
+#: includes/admin/template/performer_add.php:65
+#: includes/admin/template/dashboard/setting.php:101
+#: includes/admin/template/dashboard/setting.php:115
+msgid "Upload"
+msgstr ""
+
+#: includes/class-em-post-types.php:168
+msgid "Use as Booking image"
+msgstr ""
+
+#: includes/class-em-post-types.php:101
+msgid "Use as event image"
+msgstr ""
+
+#: includes/class-em-post-types.php:200
+msgid "Use as Performer image"
+msgstr ""
+
+#: includes/class-em-post-types.php:136
+msgid "Use as ticket image"
+msgstr ""
+
+#: includes/service/class-em-notification.php:104
+#, php-format
+msgid "User %s has Booking Pending with Booking ID #%d."
+msgstr ""
+
+#: includes/admin/template/frontend.php:42
+msgid "User Account Area"
+msgstr ""
+
+#: includes/service/class-em-user.php:38
+msgid "User already exists."
+msgstr ""
+
+#: includes/service/class-em-user.php:79
+msgid "User does not exists. Please check your details."
+msgstr ""
+
+#: includes/service/class-em-booking.php:371
+msgid "User information is not available"
+msgstr ""
+
+#: includes/service/class-em-user.php:87
+msgid "User is not active yet."
+msgstr ""
+
+#: includes/class-em-ajax.php:1023
+msgid "User not allowed"
+msgstr ""
+
+#: includes/admin/template/global_settings.php:335
+msgid ""
+"User will receive this message on requesting cancellation for a booking."
+msgstr ""
+
+#: includes/admin/template/bookings.php:73
+msgid "Username"
+msgstr ""
+
+#: includes/service/class-em-user.php:71
+msgid "Username cannot be blank."
+msgstr ""
+
+#: includes/admin/template/event_type_add.php:54
+msgid "Valid age group for the Event. This will be displayed on Event page."
+msgstr ""
+
+#: includes/service/class-em-print.php:197
+msgid "Venue address is not defined."
+msgstr ""
+
+#: includes/templates/venue.php:120
+msgid "Venue description is not available."
+msgstr ""
+
+#: includes/templates/event.php:205 includes/templates/event.php:401
+msgid "Venue details are not available."
+msgstr ""
+
+#: includes/admin/template/global_settings.php:92
+msgid "Venues Page will navigate to selected page."
+msgstr ""
+
+#: includes/admin/template/bookings.php:85
+msgid "View"
+msgstr ""
+
+#: includes/admin/template/dashboard/dashboard.php:159
+msgid "View All"
+msgstr ""
+
+#: includes/templates/events.php:57
+msgid "View and Hide Filter"
+msgstr ""
+
+#: includes/admin/template/events.php:22
+msgid "View As"
+msgstr ""
+
+#: includes/templates/events.php:39
+msgid "View as"
+msgstr ""
+
+#: includes/class-em-post-types.php:161 includes/class-em-post-types.php:162
+msgid "View Booking"
+msgstr ""
+
+#: includes/templates/user_profile.php:66
+msgid "View Details"
+msgstr ""
+
+#: includes/class-em-post-types.php:94 includes/class-em-post-types.php:95
+msgid "View Event"
+msgstr ""
+
+#: includes/class-em-post-types.php:193 includes/class-em-post-types.php:194
+msgid "View Performer"
+msgstr ""
+
+#: includes/class-em-post-types.php:129 includes/class-em-post-types.php:130
+msgid "View Ticket"
+msgstr ""
+
+#: includes/admin/template/event_types.php:43
+msgid "View/Edit"
+msgstr ""
+
+#: includes/templates/event.php:300
+msgid "VS"
+msgstr ""
+
+#: includes/templates/events.php:43 includes/admin/template/events.php:27
+msgid "Week"
+msgstr ""
+
+#: includes/templates/user_profile.php:146
+msgid "Welcome"
+msgstr ""
+
+#: includes/admin/template/venue_add.php:128
+msgid "When the Event Site opened for public."
+msgstr ""
+
+#: includes/service/class-em-user.php:98
+msgid "Wrong Username/Email or Password."
+msgstr ""
+
+#: includes/templates/booking.php:50 includes/templates/booking.php:110
+msgid ""
+"You can only select from available seats. Once you are done, click proceed "
+"to checkout."
+msgstr ""
+
+#: includes/templates/user_registration.php:74
+msgid "You have successfully registered. Please check your email and login."
+msgstr ""
+
+#: includes/templates/user_profile.php:49
+msgid "Your booking has been cancelled!"
+msgstr ""
+
+#: includes/templates/booking.php:127 includes/templates/booking.php:152
+msgid "Your Booking Summary"
+msgstr ""
+
+#: includes/templates/booking.php:177
+msgid ""
+"Your seats are on hold. You will need to checkout within <a><span "
+"id='em_payment_timer'></span></a> minutes to reserve them. Otherwise they "
+"will be released for booking."
+msgstr ""
