@@ -144,6 +144,7 @@ class EventM_Service {
             $event['end']= date('c',$ev->end_date);
             $event['performer']= $ev->performer;
             $event['venue']= $ev->venue;
+            $event['event_type']= $ev->event_type;
             $event['all_day']= $ev->all_day;
             $event['popup']= $this->admin_event_hover_poup($ev);
             if (!empty($ev->event_type)) {
@@ -160,6 +161,28 @@ class EventM_Service {
         }
         $data['venues'][]= array('id'=>0,'name'=>__('Add Site'));
         $data['venues']= array_merge($data['venues'],$venues);
+        if(empty($venues)){
+            $data['venues']= array();
+        }
+        $types = $type_service->get_types();
+        $event_types = array();
+        $colors= array();
+        if(!empty($types)){
+            // Insert default value 
+            $tmp = new stdClass();
+            $tmp->id = 0;
+            $tmp->name = __('Select Event Type', 'eventprime-event-calendar-management');
+            $event_types[] = $tmp;
+            foreach ($types as $type) {
+                $tmp = new stdClass();
+                $tmp->name = $type->name;
+                $tmp->id = $type->id;
+                $colors[$type->id]= $type->color;
+                $event_types[] = $tmp;
+            }
+        }
+        $data['event_types']=$event_types;
+        $data['colors']=$colors;
         wp_send_json_success($data);
     }
 
@@ -379,8 +402,7 @@ class EventM_Service {
         $event->end_date= !empty($end_date) ? em_timestamp($end_date) : '';
         $event->start_booking_date= $event->start_date;
         $event->last_booking_date= $event->end_date;
-        
-        
+        $event->event_type=absint(event_m_get_param('event_type'));
         $venue = absint(event_m_get_param('venue'));
         // Save Venue info
         if (empty($venue)) {

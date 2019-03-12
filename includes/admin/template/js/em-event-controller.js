@@ -474,7 +474,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
     * Add/Edit event popup in calendar view.
     */
     $scope.resetCalendarNewEventPopup= function(){
-       $scope.calendarNewEventPopup= {id:0,title: '',start_date:'',end_date:'',all_day:0,performer:[],venue:0};
+       $scope.calendarNewEventPopup= {id:0,title: '',start_date:'',end_date:'',all_day:0,performer:[],venue:0,event_type:0};
     } 
     
     /************************** Event List page functions *****************/
@@ -563,6 +563,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                 $scope.calendarNewEventPopup.title=event.title;
                                 $scope.calendarNewEventPopup.performer= event.performer;
                                 $scope.calendarNewEventPopup.venue= event.venue;
+                                $scope.calendarNewEventPopup.event_type= event.event_type;
                                 $scope.calendarNewEventPopup.all_day= event.all_day;
                                 $scope.calendarEventDropped();
                             }
@@ -610,6 +611,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                     $scope.calendarNewEventPopup.venue= calEvent.venue;
                                     $scope.calendarNewEventPopup.performers= $scope.data.performers;
                                     $scope.calendarNewEventPopup.venues= $scope.data.venues;
+                                    $scope.calendarNewEventPopup.event_types= $scope.data.event_types;
+                                    $scope.calendarNewEventPopup.event_type=  calEvent.event_type;
                                     $("#em_edit_event_title").html(calEvent.title);
                                     $scope.formErrors=[];
                                     $scope.$apply();
@@ -730,11 +733,19 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                         similarEvents[i].id= ev.id;
                         similarEvents[i].performer= ev.performer;
                         similarEvents[i].venue= ev.venue;
+                        similarEvents[i].event_type= ev.event_type;
+                        if($scope.data.colors.hasOwnProperty(ev.event_type)){
+                            similarEvents[i].bg_color= $scope.data.colors[ev.event_type];
+                            similarEvents[i].backgroundColor="#" + $scope.data.colors[ev.event_type];
+                        }
                         $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
                     }
                     }
                     else 
                     {   // Add new event
+                        if($scope.data.colors.hasOwnProperty(ev.event_type)){
+                            ev.backgroundColor="#" + $scope.data.colors[ev.event_type];
+                        }
                         $scope.calendarObject.fullCalendar( 'renderEvent',ev);
                     }
                 }
@@ -985,6 +996,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         $scope.calendarNewEventPopup.end_date= endDate;
         $scope.calendarNewEventPopup.performers= $scope.data.performers;
         $scope.calendarNewEventPopup.venues= $scope.data.venues;
+        $scope.calendarNewEventPopup.event_types= $scope.data.event_types;
         setTimeout(function(){
             $scope.$apply();
         },500);
@@ -1003,6 +1015,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         $scope.calendarNewEventPopup.end_date= endDate;
         $scope.calendarNewEventPopup.performers= $scope.data.performers;
         $scope.calendarNewEventPopup.venues= $scope.data.venues;
+        $scope.calendarNewEventPopup.event_types= $scope.data.event_types;
         setTimeout(function(){
             $scope.$apply();
         },500);

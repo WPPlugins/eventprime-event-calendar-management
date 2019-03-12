@@ -141,11 +141,18 @@
                             </div>
                         </div>
 
-                        <div class="emrow">
+                        <div class="emrow" ng-if="calendarNewEventPopup.venues.length>0">
                             <div class="eminput">
                                 <select name="venue" ie-select-fix="calendarNewEventPopup.venues"  ng-model="calendarNewEventPopup.venue" ng-options="venue.id as venue.name for venue in calendarNewEventPopup.venues"></select>
                             </div>
                         </div>
+                        
+                        <div class="emrow" ng-if="calendarNewEventPopup.event_types.length>0">
+                            <div class="eminput">
+                                <select name="event_type" ie-select-fix="calendarNewEventPopup.event_types"  ng-model="calendarNewEventPopup.event_type" ng-options="event_type.id as event_type.name for event_type in calendarNewEventPopup.event_types"></select>
+                            </div>
+                        </div>
+                        
                         <div class="form_errors">
                             <ul>
                                 <li class="emfield_error" ng-repeat="error in  formErrors">
@@ -204,12 +211,20 @@
                 </div>
             </div>
 
-            <div class="emrow">
+            <div class="emrow" ng-if="calendarNewEventPopup.venues.length>0">
                 <div class="epinputicon ep-add-location"><i class="material-icons">add_location</i></div>
                 <div class="eminput">
                     <select name="venue" ie-select-fix="calendarNewEventPopup.venues"  ng-model="calendarNewEventPopup.venue" ng-options="venue.id as venue.name for venue in calendarNewEventPopup.venues"></select>
                 </div>
             </div>
+            
+            <div class="emrow" ng-if="calendarNewEventPopup.event_types.length>0">
+                <div class="epinputicon ep-add-location"><i class="material-icons">style</i></div>
+                <div class="eminput">
+                    <select name="event_type" ie-select-fix="calendarNewEventPopup.event_types"  ng-model="calendarNewEventPopup.event_type" ng-options="event_type.id as event_type.name for event_type in calendarNewEventPopup.event_types"></select>
+                </div>
+            </div>
+            
             <div class="form_errors">
                 <ul>
                     <li class="emfield_error" ng-repeat="error in  formErrors">

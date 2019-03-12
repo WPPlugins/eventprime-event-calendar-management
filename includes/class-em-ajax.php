@@ -371,6 +371,7 @@ class EventM_AJAX {
         $cal_event['all_day']= $event->all_day;
         $cal_event['performer']= $event->performer;
         $cal_event['venue']= $event->venue;
+        $cal_event['event_type']= $event->event_type;
         $cal_event['popup']= $this->services['event']->admin_event_hover_poup($event);
         $redirect = admin_url('admin.php?page=em_dashboard&post_id='.$event->id);
         wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect));
