@@ -3,8 +3,8 @@ Contributors: metagauss
 Donate link: http://eventprime.net/
 Tags: event, events, event management, event list, event registration, event booking, event calendar
 Requires at least: 3.5
-Tested up to: 5.0.3
-Stable tag: 1.0.1
+Tested up to: 5.1.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,6 +118,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.0.2 =
+* Minor improvements to event settings and help-texts
+
 = 1.0.1 =
 * Improvements to the Add Event dialog box in dashboard
 
@@ -125,6 +128,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+* Minor improvements to event settings and help-texts
 
 = 1.0.1 =
 * Improvements to the Add Event dialog box in dashboard

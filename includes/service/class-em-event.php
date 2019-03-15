@@ -239,7 +239,7 @@ class EventM_Service {
             $data_specifier = array('%d');
             $forms = RM_DBManager::get('FORMS', $where, $data_specifier, 'results', 0, 99999, '*', $sort_by = 'created_on', $descending = true);
             $form_dropdown_array = array();
-            $form_dropdown_array[0] = "Select Form";
+            $form_dropdown_array[0] = __('Default EventPrime Form','eventprime-event-calendar-management');
             if ($forms)
                 foreach ($forms as $form)
                     $form_dropdown_array[$form->form_id] = $form->form_name;

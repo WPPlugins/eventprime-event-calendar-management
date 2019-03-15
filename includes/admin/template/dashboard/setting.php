@@ -213,19 +213,6 @@
                 </div>
             </div>
             
-            <div class="emrow" ng-show="data.rm_forms.length>0">
-                <div class="emfield">Event Registration Form</div>
-                <div class="eminput">
-                    <select name="rm_form" ng-model="data.post.rm_form" ng-options="key as value for (key, value) in data.rm_forms" convert-to-number></select>
-                    <div class="emfield_error">
-                    </div>
-                </div>
-                <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
-                    Select a RegistrationMagic form as your event registration form. Please note that choosing RegistrationMagic form is optional. However, we do recommended that you make use of its advanced form features to make the event registration process even better.
-                </div>
-            </div>
-            
-            
             <?php $show_rm= is_registration_magic_active(); ?>
             <div class="emrow" ng-show="data.rm_forms && <?php echo absint($show_rm); ?>">
                 <div class="emfield"><?php _e('Event Registration Form','eventprime-event-calendar-management'); ?></div>
@@ -235,7 +222,7 @@
                     </div>
                 </div>
                 <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
-                    <?php _e('Select a RegistrationMagic form as your event registration form. Please note that choosing RegistrationMagic form is optional. However, we do recommended that you make use of its advanced form features to make the event registration process even better.','eventprime-event-calendar-management'); ?>
+                    <?php printf(__("Select a <a target='_blank' href='%s'>RegistrationMagic</a> form as this event's user registration form. Leave the option at ''Default EventPrime Form' if you do not wish to use a <a target='_blank' href='%s'>RegistrationMagic</a> form. On choosing 'Default EventPrime Form',  EventPrime will auto-generate a user registration form for this event.",'eventprime-event-calendar-management'),admin_url('admin.php?page=rm_form_manage'),admin_url('admin.php?page=rm_form_manage')); ?>
                 </div>
             </div>
             
