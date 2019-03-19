@@ -19,6 +19,7 @@
                 <li><button class="em_action_bar_button" ng-click="deletePost()" ng-disabled="selections.length == 0" ><?php _e('Delete', 'eventprime-event-calendar-management'); ?></button></li>
                 <li id="em_select_events"><input type="checkbox" id="em_select_all" ng-model="selectedAll" ng-click="checkAll()" ng-true-value='true'/><label for="em_select_all"><?php _e('Select All', 'eventprime-event-calendar-management'); ?></label></li>
                 <li ng-show="eventView == 'cards'"><input type="checkbox" ng-model="data.hideExpired" ng-click="prepareEventListPage(hideExpired)" ng-true-value="1" id="hide_expired"/><label for="hide_expired"><?php _e('Hide Past Events', 'eventprime-event-calendar-management'); ?></label></li>
+                <li><a target="_blank" href="https://eventprime.net/starter-guide/"><?php _e('Starter Guide','eventprime-event-calendar-management'); ?> <span class="dashicons dashicons-book-alt"></span> </a> </li>
                 <li class="kf-toggle difr"><?php _e('View As', 'eventprime-event-calendar-management'); ?>
                     <select class="kf-dropdown" ng-change="changeEventView()" ng-model="default_view">
                         <option value="month"><?php _e('Month', 'eventprime-event-calendar-management'); ?></option>

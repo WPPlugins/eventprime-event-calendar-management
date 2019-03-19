@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css?family=Droid+Serif|Merriweather|Oswald|Quicksand|Roboto');
 
+.kikfyre { 
+    font-family: 'Roboto', Helvetica, sans-serif; 
+    color: rgb(100,100,100);
+}
 .kikfyre * {
     box-sizing: border-box;
     -moz-box-sizing: border-box;
@@ -10,8 +14,6 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: subpixel-antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color: rgb(100,100,100);
-    font-family: 'Roboto', Helvetica, sans-serif;
     font-size: 12px;
 }
 
@@ -289,6 +291,11 @@ dir-pagination-controls {display: block; float: right;}
 .kikfyre .kf-nav {   
     padding: 0px 0px 0px 20px;
     padding-bottom: 0px;
+}
+
+.kikfyre .kf-nav ul li a span.dashicons  {
+    font-size: 14px;
+    line-height: 18px;
 }
 
 .kikfyre .kf-nav ul li.kf-toggle {  
