@@ -20,7 +20,7 @@ if (event_m_get_param('em_types')) {
     }
 }
 $currency_symbol = em_currency_symbol();
-$view = isset($_GET['events_view']) ? $_GET['events_view'] : 'card';
+$view = isset($_GET['events_view']) ? $_GET['events_view'] : 'month';
 $form_action = !empty($events_page_id) ? get_permalink($events_page_id) : "";
 $form_action = add_query_arg('events_view', $view,$form_action);
 $request_data= $_REQUEST;
