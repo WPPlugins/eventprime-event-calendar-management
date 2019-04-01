@@ -139,7 +139,7 @@ if ($venue->type == 'standings'):
                     $existing_event_ids[] = $event->id;
                     $event_url = add_query_arg("event", $event->id, get_permalink(em_global_settings("events_page")));
                     ?>
-                        <div class="kf-upcoming-event-row em_block dbfl">
+                        <div class="kf-upcoming-event-row em_block dbfl <?php echo empty($event->enable_booking) ? 'em_event_disabled' : ''; ?>">
                             <div class="kf-upcoming-event-thumb em-col-2 difl"> 
                                 <a href="<?php echo get_permalink($event->id); ?>">
                                     <?php

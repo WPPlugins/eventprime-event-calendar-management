@@ -1226,8 +1226,9 @@ class EventM_Service {
             }
                                  
             
-            
-            $popup_html .= '<div class="ep-book-now dbfl">'.$event_arr['link'].'</div>';
+            if(!empty($event->enable_booking)){
+                $popup_html .= '<div class="ep-book-now dbfl">'.$event_arr['link'].'</div>';
+            }
             
             $popup_html .= '</div></div>';
             

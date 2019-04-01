@@ -463,6 +463,8 @@ jQuery(document).ready(function () {
                     .children('img').hide();
         }
     });
+    
+    $(".em_event_disabled .kf_ticket_price,.em_event_disabled .em-cards-footer,.em_event_disabled .kf-upcoming-event-price,.em_event_disabled .kf-upcoming-event-booking").hide();
 });
 
 function event_magic_print(el)

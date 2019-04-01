@@ -9,7 +9,7 @@
         <div class="em_cards">
             <!-- the loop -->
             <?php while ($the_query->have_posts()) : $the_query->the_post(); $event= $service->load_model_from_db(get_the_ID());  ?>
-                <div class="em_card difl <?php if (em_is_event_expired($event->id)) echo 'emcard-expired'; ?>">
+                <div class="em_card difl <?php if (em_is_event_expired($event->id)) echo 'emcard-expired'; ?> <?php echo empty($event->enable_booking) ? 'em_event_disabled' : ''; ?>">
                     <div class="em_event_cover dbfl">
                         <?php if (!empty($event->cover_image_id)): ?>                            
                             <a href="<?php echo add_query_arg("event",$event->id, get_permalink($global_settings->events_page)); ?>"><?php echo get_the_post_thumbnail($event->id,'large'); ?></a>

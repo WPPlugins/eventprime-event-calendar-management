@@ -21,7 +21,7 @@
 ?>
 <div class="emagic">
     <!-- .content-area starts-->
-        <div id="em_primary" class="em_content_area">
+        <div id="em_primary" class="em_content_area <?php echo empty($event_model->enable_booking) ? 'em_event_disabled' : ''; ?>">
             <!-- Cover Image -->
             <?php if(!empty($event_model->cover_image_id)): ?>
                 <div class="em_cover_image dbfl">
