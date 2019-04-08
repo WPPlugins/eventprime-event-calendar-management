@@ -3152,6 +3152,8 @@ Widgets
     background-color: transparent;
     border: 0px;
     outline: 0px;
+    padding: 0px;
+    height: auto;
 }
 
 .emagic .ep-event-filter-search_buttons{   
@@ -3163,6 +3165,8 @@ Widgets
     text-transform: capitalize;
     padding: 12px 24px;
     font-weight: normal;
+    height: auto;
+    line-height: 12px;
 }
 
 .emagic .ep-event-date {
@@ -3177,6 +3181,8 @@ Widgets
     position: relative;
     z-index: 1;
     cursor: pointer;
+    height: auto;
+    padding: 0px;
 }
 
 .emagic .ep-event-serach-venue select {  
@@ -3188,10 +3194,13 @@ Widgets
     border: 0 solid rgba(150,150,150,0.3);
     background-color: rgb(255, 255, 255);
     background: url(../images/ep-arrow-icon.png) right no-repeat;
-    padding-right: 44px;
     outline: 0px;
     background-size: 30px 30px;
     background-position: 98px 0px;
+    height: auto;
+    padding-top: 0px;
+    padding-left: 0px;
+    padding: 0px 44px 0px 0px;
 }
 
 .emagic .ep-event-serach-venue select:after {}
@@ -3270,8 +3279,17 @@ Widgets
     border-radius: 0px;
     border: 0px;
     font-size: 12px;
-    padding: 2px 5px;
+
     line-height: 20px;
+   
+}
+
+#em_calendar .fc-row .fc-content-skeleton .fc-event-container > .fc-day-grid-event .fc-content {
+    position: relative;
+    z-index: 99;
+    background-color: inherit;
+    padding: 2px 5px;
+    text-align:left;
 }
 
 
@@ -3290,6 +3308,7 @@ Widgets
 
 .ep-event-types .ep-event-title {   
     float: left;
+    width: 100%;
 }
 
 .ep-event-types .ep-event-title:after {
@@ -3362,6 +3381,11 @@ Widgets
     background-color: #fff;
     z-index: 9999;
     box-shadow: 0px 1px 10px 1px #ccc;
+    text-align: left;
+}
+
+.emagic .em_event_detail_popup .ep-event-detail-row .ep_event_performers ul  {
+    margin: 0px; padding: 0px;
 }
 
 
