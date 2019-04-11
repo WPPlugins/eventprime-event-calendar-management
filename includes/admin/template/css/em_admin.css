@@ -347,6 +347,7 @@ dir-pagination-controls {display: block; float: right;}
 .kikfyre .emagic-event-cards .kf-card .ep-event-shortcode {
     position: absolute;
     bottom: 52px;
+    left: 0px;
     font-size: 13px;
     font-weight: 600;
     color: #354950;
@@ -752,6 +753,33 @@ td.row_selection_bar {background-color: beige;}
 
 .kikfyre ul.emradio li input[type=radio]:checked:before {background-color: #0087be; height: 10px; width: 10px;}
 
+.kikfyre .ep-performer-shortcode {
+    font-size: 13px;
+    font-weight: 600;
+    color: #354950;
+    text-transform: uppercase;
+}
+
+.kikfyre .ep-edit-performer {   
+    margin: 15px 0px;
+}
+
+.kikfyre .ep-edit-performer a {
+    color: #fff;
+    text-align: center;
+    border-color: #0087be;
+    border-style: solid;
+    border-width: 1px 1px 2px;
+    cursor: pointer;
+    margin: 0;
+    outline: 0;
+    box-sizing: border-box;
+    border-radius: 4px;
+    padding: 8px 24px;
+    line-height: 18px;
+    background: #00aadc;
+    font-size: 13px;
+}
 /*
 ===============================
 |                               |
@@ -2075,7 +2103,7 @@ img.ep-grid-icon {
 
 .ep-frontend .ep-sc-block .ep-sc-block-row.ep-scdesc { 
     font-size: 12px;
-    padding: 10px;
+    padding: 10px 0px;;
 }
 
 /*----Modal----*/

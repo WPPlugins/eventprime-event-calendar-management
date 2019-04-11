@@ -33,9 +33,10 @@
             <div class="em_venue_name kf_performer_descp kf-wrap dbfl">
                 {{post.short_description}}  
             </div>
-            [em_performer id={{post.id}}]   
+               
+               <div class="ep-performer-shortcode dbfl">[em_performer id={{post.id}}]  </div> 
            
-                <div class="kf-card-info"><a ng-href="<?php echo admin_url('/admin.php?page=em_performers&tab=add'); ?>&post_id={{post.id}}"><?php _e('Edit','eventprime-event-calendar-management'); ?></a></div>
+                <div class="kf-card-info ep-edit-performer dbfl"><a ng-href="<?php echo admin_url('/admin.php?page=em_performers&tab=add'); ?>&post_id={{post.id}}"><?php _e('Edit','eventprime-event-calendar-management'); ?></a></div>
 
             </div>
         </div>
