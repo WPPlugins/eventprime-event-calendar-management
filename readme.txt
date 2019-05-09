@@ -3,8 +3,8 @@ Contributors: metagauss
 Donate link: http://eventprime.net/
 Tags: event, events, event management, event list, event registration, event booking, event calendar
 Requires at least: 3.5
-Tested up to: 5.1.1
-Stable tag: 1.0.8
+Tested up to: 5.2
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,24 +12,24 @@ EventPrime is an easy to use, beginner-friendly WordPress Event Calendar Managem
 
 == Description ==
 
-EventPrime is an easy to use, beginner-friendly WordPress Event Calendar Management plugin which empowers you with the ability to create events directly within the Events Calendar 📅 from the WordPress Dashboard. It also allows you to assign specific Event Types, Performer(s), and Event Site(s) to your events. In addition, you can choose to enable or disable Bookings 🎫 for individual events.
+EventPrime is an easy to use, beginner-friendly WordPress Event Calendar Management plugin which empowers you with the ability to create events directly within the Events Calendar 📅 from the WordPress Dashboard. With this versatile event plugin, you can assign specific Event Types, Performer(s), and Event Site(s) to your events. You can create free, as well as paid events by enabling Bookings 🎫 from the event dashboard.
 
->EventPrime is the newest plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provide WordPress users the same level of control over event calendar management that RegistrationMagic provides over user registration management. We are eager to get as much feedback from you as possible on our new plugin. Give it a go and let us know how we did.
+>EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provide WordPress users the same level of control over event management that RegistrationMagic provides over user registration management. We are eager to get as much feedback from you as possible on our new event booking plugin. Give it a go and let us know how we did.
  
 >Cheers, EventPrime Team
 
-With EventPrime, you can now create an event list in WordPress just the way you always wanted. No more discord between what you create from the Dashboard and what is visible on the front-end. The Event Calendar on the front-end will appear exactly the way you configure it from the Dashboard. Event management in WordPress is now as easy as it can be.
+With EventPrime, you now have an event management system to create your own event list just the way you always wanted. No more discord between what you create from the Dashboard and what is visible on the front-end. The Event Calendar on the front-end will appear exactly the way you configure it from the Dashboard. Event management in WordPress is now as easy as it can be.
 
-EventPrime Events support single day events, multi-day events, event galleries, event feature image, event registration, event list and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this plugin.
+EventPrime is an event plugin that supports single day events, multi-day events, event galleries, event feature image, event registration, event list and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
 
 == EventPrime Dashboard ==
 
-= Events Manager =
+= Event Manager =
 
 * Create/Edit Events directly on the Events Calendar.
 * Set Event Date, Event Site, and Performer(s) from the Add Event pop-up.
 * Event Cards with at-the-glance information.
-* Access Event Dashboard for all settings associated with an Event.
+* Access Event Dashboard for complete event manager toolkit where you'll find all settings associated with an event.
 * Change view of the Calendar to Monthly, Weekly, or Daily for better event visiblity.
 * Drag & drop Event on the Calendar from one date/time to another for a quick change in the Event's timing.
 * Enable or disable event registration for attendees.
@@ -68,16 +68,27 @@ EventPrime also allows you to create individual entity pages using shortcodes wi
 
 = User Account Area =
 
-The Directory and Single entity pages are for displaying Events and related entities. For a user to see his/her own acticity with events, EventPrime offers a full-fledged User Account Area on the front-end. With this page, users can login and manage their event booking. Users can can also cancel their event booking and find directions to an Event Site.
+The Directory and Single entity pages are for displaying Events and related entities. For a user to see his/her own activity with events, EventPrime offers a full-fledged User Account Area on the front-end. With this page, users can login and manage their event booking. Users can also cancel their event booking and find directions to an Event Site.
 
 == Widgets ==
 
 EventPrime offers you 4 highly useful widgets to setup anywhere on your site. These are:
 
-* Event Countdown - This is a reverse countdown to an upcoming event which you can select from the Widget settings. The countdown displays the Days, Hours, Minutes and Seconds left till the event goes live.
-* Events Slider - This widget is a slidehow of the Featured Images from various Events on your site. Clicking on a Feature Image from the slidehow will lead to that Event's individual page.
-* Events Calendar - A smaller view of the Events Calendar that lists upcoming events underneath it.
+* Countdown Event Widget- This is a reverse countdown to upcoming events which you can select from the Widget settings. The upcoming events countdown displays the Days, Hours, Minutes and Seconds left till the event goes live.
+* Slider Event Widget - This widget is a slidehow of the Featured Images from various Events on your site. Clicking on a Feature Image from the slidehow will lead to that Event's individual page.
+* Calendar Event Widget - A smaller view of the Events Calendar that lists upcoming events underneath it.
 * Event Site Map - This widget contains Google Map with markers of all Event Sites & Locations.
+
+== What's Next? ==
+
+EventPrime is in active development with a lot of features planned ahead. Here's a quick glimpse of what we have in queue for the future...
+
+* Recurring Events - One of the primary uses of an event planner system is to plan a series of events, that recur at specific intervals, well in advance. EventPrime team understands this and is working on introducing recurring events to its event planner toolset soon.
+* Multiple Payment Gateways - It is always important for an event organiser to accept event booking payments with their choice of payment gateway. EventPrime event booking plugin is going to make it easier for event organiser by adding more payment gateways. In addition to the existing payment gateway support with PayPal.
+* Event Tickets - When using an event booking plugin, an event organizer would prefer to use event tickets as a way to welcome in only authorized attendees to an event. Offering event tickets with bookings is something the EventPrime team is working on diligently as well.
+* Import/Export Events - No event organiser or event planner tool can work standalone. That is why EventPrime team is going to add Import/Export events feature to work with other popular event management tools.
+* More Event List Widgets - We plan to add more widgets to our event list plugin. Widgets such as Featured Events, Recommended Events, Most Popular Events etc. Our aim with these widgets is to propel EventPrime to become the best event list plugin for WordPress.
+* Save Events - Event attendees find it easier when they are able to save preferred events to their user accounts for future reference. The EventPrime event list plugin will soon give this power to such event attendees.
 
 == Installation ==
 
@@ -119,6 +130,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.0.9 =
+* Fixed front-end compatibility issues with other plugins
+
 = 1.0.8 =
 * Minor design enhancement to Event Site card in Dashboard
 
@@ -147,6 +161,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.0.9 =
+* Fixed front-end compatibility issues with other plugins
 
 = 1.0.8 =
 * Minor design enhancement to Event Site card in Dashboard

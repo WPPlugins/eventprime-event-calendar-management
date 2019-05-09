@@ -6,6 +6,7 @@ class EventM_Do_Actions {
         add_action('event_magic_booking_confirmed',array($this,'booking_confirmed'),10,1);
         add_action('event_magic_booking_cancelled',array($this,'booking_cancelled'),10,1);
         add_action('wp_head',array($this,'twitter_meta'));
+        add_filter('tribe_events_rewrite_rules_custom',array($this,'tribe_events_rewrite_rules_custom'),10,3);
     }
     
     public function after_seat_booked($booking){
@@ -66,6 +67,23 @@ class EventM_Do_Actions {
         echo '<meta property="og:image" content="'.$image.'" />';
         echo '<meta property="og:type" content="article"/>';
         echo '<meta property="fb:app_id" content="'.$options->fb_api_key.'">';
+    }
+    
+    /*
+     * Removes rewrite rule for "/events" page. 
+     */
+    public function tribe_events_rewrite_rules_custom($rules, $obj, $wp_rewrite){
+        $found = false;
+        foreach ($rules as $rule => $rewrite ) {
+            if (preg_match( '/\?:events\)/', $rule ) ) {
+              unset( $rules[$rule] );
+              $found= true;
+            }
+        }
+        if($found){
+            add_filter('show_admin_bar', '__return_false');
+        }
+        return $rules;
     }
 }
 
