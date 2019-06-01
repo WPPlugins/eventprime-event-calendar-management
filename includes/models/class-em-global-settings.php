@@ -26,4 +26,10 @@ class EventM_Global_Settings_Model extends EventM_Array_Model
     public $currency = 'USD';
     public $hide_expired_from_admin = 0;
     public $event_types;
+    public $paypal_processor=0;
+    public $payment_test_mode=0;
+    public $paypal_email='';
+    public $paypal_api_username='';
+    public $paypal_api_password='';
+    public $paypal_api_sig='';
 }

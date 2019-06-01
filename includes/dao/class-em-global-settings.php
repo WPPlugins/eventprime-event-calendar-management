@@ -17,13 +17,13 @@ class EventM_Global_Settings_DAO
     public function get() { 
         $options= get_option(EM_GLOBAL_SETTINGS);
         $settings= new EventM_Global_Settings_Model();
-        $settings= apply_filters('event_magic_gs_get_model',$settings,$options);
         foreach ($options as $key=>$val) {
             $key= str_replace('em_','',$key);
             if (property_exists($settings, $key)) {
                $settings->{$key}= maybe_unserialize($val);
             }
         }
+        $settings= apply_filters('event_magic_gs_get_model',$settings,$options);
         return $settings;
     }
 }

@@ -68,6 +68,8 @@ class EventM_Setting_Service {
         $model->profile_page= absint($model->profile_page);
         $model->venues_page= absint($model->venues_page);
         $model->booking_page= absint($model->booking_page);
+        $model->paypal_processor= absint($model->paypal_processor);
+        $model->payment_test_mode= absint($model->payment_test_mode);
         return $model;
     }
     
@@ -79,6 +81,12 @@ class EventM_Setting_Service {
         $model->profile_page= absint($model->profile_page);
         $model->venues_page= absint($model->venues_page);
         $model->booking_page= absint($model->booking_page);
+        $model->paypal_processor= empty($model->paypal_processor) ? 0 : 1;
+        $model->payment_test_mode= empty($model->payment_test_mode) ? 0 : 1;
+        $model->paypal_email=  sanitize_email($model->paypal_email);
+        $model->paypal_api_username= sanitize_text_field($model->paypal_api_username);
+        $model->paypal_api_password= sanitize_text_field($model->paypal_api_password);
+        $model->paypal_api_sig= sanitize_text_field($model->paypal_api_sig);
         return $model;
     }
     

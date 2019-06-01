@@ -1,6 +1,5 @@
 <?php
-
-/* 
+/*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
@@ -8,84 +7,68 @@
 
 $extension_service = new EventM_Extensions();
 ?>
-
-<div class="kikfyre kf-full-width ">
-    <div class="kf-scblock dbfl ">
-        <div class="kf-scblock kf-scpagetitle dbfl"> <b>Event Kikfyre</b> <span class="kf-brand-color">Extensions</span> </div>
-        <div class="kf-ext-list" id="the-list">
-            <div class="plugin-card kf-ext-card">
-                <div class="plugin-card-top">
-                    <div class="name column-name">
-                        <h3>
-                            <a href="http://kikfyre.com/" class=" open-plugin-details-modal" target="_blank">
-                               STRIPE PAYMENTS
-            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>stripe-logo-ext.png" > 
-                                
-                            </a>
-                        </h3> </div>
-                    <div class="action-links">
-                        <ul class="plugin-action-buttons ">
-                            
-                            <?php $extension_service->kf_get_extension_button('STRIPE');?> 
-                               
-                        </ul>
-                    </div>
-                    <div class="desc column-description">
-                        <p>Start accepting credit cards on your site for Group memberships and registrations by integrating popular Stripe payment gateway.</p>
-                        <p class="authors"> <cite>By <a target="_blank" href="http://kikfyre.com">KikFyre</a></cite></p>
-                    </div>
+<div class="eventprime ep-full-width">
+    <div class="ep-expage-title"> <b>EventPrime</b> <span>Extensions</span> </div>
+    <div class="ep-ext-list">
+        <div class="plugin-card ep-ext-card">
+            <div class="plugin-card-top">
+                <div class="name column-name">
+                    <h3>
+                        <a href="https://eventprime.net/extensions/live-seating/" class=" open-plugin-details-modal" target="_blank">
+                            Live Seating
+                            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>seating-integration-icon.png" > 
+                        </a>
+                    </h3> </div>
+                <div class="action-links">
+                    <ul class="plugin-action-buttons">
+                        <li> <a class="install-now button ep-install-now-btn" href="https://eventprime.net/extensions/live-seating/" target="_blank">MORE INFO</a> </li>
+                    </ul>
+                </div>
+                <div class="desc column-description">
+                    <p class="ep-col-desc">Add live seat selection on your events and provide seat based tickets to your event attendees. Set a seating arrangement for all your Event Sites with specific rows, columns, and walking aisles using EventPrime's very own Event Site Seating Builder.</p>
+                    <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
                 </div>
             </div>
-                <div class="plugin-card kf-ext-card">
-                <div class="plugin-card-top">
-                    <div class="name column-name">
-                        <h3>
-                            <a href="http://kikfyre.com/" class=" open-plugin-details-modal" target="_blank">
-                            AUTHORIZE.NET PAYMENTS
-            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>authnet-payment-logo.png" > 
-                                
-                            </a>
-                        </h3> </div>
-                    <div class="action-links">
-                        <ul class="plugin-action-buttons ">
-
-                            <li>
-                                <a class="install-now button kf-install-now-btn" href="#">Coming Soon</a>
-                            </li>
-
-                        </ul>
-                    </div>
-                    <div class="desc column-description">
-                        <p>Start accepting credit cards on your site for Group memberships and registrations by integrating popular  Authorize.Net gateway.</p>
-                        <p class="authors"> <cite>By <a target="_blank" href="http://kikfyre.com">KikFyre</a></cite></p>
-                    </div>
+        </div>
+        <div class="plugin-card ep-ext-card">
+            <div class="plugin-card-top">
+                <div class="name column-name">
+                    <h3>
+                        <a href="https://eventprime.net/extensions/event-analytics/" class=" open-plugin-details-modal" target="_blank">
+                            Event Analytics
+                            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>ep-analytics-icon.png" > 
+                        </a>
+                    </h3> </div>
+                <div class="action-links">
+                    <ul class="plugin-action-buttons">
+                        <li> <a class="install-now button ep-install-now-btn" href="https://eventprime.net/extensions/event-analytics/" target="_blank">MORE INFO</a> </li>
+                    </ul>
+                </div>
+                <div class="desc column-description">
+                    <p class="ep-col-desc">Stay updated on all the Revenue and Bookings coming your way through EventPrime. The Event Analytics extension empowers you with data and graphs that you need to know how much your events are connecting with their audience.</p>
+                    <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
                 </div>
             </div>
-                 <div class="plugin-card kf-ext-card">
-                <div class="plugin-card-top">
-                    <div class="name column-name">
-                        <h3>
-                            <a href="http://kikfyre.com/" class=" open-plugin-details-modal" target="_blank">
-                                     OFFLINE PAYMENTS
-            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>offline-payment.png" > 
-                                
-                            </a>
-                        </h3> </div>
-                    <div class="action-links">
-                        <ul class="plugin-action-buttons ">
-
-                          <?php $extension_service->kf_get_extension_button('OFFLINE_PAYMENT');?> 
-
-                        </ul>
-                    </div>
-                    <div class="desc column-description">
-                        <p>Collect payments offline and manually update booking status within Event Kikfyre's dashboard.</p>
-                        <p class="authors"> <cite>By <a target="_blank" href="http://kikfyre.com">KikFyre</a></cite></p>
-                    </div>
+        </div>
+        <div class="plugin-card ep-ext-card">
+            <div class="plugin-card-top">
+                <div class="name column-name">
+                    <h3>
+                        <a href="https://eventprime.net/extensions/event-sponsors/" class=" open-plugin-details-modal" target="_blank">
+                            Event Sponsors
+                            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>ep-sponser-icon.png" > 
+                        </a>
+                    </h3> </div>
+                <div class="action-links">
+                    <ul class="plugin-action-buttons">
+                        <li> <a class="install-now button ep-install-now-btn" href="https://eventprime.net/extensions/event-sponsors/" target="_blank">MORE INFO</a> </li>
+                    </ul>
+                </div>
+                <div class="desc column-description">
+                    <p class="ep-col-desc">Add Sponsor(s) to your events. Upload Sponsor logos and they will appear on the event page alongside all other details of the event.</p>
+                    <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
                 </div>
             </div>
-            
         </div>
     </div>
 </div>
-

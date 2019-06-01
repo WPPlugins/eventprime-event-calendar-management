@@ -311,6 +311,7 @@ class EventM_Service {
         $event->hide_event_from_events= absint(event_m_get_param('hide_event_from_events'));
         $event->audience_notice= wp_kses_post(stripslashes(event_m_get_param('audience_notice')));
         $event->status= event_m_get_param('status');
+        $event->ticket_price= (float) event_m_get_param('ticket_price');
         $event_id = $this->dao->save($event);
         return $event_id;
     }
@@ -1056,12 +1057,10 @@ class EventM_Service {
         $model->seating_capacity= absint($model->seating_capacity);
         $model->ticket_price= (float) $model->ticket_price;
         $model->all_day= absint($model->all_day);
-        
         // Checking for Seating extension for ticket prices
         $em= event_magic_instance(); 
         if(!in_array('seating',$em->extensions) || empty($model->en_ticket)){
             $model->max_tickets_per_person=0;
-            $model->ticket_price=0;
         }
         $model= apply_filters('event_magic_format_model_from_db',$model);
         return $model;

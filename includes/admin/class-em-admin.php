@@ -38,16 +38,14 @@ class EventM_Admin {
         add_submenu_page("event_magic", __('Attendees', 'eventprime-event-calendar-management'), __('Attendees', 'eventprime-event-calendar-management'), "manage_options", "em_bookings", array($this, 'bookings'));
         add_submenu_page("", __('Attendee', 'eventprime-event-calendar-management'), __('Attendee', 'eventprime-event-calendar-management'), "manage_options", "em_booking_add", array($this, 'bookings'));
         add_submenu_page("event_magic", __('Global Settings', 'eventprime-event-calendar-management'), __('Global Settings', 'eventprime-event-calendar-management'), "manage_options", "em_global_settings", array($this, 'global_settings'));
-        //add_submenu_page("event_magic", 'Extensions', 'Extensions', "manage_options", "em_extensions", array($this, 'extensions'));
-        do_action('event_magic_admin_menus', $this);
         add_submenu_page("", __('Performers', 'eventprime-event-calendar-management'), __('Performers', 'eventprime-event-calendar-management'), "manage_options", "em_performers", array($this, 'performers'));
         add_submenu_page("", __('Event Types', 'eventprime-event-calendar-management'), __('Event Types', 'eventprime-event-calendar-management'), "manage_options", "em_event_types", array($this, 'event_types'));
         add_submenu_page("", __('New Event Type', 'eventprime-event-calendar-management'), __('New Event Type', 'eventprime-event-calendar-management'), "manage_options", "em_event_type_add", array($this, 'event_types'));
         add_submenu_page("", __('Event Site/Locations', 'eventprime-event-calendar-management'), __('Event Site/Locations', 'eventprime-event-calendar-management'), "manage_options", "em_venues", array($this, 'venues'));
         add_submenu_page("", __('Event Site/Locations', 'eventprime-event-calendar-management'), __('Event Site/Locations', 'eventprime-event-calendar-management'), "manage_options", "em_venue_add", array($this, 'venues'));
         add_submenu_page("", __('Add New Event', 'eventprime-event-calendar-management'), __('Add New Event', 'eventprime-event-calendar-management'), "manage_options", "em_new_event", array($this, 'events'));
-        
         do_action('event_magic_menus');
+        add_submenu_page("event_magic", __('Extensions', 'eventprime-event-calendar-management'), __('Extensions', 'eventprime-event-calendar-management'), "manage_options", "em_extensions", array($this, 'extensions'));
     }
 
 

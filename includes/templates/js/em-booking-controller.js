@@ -482,7 +482,7 @@ eventMagicApp.controller('emBookingCtrl', function ($scope, $http, EMRequest, Se
             var total_price= $scope.calculate_price();
             EMRequest.send('em_verify_booking', booking).then(function (response) {
                 $scope.progressStop();
-                if (response.data)
+                if (response.data.success)
                 {
                     if($scope.price==0)
                     {

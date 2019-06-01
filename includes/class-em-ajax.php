@@ -619,7 +619,7 @@ class EventM_AJAX {
                 $response->payment_prcoessor['paypal'] = array();
             }
         }
-        $response = apply_filters('em_load_payment_configuration', $response);
+        $response = apply_filters('event_magic_load_payment_configuration', $response);
         if (!count($response->payment_prcoessor))
             $response->is_payment_configured = false;
         echo json_encode($response);
@@ -804,10 +804,9 @@ class EventM_AJAX {
         $booking_id = event_m_get_param('booking_id', true);
         $booking = get_post($booking_id);
         if (empty($booking))
-            echo false;
+            wp_send_json_error();
         else
-            echo true;
-        die;
+            wp_send_json_success();
     }
 
     public function export_bookings() {

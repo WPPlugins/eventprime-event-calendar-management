@@ -162,7 +162,6 @@
                 <div class="eminput">
                     <input type="checkbox" name="enable_booking"  ng-model="data.post.enable_booking"  ng-true-value="1" ng-false-value="0">
                 </div>
-
             </div>
             
             <div ng-show="data.post.enable_booking">
@@ -189,6 +188,21 @@
                     </div>
                     <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
                         <?php _e('The date on which booking closes.','eventprime-event-calendar-management'); ?>
+                    </div>
+                </div>
+                
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Booking Price', 'eventprime-event-seating'); ?></div>
+                    <div class="eminput em_price_input"><span class="em_price_symbol">{{data.post.currency}}</span>
+                        <input type="number" ng-min="0" name="ticket_price" ng-min="1"  ng-model="data.post.ticket_price" >
+                        <div class="emfield_error">
+                            <span ng-show="postForm.ticket_price.$error.number && !postForm.ticket_price.$pristine"><?php _e('Only numeric value allowed.', 'eventprime-event-seating'); ?></span>
+                            <span ng-show="postForm.ticket_price.$error.min && !postForm.ticket_price.$pristine"><?php _e('Invalid value.', 'eventprime-event-seating'); ?></span>
+                            <span ng-show="postForm.ticket_price.$error.required && !postForm.ticket_price.$pristine"><?php _e('This is a required field.', 'eventprime-event-seating'); ?></span>
+                        </div>
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Single booking price. Currency can be changed through Global Settings.', 'eventprime-event-seating'); ?>
                     </div>
                 </div>
 

@@ -4,7 +4,7 @@ Donate link: http://eventprime.net/
 Tags: event, events, event management, event list, event registration, event booking, event calendar
 Requires at least: 3.5
 Tested up to: 5.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,8 @@ EventPrime is an easy to use, beginner-friendly WordPress Event Calendar Managem
 With EventPrime, you now have an event management system to create your own event list just the way you always wanted. No more discord between what you create from the Dashboard and what is visible on the front-end. The Event Calendar on the front-end will appear exactly the way you configure it from the Dashboard. Event management in WordPress is now as easy as it can be.
 
 EventPrime is an event plugin that supports single day events, multi-day events, event galleries, event feature image, event registration, event list and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
+
+> If you want more of EventPrime, do check out its [Extenions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, and a lot more planned for the future!
 
 == EventPrime Dashboard ==
 
@@ -130,6 +132,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.2.0 =
+* Added paid bookings
+* Added compatibility with EventPrime Extensions: Live Seating, Event Analytics & Event Sponsors
+
 = 1.1.0 =
 * Added better compatibility with most popular themes
 
@@ -164,6 +170,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+* Added paid bookings
+* Added compatibility with EventPrime Extensions: Live Seating, Event Analytics & Event Sponsors
 
 = 1.1.0 =
 * Added better compatibility with most popular themes

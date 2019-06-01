@@ -2925,8 +2925,12 @@ Widgets
 .emagic .kf-seat-table-popup-head {
     border-bottom-width: 1px;
     margin-bottom: 20px;
-    padding: 18px;
+    padding: 18px 0px;
 }
+.csscalc .site-main .type-page {   
+    width: 100%;
+}
+
 
 .emagic .kf-seat-table-popup-overlay {
     width: 100%;

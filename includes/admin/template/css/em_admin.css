@@ -2430,6 +2430,66 @@ img.ep-grid-icon {
 }
 
 
+
+/* Extensions Page */
+
+.eventprime {
+    display: block;
+    float: left;
+    width: 95%;
+    max-width: 1500px;
+    margin: 20px 2.5%;
+    color: rgb(125,125,125);
+    font-size: 14px;
+}
+
+.eventprime .ep-expage-title {font-size: 28px;
+    padding: 20px 10px;
+    font-weight: lighter;
+    line-height: 32px;
+    width: 100%;
+    float: left;
+    text-align: center;
+}
+
+.eventprime .ep-expage-title span { color: #00aadc;}
+
+
+.eventprime .ep-ext-list .ep-ext-card .plugin-card-top .column-description {
+    margin-right: 0px;
+}
+
+.eventprime .ep-ext-list .ep-ext-card .plugin-card-top {
+    min-height: 188px;
+    max-height: 240px;
+}
+
+.eventprime .ep-ext-list .ep-ext-card .plugin-card-top h3 a { 
+    font-size: 12px;
+    color: #0087be;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.eventprime .ep-ext-list .ep-ext-card .plugin-card-top .column-description .authors a { 
+    text-decoration: none;
+}
+
+.eventprime .ep-ext-list .ep-ext-card a.ep-install-now-btn {
+    color: #fff;
+    box-shadow: none;
+    line-height: 27px;
+    border: solid 1px #0087be;
+    border-style: solid;
+    border-color: #0087be;
+    background: #00aadc;
+    vertical-align: top;
+}
+}
+
+.eventprime.ep-full-width {}
+
+
 /* --- Responsive --*/
 
 @media only screen and (max-width:1400px)  {

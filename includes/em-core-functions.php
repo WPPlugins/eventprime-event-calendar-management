@@ -549,3 +549,52 @@ function em_dates_from_range($start, $end)
 
     return $array;
 }
+
+function em_is_ssl(){
+    return is_ssl();
+}
+
+function em_is_admin(){
+    if(current_user_can('manage_options')){
+        return true;
+    }
+    return false;
+}
+
+function em_get_converted_price_in_cent($price,$currency){
+    if(em_is_price_conversion_req_for_stripe($currency))
+        return $price*100;
+    return $price;
+}
+    
+function convert_fr($currency,$price){
+    if(em_is_price_conversion_req_for_stripe($currency))
+        return $price/100;
+    return $price;
+}
+    
+function em_is_price_conversion_req_for_stripe($currency){
+    $currency= strtoupper($currency);
+        switch($currency)
+        {
+            case 'BIF':
+            case 'DJF':
+            case 'JPY':
+            case 'KRW':
+            case 'PYG':
+            case 'VND':
+            case 'XAF':
+            case 'XPF':
+            case 'CLP':
+            case 'GNF':
+            case 'KMF':
+            case 'MGA':
+            case 'RWF':
+            case 'VUV':
+            case 'XOF':
+                return false;
+            default:
+                return true;
+        }
+        return false;
+}

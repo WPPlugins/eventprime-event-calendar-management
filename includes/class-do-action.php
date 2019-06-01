@@ -7,6 +7,7 @@ class EventM_Do_Actions {
         add_action('event_magic_booking_cancelled',array($this,'booking_cancelled'),10,1);
         add_action('wp_head',array($this,'twitter_meta'));
         add_filter('tribe_events_rewrite_rules_custom',array($this,'tribe_events_rewrite_rules_custom'),10,3);
+        add_filter('event_magic_refund_booking',array($this,'refund_booking'));
     }
     
     public function after_seat_booked($booking){
@@ -84,6 +85,19 @@ class EventM_Do_Actions {
             add_filter('show_admin_bar', '__return_false');
         }
         return $rules;
+    }
+    
+    public function refund_booking($booking){
+        if(isset($booking->order_info['payment_gateway'])){
+            if ($booking->order_info['payment_gateway'] == "paypal") {
+                $payment_service = EventM_Factory::get_service('EventM_Paypal_Service');
+                $payment_response = $payment_service->refund($booking);
+                if (!empty($payment_response) && $payment_response['ACK'] == "Success") {
+                    $booking->status = 'refunded';
+                }
+            }
+        }
+        return $booking;
     }
 }
 

@@ -200,13 +200,12 @@
                         </div>
 
                         <div class="kf-checkout-button difr">
+                            <div class="payment_prcoessors difl">
+                                <?php do_action('event_magic_front_payment_processors'); ?>
+                            </div> 
                             <div class="em_checkout_btn difl" ng-show="price == 0 && bookable">
                                 <button  class="bg_gradient kf-button em_color" ng-click="proceedWithoutPayment()"><?php echo __("Proceed", 'eventprime-event-calendar-management'); ?></button>
                             </div>
-
-                            <div class="payment_prcoessors difl">
-                                <?php do_action('event_magic_front_prcessor_options'); ?>
-                            </div> 
                         </div>
 
 
@@ -216,13 +215,12 @@
                 </div>
                 <div class="dbfl em_block kf-notice-print-tickets"><?php //echo __("Note: You will be able to print your tickets after the checkout.", 'eventprime-event-calendar-management'); ?></div>
 
-                <div class="dbfl em_block">     <a href="<?php echo get_permalink($event_id); ?>">Go to Event</a></div>
+                <div class="dbfl em_block">     
+                    <a href="<?php echo get_permalink($event_id); ?>">Go to Event</a>
+                </div>
 
 
-                <?php
-                $user = wp_get_current_user();
-                do_action('event_magic_paypal_form',$event);
-                ?> 
+                <?php do_action('event_magic_front_payment_forms',$event); ?> 
             </div>
 
 
