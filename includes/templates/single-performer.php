@@ -50,8 +50,12 @@
                         ?>
                                 <div class="kf-upcoming-event-row em_block dbfl <?php echo empty($event->enable_booking) ? 'em_event_disabled' : ''; ?>">
                                     <div class="kf-upcoming-event-thumb em-col-2 difl">
-                                        <a href="<?php echo $event_url; ?>"><?php $thumbnail = wp_get_attachment_image(get_post_thumbnail_id($event->id)); if(!empty($thumbnail_id)): echo $thumbnail; else:?>  
-                                            <img src="<?php echo esc_url(plugins_url('/images/dummy_image_thumbnail.png', __FILE__)) ?>" alt="<?php _e('Dummy Image','eventprime-event-calendar-management'); ?>" > <?php endif; ?>
+                                        <a href="<?php echo $event_url; ?>">
+                                            <?php $thumbnail = wp_get_attachment_image(get_post_thumbnail_id($event->id)); 
+                                                  if(!empty($thumbnail)): echo $thumbnail; 
+                                            else:?>  
+                                                <img src="<?php echo esc_url(plugins_url('/images/dummy_image_thumbnail.png', __FILE__)) ?>" alt="<?php _e('Dummy Image','eventprime-event-calendar-management'); ?>" > 
+                                            <?php endif; ?>
                                         </a>
                                     </div>
                                     <div class="kf-upcoming-event-title em-col-5 em-col-pad20 difl"> <a href="<?php echo $event_url; ?>"><?php echo $event->name ?></a>
@@ -133,4 +137,3 @@
     </div>
 </div>
     <!-- .content-area ends--> 
-

@@ -3,7 +3,7 @@
  * Plugin Name: EventPrime - Event Calendar Management
  * Plugin URI: http://eventprime.net
  * Description: EventPrime is a complete event management system featuring a backend calendar for event creation, event sites, performers, and many more.
- * Version: 1.0.9
+ * Version: 1.1.0
  * Author: EventPrime
  * Text Domain: eventprime-event-calendar-management
  * Domain Path: /languages
@@ -20,7 +20,7 @@ if (!class_exists('Event_Magic')) {
 
     class Event_Magic {
 
-        public $version = '1.0.9';
+        public $version = '1.1.0';
         public $request_type;
         public $errors = array();
         public $extensions = array();

@@ -310,7 +310,8 @@ function em_cancel_booking(booking_id)
 function em_set_dominent_color()
 {
     $ = jQuery;
-    var emColor = $('.emagic').find('a').css('color');
+    $("#primary.content-area .entry-content").prepend("<a>");
+    var emColor = $('.emagic, #primary.content-area .entry-content').find('a').css('color');
     $(".em_color").css('color', emColor);
     $(".emagic .em_event_views .ep-event-view-sort.ep-active-view a").css('color', emColor);
     $(".emagic .em_event_views_wrap .em_event-filter-reset button").css('color', emColor);

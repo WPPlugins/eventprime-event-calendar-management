@@ -283,7 +283,11 @@
 .em-tab-content td, .em-tab-content th ,.em-tab-content tr, .em-tab-content table {
     border: none;
     text-align: left;
+    white-space: nowrap;
+    padding: 3px 12px;
+    table-layout: auto;
 }
+
 .entry-content:after {
     display: block;
     clear: both;

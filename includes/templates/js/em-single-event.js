@@ -6,7 +6,7 @@ jQuery(document).ready(function () {
 
     $(".em_photo_gallery a").colorbox({width: "75%", height: "75%"});
     setTimeout(function () {
-        jQuery(".em_venue_info").tabs();
+        jQuery(".em_venue_info").ep-tabs();
     }, 3000);
 
     if(em_local_event_objects.social_sharing==1 && em_local_event_objects.fb_api!=''){

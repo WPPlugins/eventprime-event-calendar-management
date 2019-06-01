@@ -772,6 +772,8 @@ Revamped Single Event
     width: 60%;
 }
 
+.emagic .kf-tickets-button .em_eventpage_register button.kf-tickets {float: right;}
+
 .emagic .kf-event-price {
     font-weight: lighter;
     width: 40%;
@@ -1077,6 +1079,14 @@ Revamped Single Event
 
 .emagic .kf-event-performers.kf-event-row .kf-performer-card .kf-performer-details .kf-performer-description {
     font-size: 14px;
+}
+
+.emagic .kf-event-performers.kf-event-row .kf-performer-card .kf-performer-details .kf-performer-description .ep-performer-description {  
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 90%;
+    display: inline-block;
 }
 
 .emagic .kf-event-performers.kf-event-row .kf-performer-card .kf-performer-details .kf-performer-nodetails {
@@ -1751,6 +1761,15 @@ Performers Page
     margin: 0 20px 0 0;
 }
 
+.emagic .payment_prcoessors .kf-payment-mode-select input[type="radio"] {
+-webkit-appearance: radio;
+    width: auto;
+    margin: 0px;
+    margin-right: 10px;
+    line-height: inherit;
+    min-height: 20px;
+}
+
 .emagic .kf-notice-print-tickets {
     text-align: center;
     font-size: 14px;
@@ -2010,6 +2029,11 @@ Widgets
     border-bottom: 0px;
 }
 
+
+.emagic .em_venue_seating tr { padding: 0px !important; }
+.emagic .em_venue_seating tr td {padding: 2px 2px !important;}
+.emagic .em_venue_seating tr th {}
+
 .emagic .seat_avail {
     height: 20px;
     line-height: 15px;
@@ -2119,6 +2143,10 @@ Widgets
     width: 95% !important;
 }
 
+
+.em_modal_wrapper#em_booking_details_modal {   
+    font-size: 14px;
+}
 
 /*From External library*/
 
@@ -2351,7 +2379,7 @@ Widgets
     display: inline-block;
     position: relative;
     font-size: 25px;
-    width: 49px;
+    width: 44px;
     height: 80px;
     text-align: center;
     /*background: #ff2782;*/
@@ -2362,7 +2390,7 @@ Widgets
 }
 
 .em_countdown_timer span:after {
-    font-size: 11px;
+    font-size: 10px;
     display: block;
 }
 
@@ -2467,6 +2495,7 @@ Widgets
 .em_widget_container #em_calendar_widget .ui-datepicker-inline.ui-datepicker .ui-datepicker-calendar td {
     pointer-events: none;
     background-color: transparent;
+    padding: 0px;
 }
 
 .em_widget_container #em_calendar_widget .ui-datepicker-inline.ui-datepicker .ui-datepicker-calendar td.em-cal-state-highlight {
@@ -2494,6 +2523,8 @@ Widgets
 .em_widget_container #em_calendar_widget table.ui-datepicker-calendar tr th {
     text-align: center;
 }
+
+.em_widget_container #em_calendar_widget table.ui-datepicker-calendar tr {}
 
 #em_calendar_widget .ui-datepicker .ui-datepicker-header {
     border-bottom-left-radius: 0px;
@@ -2523,6 +2554,7 @@ Widgets
     border: 0px;
     font-size: 12px;
     display: inline-block;
+    padding: 2px 5px;
 }
 
 #em_calendar_widget .ui-datepicker-header .ui-datepicker-prev {
@@ -2960,6 +2992,10 @@ Widgets
     margin-top: 10px;
 }
 
+.emagic .kf-booking-confirmation .kf-booked-event-details .kf-booked-event-print a {    
+    padding: 18px 3px;
+}
+
 .emagic .kf-booked-event-cover {
     max-width: 194px;
     width: 25%;
@@ -2968,12 +3004,13 @@ Widgets
 
 .emagic .kf-booked-event-cover img {
     width: 100%;
-    height: 194px;
+    max-height: 194px;
+    height: auto;
     object-fit: cover;
 }
 
 .emagic .kf-booked-event-details-wrap {
-    width: 72%;
+    width: 70%;
 }
 
 .emagic .kf-booked-event-description {
@@ -3145,7 +3182,7 @@ Widgets
 
 .emagic .ep-event-filter-block .ep-filter-label {
     font-size: 12px;
-    margin-top: 18px
+    margin-top: 18px;
 }
 
 .emagic .ep-event-filter-search input {
@@ -3196,11 +3233,12 @@ Widgets
     background: url(../images/ep-arrow-icon.png) right no-repeat;
     outline: 0px;
     background-size: 30px 30px;
-    background-position: 98px 0px;
+    background-position: 100% 0%;
     height: auto;
     padding-top: 0px;
     padding-left: 0px;
-    padding: 0px 44px 0px 0px;
+    padding: 0px 30px 0px 0px;
+    line-height: 24px;   
 }
 
 .emagic .ep-event-serach-venue select:after {}
@@ -3309,6 +3347,8 @@ Widgets
 .ep-event-types .ep-event-title {   
     float: left;
     width: 100%;
+    position:relative;
+    
 }
 
 .ep-event-types .ep-event-title:after {
@@ -3316,7 +3356,10 @@ Widgets
     content: '\e313';
     font-size: 26px;
     float: right;
-    line-height: 32px;
+    line-height: 35px;
+    display: inline-block;
+    position: absolute;
+    right: -6px;
 }
 
 .emagic .ep-event-date:after {
@@ -3324,7 +3367,7 @@ Widgets
     content: '\e313';
     font-size: 26px;
     float: right;
-    line-height: 32px;
+    line-height: 33px;
     position: absolute;
     top: 0px;
     right: 0px;
@@ -3370,6 +3413,10 @@ Widgets
 /*--- Event Details Popup ------*/
 
 .emagic #em_calendar { position: relative;}
+
+.emagic .ep-all_event_calendar {
+    margin-bottom: 170px;
+}
 
 .emagic #em_calendar .em_event_detail_popup {  
     position: absolute;
@@ -3510,6 +3557,21 @@ Widgets
 }
 .kf-widget-slider-date { font-size: 12px;}
 .em_event_slides { margin-bottom: 20px;}
+
+#em_widget_container {    
+    float: left;
+    width: 100%;
+}
+
+#em_widget_container ul.em_event_slides {   
+    max-width: 600px;
+    margin: 20px auto;
+    float: none;
+}
+
+
+.sidebar .widget,
+.widget-widget_eventm_event_countdown {overflow: visible !important;}
 
 [ng\:cloak], [ng-cloak], .ng-cloak {
     display: none;

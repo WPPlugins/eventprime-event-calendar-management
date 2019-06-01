@@ -147,8 +147,8 @@ if (!is_user_logged_in()) {
                 </div>  
             </div>
 
-            <div class="em-tabmenu-container em_block dbfl">
-                <div class="tabs">
+            <div class="em-tabmenu-container em_block dbfl" id="ep-tabmenu">
+                <div class="ep-tabs">
                     <div class="tab-links em-tab-vertical-menu ">
                         <div class="em-tab-nav">
                             <div class="emtabs_head" data-emt-tabcontent="#tab1"><i class="material-icons">receipt</i><?php echo __("My Bookings", 'eventprime-event-calendar-management'); ?></div>
@@ -299,7 +299,7 @@ if (!is_user_logged_in()) {
                         emagic_jq.find("[data-em_apply_acc_color='true']").css('color', g_em_acc_color);
                         emagic_jq.find("[data-em_apply_acc_bgcolor='true']").css('background-color', g_em_acc_color);
                         g_em_customtab = new EMCustomTabs({
-                            container: '.tabs',
+                            container: '.ep-tabs',
                             animation: 'fade',
                             accentColor: g_em_acc_color,
                             activeTabIndex: 0,

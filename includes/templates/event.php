@@ -10,6 +10,7 @@
       global $wp;
       
       $event_service = EventM_Factory::get_service('EventM_Service');
+      $performer_service= EventM_Factory::get_service('EventM_Performer_Service');
       $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
       $global_settings= $setting_service->load_model_from_db();
       $event_model= $event_service->load_model_from_db($event_id);
@@ -300,15 +301,13 @@
                         <div class="kf-match-performers"> <span class="em_bg"><?php _e('VS','eventprime-event-calendar-management'); ?></span></div>
                     <?php endif;
                            foreach ($event_model->performer as $id):  
-                            $status = get_post_status($id);
-                            if ($status != 'trash'):
-                                $performer = get_post($id);
-                                $show_performer = get_post_meta($id, 'em_display_front', true);
-                                if (!empty($performer) && ($show_performer == 'true' || $show_performer == 1) ):
+                            $performer= $performer_service->load_model_from_db($id);
+                            $show_performer = get_post_meta($id, 'em_display_front', true);
+                            if (!empty($performer->id) && ($show_performer == 'true' || $show_performer == 1) ):
                     ?> 
                                     <div class="kf-performer-card difl">
                                         <div class="kf-performer-img difl">
-                                            <?php if (!empty($event_model->cover_image_id)): ?>                               
+                                            <?php if (!empty($performer->feature_image_id)): ?>                               
                                                 <a href="<?php echo get_permalink($id); ?>"><?php echo get_the_post_thumbnail($id, 'full'); ?></a>
                                             <?php else : ?>
                                                 <a href="<?php echo get_permalink($id); ?>"><img src="<?php echo esc_url(plugins_url('/images/dummy-performer.png', __FILE__)) ?>" alt="Dummy Image" ></a>
@@ -316,8 +315,8 @@
                                         </div>
 
                                         <div class="kf-performer-details difl">
-                                            <div class="kf-performer-name dbfl em_wrap" title="<?php echo $performer->post_title; ?>">
-                    <?php echo $performer->post_title; ?><a href="<?php echo add_query_arg('performer',$performer->ID,get_permalink($global_settings->performers_page)); ?>" target="_blank"><?php echo '<i class="fa fa-external-link" aria-hidden="true"></i>'.'<br>'?></a>         
+                                            <div class="kf-performer-name dbfl em_wrap" title="<?php echo $performer->name; ?>">
+                    <?php echo $performer->name; ?><a href="<?php echo add_query_arg('performer',$performer->id,get_permalink($global_settings->performers_page)); ?>" target="_blank"><?php echo '<i class="fa fa-external-link" aria-hidden="true"></i>'.'<br>'?></a>         
                                         </div>
                                         <?php
                                             $role = em_get_post_meta($id, 'role', true);
@@ -330,7 +329,7 @@
                     <?php endif; ?>
 
                                         <?php if (!empty($performer->post_content)) { ?>
-                                            <div class="kf-performer-description dbfl"><?php echo wp_trim_words($performer->post_content, 4); ?> <a href="<?php echo get_permalink($id); ?>" target="_blank"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i></a></div>
+                                            <div class="kf-performer-description dbfl"><span class="ep-performer-description"><?php echo wp_trim_words($performer->post_content, 4); ?></span> <a href="<?php echo get_permalink($id); ?>" target="_blank"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i></a></div>
 
                                         <?php
                                     } else {
@@ -341,9 +340,7 @@
                                 </div>                            
                             <?php
                             endif;
-                            //   endforeach;
-                            ?>
-                    <?php endif; // Performer section ends here         
+                            
                  endforeach;
                 ?>       
                 </div>

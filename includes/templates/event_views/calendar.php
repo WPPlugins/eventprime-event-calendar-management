@@ -9,8 +9,9 @@
 
 <!-- Calendar View -->
 <div class="emagic">
+    <div class="ep-all_event_calendar dbfl">
     <div id="em_calendar" class=""></div>
-</div>
+
 <!-- Calendar ends here -->
 
 <!-- Event type swatches -->
@@ -25,7 +26,8 @@
 <?php endforeach; ?>  
 </div>      
 <!-- Swatches ends here -->
-
+</div>
+</div>
 
 
 
