@@ -9,6 +9,8 @@ $extension_service = new EventM_Extensions();
 ?>
 <div class="eventprime ep-full-width">
     <div class="ep-expage-title"> <b>EventPrime</b> <span>Extensions</span> </div>
+    
+    <div class="ep-exts-bundle-banner dbfl"> <a href="https://eventprime.net/plans/" target="_blank"><img  class="ep-extension-bundle" alt="EventPrime Extension Bundle" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>ep-extension-banner.png" ></a> </div>
     <div class="ep-ext-list">
         <div class="plugin-card ep-ext-card">
             <div class="plugin-card-top">
@@ -45,7 +47,7 @@ $extension_service = new EventM_Extensions();
                     </ul>
                 </div>
                 <div class="desc column-description">
-                    <p class="ep-col-desc">Stay updated on all the Revenue and Bookings coming your way through EventPrime. The Event Analytics extension empowers you with data and graphs that you need to know how much your events are connecting with their audience.</p>
+                    <p class="ep-col-desc">Stay updated on all the Revenue and Bookings coming your way thorugh EventPrime. The Event Analytics extension empowers you with data and graphs that you need to know how much your events are connecting with their audience.</p>
                     <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
                 </div>
             </div>

@@ -2485,7 +2485,17 @@ img.ep-grid-icon {
     background: #00aadc;
     vertical-align: top;
 }
+
+.eventprime .ep-exts-bundle-banner {
+    text-align: center;
+    margin: 15px auto;
 }
+
+.eventprime .ep-exts-bundle-banner img {   
+    width: 100%;
+    max-width: 1100px;
+}
+
 
 .eventprime.ep-full-width {}
 

@@ -4,7 +4,7 @@ Donate link: http://eventprime.net/
 Tags: event, events, event management, event list, event registration, event booking, event calendar
 Requires at least: 3.5
 Tested up to: 5.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,7 +87,6 @@ EventPrime is in active development with a lot of features planned ahead. Here's
 
 * Recurring Events - One of the primary uses of an event planner system is to plan a series of events, that recur at specific intervals, well in advance. EventPrime team understands this and is working on introducing recurring events to its event planner toolset soon.
 * Multiple Payment Gateways - It is always important for an event organiser to accept event booking payments with their choice of payment gateway. EventPrime event booking plugin is going to make it easier for event organiser by adding more payment gateways. In addition to the existing payment gateway support with PayPal.
-* Event Tickets - When using an event booking plugin, an event organizer would prefer to use event tickets as a way to welcome in only authorized attendees to an event. Offering event tickets with bookings is something the EventPrime team is working on diligently as well.
 * Import/Export Events - No event organiser or event planner tool can work standalone. That is why EventPrime team is going to add Import/Export events feature to work with other popular event management tools.
 * More Event List Widgets - We plan to add more widgets to our event list plugin. Widgets such as Featured Events, Recommended Events, Most Popular Events etc. Our aim with these widgets is to propel EventPrime to become the best event list plugin for WordPress.
 * Save Events - Event attendees find it easier when they are able to save preferred events to their user accounts for future reference. The EventPrime event list plugin will soon give this power to such event attendees.
@@ -132,6 +131,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.2.1 =
+* Added new content to the Extensions page
+
 = 1.2.0 =
 * Added paid bookings
 * Added compatibility with EventPrime Extensions: Live Seating, Event Analytics & Event Sponsors
@@ -170,6 +172,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+* Added new content to the Extensions page
 
 = 1.2.0 =
 * Added paid bookings
