@@ -4,7 +4,7 @@ Donate link: http://eventprime.net/
 Tags: event, events, event management, event list, event registration, event booking, event calendar
 Requires at least: 3.5
 Tested up to: 5.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ With EventPrime, you now have an event management system to create your own even
 
 EventPrime is an event plugin that supports single day events, multi-day events, event galleries, event feature image, event registration, event list and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
 
-> If you want more of EventPrime, do check out its [Extenions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, and a lot more planned for the future!
+> If you want more of EventPrime, do check out its [Extensions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, Stripe Payments and a lot more planned for the future!
 
 == EventPrime Dashboard ==
 
@@ -32,7 +32,7 @@ EventPrime is an event plugin that supports single day events, multi-day events,
 * Set Event Date, Event Site, and Performer(s) from the Add Event pop-up.
 * Event Cards with at-the-glance information.
 * Access Event Dashboard for complete event manager toolkit where you'll find all settings associated with an event.
-* Change view of the Calendar to Monthly, Weekly, or Daily for better event visiblity.
+* Change view of the Calendar to Monthly, Weekly, or Daily for better event visibility.
 * Drag & drop Event on the Calendar from one date/time to another for a quick change in the Event's timing.
 * Enable or disable event registration for attendees.
 * Additional Event Site Manager from where you can create/edit Event Sites.
@@ -53,7 +53,7 @@ On the Front-end, EventPrime sports a beautiful yet convenient event calendar la
 
 = Directories =
 
-In addition to the comprehensive Events Calendar view, EventPrime offers complete directories for entities assicated with events. The directory pages are created automatically on your site along with the installation and activation of EventPrime. The directories include:
+In addition to the comprehensive Events Calendar view, EventPrime offers complete directories for entities associated with events. The directory pages are created automatically on your site along with the installation and activation of EventPrime. The directories include:
 
 * Event Types
 * Event Sites & Locations
@@ -77,7 +77,7 @@ The Directory and Single entity pages are for displaying Events and related enti
 EventPrime offers you 4 highly useful widgets to setup anywhere on your site. These are:
 
 * Countdown Event Widget- This is a reverse countdown to upcoming events which you can select from the Widget settings. The upcoming events countdown displays the Days, Hours, Minutes and Seconds left till the event goes live.
-* Slider Event Widget - This widget is a slidehow of the Featured Images from various Events on your site. Clicking on a Feature Image from the slidehow will lead to that Event's individual page.
+* Slider Event Widget - This widget is a slideshow of the Featured Images from various Events on your site. Clicking on a Feature Image from the slideshow will lead to that Event's individual page.
 * Calendar Event Widget - A smaller view of the Events Calendar that lists upcoming events underneath it.
 * Event Site Map - This widget contains Google Map with markers of all Event Sites & Locations.
 
@@ -131,6 +131,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.2.2 =
+* Added compatibility with EventPrime Stripe Payments extension
+* Minor improvements to the admin Attendees page
+
 = 1.2.1 =
 * Added new content to the Extensions page
 
@@ -172,6 +176,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+* Added compatibility with EventPrime Stripe Payments extension
+* Minor improvements to the admin Attendees page
 
 = 1.2.1 =
 * Added new content to the Extensions page

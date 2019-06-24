@@ -66,7 +66,7 @@
         
         <div class="em-booking-row" ng-show="data.post.payment_log">
             <span class="em-booking-label"><input type="button" id="display_log" class="btn-primary kf-upload" value="Transaction Log" ng-click="showDiv = !showDiv" /></span>
-            <span ng-show="!showDiv" class="em-booking-detail" ><pre>{{data.post.payment_log| json}}</pre></span>
+            <span ng-show="showDiv" class="em-booking-detail" ><pre>{{data.post.payment_log| json}}</pre></span>
         </div>
         <div>
             {{refund_status}}

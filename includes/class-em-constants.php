@@ -5,6 +5,7 @@ class EventM_Constants
     static public $status= array('completed'=>"Completed",
                                  'cancelled'=>"Cancelled",
                                  'pending'=>"Pending",
+                                 'draft'=>'Draft',
                                  'refunded'=>"Refunded"
     );
     

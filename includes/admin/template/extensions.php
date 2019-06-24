@@ -72,5 +72,28 @@ $extension_service = new EventM_Extensions();
                 </div>
             </div>
         </div>
+              <div class="plugin-card ep-ext-card">
+            <div class="plugin-card-top">
+                <div class="name column-name">
+                    <h3>
+                        <a href="https://eventprime.net/extensions/stripe-payments/" class=" open-plugin-details-modal" target="_blank">
+                            Stripe Payments
+                            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>ep-stripe-icon.png" > 
+                        </a>
+                    </h3> </div>
+                <div class="action-links">
+                    <ul class="plugin-action-buttons">
+                        <li> <a class="install-now button ep-install-now-btn" href="https://eventprime.net/extensions/stripe-payments/" target="_blank">MORE INFO</a> </li>
+                    </ul>
+                </div>
+                <div class="desc column-description">
+                    <p class="ep-col-desc">Start accepting Event Booking payments using the Stripe Payment Gateway. By integrating Stripe with EventPrime, event attendees can now pay with their credit cards while you receive the payment in your Stripe account.</p>
+                    <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
+                </div>
+            </div>
+        </div>
+        
+        
+        
     </div>
 </div>
