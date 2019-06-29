@@ -30,6 +30,7 @@
                     <th class="table-header"><input type="checkbox" id="em_bulk_selector" ng-click="checkAll()" ng-model="selectedAll"  ng-checked="selections.length == data.terms.length"/></th>
                     <th class="table-header"><?php _e('Name', 'eventprime-event-calendar-management'); ?></th>
                     <th class="table-header"><?php _e('Color Sprite', 'eventprime-event-calendar-management'); ?></th>
+                    <th class="table-header"><?php _e('Age Group', 'eventprime-event-calendar-management'); ?></th>
                     <th class="table-header"><?php _e('Action', 'eventprime-event-calendar-management'); ?></th>
                 </tr>
 
@@ -39,6 +40,11 @@
                     </td>
                     <td>{{term.name}}</td>
                     <td><span class="color-block" ng-style="bgColor(term)"></span></td>
+                    <td>
+                        <span ng-if="term.age_group=='custom_group'">{{term.custom_group.replace('-',' to ')}}</span>
+                        <span ng-if="term.age_group=='parental_guidance'"><?php _e('All ages but parental guidance','eventprime-event-calendar-management'); ?></span>
+                        <span ng-if="term.age_group=='all'"><?php _e('All','eventprime-event-calendar-management'); ?></span>
+                    </td>
                     <td>
                         <a ng-href="<?php echo admin_url('admin.php?page=em_event_type_add'); ?>&term_id={{term.id}}"><?php _e('View/Edit', 'eventprime-event-calendar-management'); ?></a>
                     </td>
