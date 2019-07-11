@@ -2500,6 +2500,125 @@ img.ep-grid-icon {
 .eventprime.ep-full-width {}
 
 
+/*--- Dashboard Popup----*/
+
+.kikfyre .ep_ext_promo_popup .ep-modal-wrap.ep-fd-promo-popup {
+    position: absolute;
+    background: #fff;
+    width: 60%;
+    left: 20%;
+    top: 100px;
+    max-height: 100%;
+    z-index: 9999;
+}
+
+.kikfyre .ep_ext_promo_popup .ep-modal-titlebar {    height: 60px;
+    display: table;
+    width: 100%;}
+
+.kikfyre .ep_ext_promo_popup .ep-modal-titlebar .ep-modal-title, .ep-modal-titlebar .ep-popup-close {
+    display: table-cell;
+    vertical-align: middle;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #fafafa;
+    border-bottom: 1px solid #e5e5e5;
+    text-transform: capitalize;
+    color: #23282d;
+}
+
+.kikfyre .ep_ext_promo_popup .ep-modal-titlebar .ep-popup-close {
+    text-align: right;
+    font-size: 22px;
+    width: 60px;
+    cursor: pointer;
+}
+
+.kikfyre .ep_ext_promo_popup .ep-fd-promo-subsection {
+    margin-bottom: 60px;
+}
+
+.kikfyre .ep_ext_promo_popup ul.ep-fd-promo-section-icons {
+    position: relative;
+    width: 90%;
+    margin: 25px auto;
+    margin-bottom: 0px;
+}
+
+.kikfyre .ep_ext_promo_popup .ep-fd-promo-section-title {
+    margin-bottom: 25px;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.kikfyre .ep_ext_promo_popup ul.ep-fd-promo-section-icons li {
+    display: inline-block;
+    margin-right: 35px;
+    cursor: pointer;
+    position: relative;
+}
+
+ .kikfyre .ep_ext_promo_popup ul.ep-fd-promo-section-icons img {
+    width: 42px;
+}
+
+.kikfyre .ep_ext_promo_popup .ep-fd-promo-nub {
+    display: none;
+    position: absolute;
+    width: 10px;
+    height: 11px;
+    -webkit-transform: rotate(225deg);
+    transform: rotate(225deg);
+    z-index: 2;
+    box-shadow: 2px 2px 0 0 #ecf7ed;
+    background: #fafafa;
+    bottom: -22px;
+    left: 22px;
+}
+
+.kikfyre .ep_ext_promo_popup .ep-fd-promo-content-wrap {
+    border: 0px solid #e1e1e1;
+    padding: 10px;
+    border-radius: 0px;
+    margin-top: 10px;
+    font-size: 12px;
+    width: 90%;
+    margin: 7px auto;
+    background-color: #fafafa;
+    border-left: 4px solid #00aadc;
+}
+
+.kikfyre .ep_ext_promo_popup .ep-modal-wrap.ep-fd-promo-popup .ep-modal-footer {   
+    height: 60px;
+    width: 100%;
+    line-height: 60px;
+    text-transform: uppercase;
+    text-align: right;
+    padding-right: 15px;   
+    border-top: 2px solid #fafafa;
+}
+
+.kikfyre.ep-banner-container{  
+    padding: 0px 0px 30px;
+    background-color: #fff;
+}
+
+.kikfyre.ep-banner-container .kf-titlebar {  
+    color: #23282d;
+    display: block;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.kikfyre.ep-banner-container img.ep-extension-bundle {
+    width: 100%;
+    max-width: 1100px;
+}
+
+
 /* --- Responsive --*/
 
 @media only screen and (max-width:1400px)  {

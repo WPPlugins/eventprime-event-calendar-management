@@ -47,7 +47,7 @@ $extension_service = new EventM_Extensions();
                     </ul>
                 </div>
                 <div class="desc column-description">
-                    <p class="ep-col-desc">Stay updated on all the Revenue and Bookings coming your way thorugh EventPrime. The Event Analytics extension empowers you with data and graphs that you need to know how much your events are connecting with their audience.</p>
+                    <p class="ep-col-desc">Stay updated on all the Revenue and Bookings coming your way through EventPrime. The Event Analytics extension empowers you with data and graphs that you need to know how much your events are connecting with their audience.</p>
                     <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
                 </div>
             </div>

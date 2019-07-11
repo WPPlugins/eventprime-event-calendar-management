@@ -11,7 +11,7 @@ class EventM_Admin {
     public $pages = array('event_magic', 'em_add', 'em_event_types', 'em_venues', 'em_bookings', 
                           'em_booking_add', 'em_performers','em_analytics', 'em_global_settings',
                           'em_frontend', 'em_extensions', 'em_event_type_add', 'em_venue_add',
-                          'em_dashboard', 'em_sponsers', 'em_social','em_new_event');
+                          'em_dashboard', 'em_sponsers', 'em_social','em_new_event','em_ticket_templates','em_analytics');
     
     public static function get_instance()
     {   
@@ -44,6 +44,13 @@ class EventM_Admin {
         add_submenu_page("", __('Event Site/Locations', 'eventprime-event-calendar-management'), __('Event Site/Locations', 'eventprime-event-calendar-management'), "manage_options", "em_venues", array($this, 'venues'));
         add_submenu_page("", __('Event Site/Locations', 'eventprime-event-calendar-management'), __('Event Site/Locations', 'eventprime-event-calendar-management'), "manage_options", "em_venue_add", array($this, 'venues'));
         add_submenu_page("", __('Add New Event', 'eventprime-event-calendar-management'), __('Add New Event', 'eventprime-event-calendar-management'), "manage_options", "em_new_event", array($this, 'events'));
+        $extensions= event_magic_instance()->extensions; 
+        if(!in_array('analytics',$extensions)){
+            add_submenu_page("event_magic", __('Analytics', 'eventprime-event-calendar-management'), __('Analytics', 'eventprime-event-calendar-management'), "manage_options", "em_analytics", array($this, 'analytics_banner'));
+        }
+        if(!in_array('seating',$extensions)){
+            add_submenu_page("event_magic", __('Tickets', 'eventprime-event-calendar-management'), __('Tickets', 'eventprime-event-calendar-management'), "manage_options", "em_ticket_templates", array($this, 'ticket_templates_banner'));
+        }
         do_action('event_magic_menus');
         add_submenu_page("event_magic", __('Extensions', 'eventprime-event-calendar-management'), __('Extensions', 'eventprime-event-calendar-management'), "manage_options", "em_extensions", array($this, 'extensions'));
     }
@@ -79,7 +86,7 @@ class EventM_Admin {
             wp_enqueue_style('jquery-style', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/themes/smoothness/jquery-ui.css');
             wp_enqueue_script('jquery-ui-draggable', false, array('jquery'), false, false);
             wp_enqueue_script('em-admin-jscolor', plugin_dir_url(__DIR__) . '/admin/template/js/em-jscolor.js', false);
-            wp_enqueue_style('em_admin_css', plugin_dir_url(__DIR__) . '/admin/template/css/em_admin.css', false);
+            wp_enqueue_style('em_admin_css', plugin_dir_url(__DIR__) . 'admin/template/css/em_admin.css', false);
             wp_register_style('em-full-calendar-css', EM_BASE_URL . 'includes/templates/css/calendar.min.css');
             wp_enqueue_script('em_font-awesome', EM_BASE_URL . 'includes/js/font_awesome.js');
 
@@ -179,6 +186,14 @@ class EventM_Admin {
             wp_redirect(admin_url("admin.php?page=event_magic"));
             exit;
         }
+    }
+    
+    public function analytics_banner(){
+        include_once('template/analytics.php' );
+    }
+    
+    public function ticket_templates_banner(){
+        include_once('template/ticket_templates.php' );
     }
 
 }

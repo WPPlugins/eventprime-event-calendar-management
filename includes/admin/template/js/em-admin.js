@@ -61,4 +61,22 @@ function em_redirect(path){
 }
 
 
+function showMore(){
+    $=jQuery;
+    $('.ep-dashboard-more, .ep_ext_promo_popup').toggle();
+}
 
+jQuery(document).ready(function(){
+    $=jQuery;
+    $(".ep-popup-close").click(function(){
+        $(".ep-popup, .ep_ext_promo_popup").hide();
+    })
+});
+
+function showExtFeatures(obj,id,cls){
+    $=jQuery;
+    $("." + cls).hide();
+    $(".ep-fd-promo-nub").hide();
+    $('#' + id).show();
+    $(obj).find('.ep-fd-promo-nub').show();
+}

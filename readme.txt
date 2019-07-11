@@ -4,7 +4,7 @@ Donate link: http://eventprime.net/
 Tags: event, events, event management, event list, event registration, event booking, event calendar
 Requires at least: 3.5
 Tested up to: 5.2
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.2.4 =
+* Age Group will not display on Event page frontend when the Event is open for all
+
 = 1.2.3 =
 * Minor improvements to the admin Event Types page
 
@@ -179,6 +182,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.2.4 =
+* Age Group will not display on Event page frontend when an Event is open for all
 
 = 1.2.3 =
 * Minor improvements to the admin Event Types page

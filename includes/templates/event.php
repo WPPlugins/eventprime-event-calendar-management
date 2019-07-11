@@ -217,11 +217,11 @@
                 if($ages_group=='custom_group'){
                     $ages_group= em_get_term_meta($event_model->event_type, 'custom_group', true);
                 }
-                if (!empty($ages_group) || ($event_model->audience_notice) || $event_model->facebook_page ):?>
+                if ((!empty($ages_group) && $ages_group!=='all') || ($event_model->audience_notice) || $event_model->facebook_page ):?>
                     <!--start sidebar -->
                     <div class="kf-event-col2 em_bg difl">
                         <div class="kf-event-col-title em_bg"><?php _e('More Information','eventprime-event-calendar-management'); ?></div>
-                        <?php if(!empty($ages_group)): ?>
+                        <?php if(!empty($ages_group) && $ages_group!=='all'): ?>
                             <div class="kf-event-attr dbfl">
                                 <div class="kf-event-attr-name em_color dbfl">
                                     <?php echo __("Age Group"); ?>
@@ -262,9 +262,6 @@
                                 </div>
                             </div>
                         <?php endif; ?>
-
-                        
-
                     </div>
                 <?php endif; ?>
             <!--End of Sidebar !-->
