@@ -54,8 +54,30 @@ class EventM_Performer_Service {
             'post_status' => 'publish');
         $performers = $this->get_all($args);
        
+        // Couting number of events for the performer
+        $event_count= array();
+        $event_service = EventM_Factory::get_service('EventM_Service');
+        $events= $event_service->get_all();
+        foreach($events as $event){
+            if(!empty($event->performer) && !empty($event->enable_performer)){
+                foreach($event->performer as $performer_id){
+                    if(isset($event_count[$performer_id])){
+                        $event_count[$performer_id] +=1;
+                    }
+                    else{
+                        $event_count[$performer_id]= 1;
+                    }
+                }
+            }
+        }
+        
         foreach($performers as $performer){
            $performer->cover_image_url= $this->get_image($performer->id,'large');
+           if(isset($event_count[$performer->id])){
+               $performer->events= $event_count[$performer->id];
+           } else{
+               $performer->events=0;
+           }
            $response->posts[]= $performer;
         }
         

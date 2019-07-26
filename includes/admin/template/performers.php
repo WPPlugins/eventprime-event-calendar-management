@@ -29,7 +29,11 @@
                <div class="kf-card-info dbfl">
             <div class="kf-per-role"> 
                     {{post.role}}
-            </div></div>
+            </div>
+                <div class="kf-per-role"> 
+                    Event(s) {{post.events}}
+            </div>
+               </div>
             <div class="em_venue_name kf_performer_descp kf-wrap dbfl">
                 {{post.short_description}}  
             </div>
