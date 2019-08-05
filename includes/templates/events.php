@@ -2,7 +2,6 @@
 <?php
 wp_enqueue_script('em-public');
 $event_service = EventM_Factory::get_service('EventM_Service');
-$the_query = $event_service->get_events_the_query();
 $global_settings = new EventM_Global_Settings_Model();
 global $wp;
 if (event_m_get_param('em_types')) {
@@ -37,11 +36,14 @@ if(!empty($request_data['em_s'])){
             <div class="em_event-filter-reset difl"><a href="<?php echo home_url(add_query_arg(array('events_view'=>$view),$wp->request)); ?>"><?php _e('Reset Filters', 'eventprime-event-calendar-management'); ?></a></div>
             <div class="em_event_views difr">
                 <div class="ep-event-view-sort difl"><?php _e('View as', 'eventprime-event-calendar-management'); ?></div>
-                <div class="ep-event-view-sort difl <?php echo $view == 'list' ? 'ep-active-view' : ''; ?>"><a href="?events_view=list"><span class="difl"><i class="material-icons">view_list</i></span><?php _e('List', 'eventprime-event-calendar-management'); ?></a></div>
-                <div class="ep-event-view-sort difl <?php echo $view == 'card' ? 'ep-active-view' : ''; ?>"><a href="?events_view=card"><span class="difl"><i class="material-icons">view_module</i></span><?php _e('Card', 'eventprime-event-calendar-management'); ?></a></div>
-                <div class="ep-event-view-sort difl <?php echo $view == 'day' ? 'ep-active-view' : ''; ?>"><a href="?events_view=day"><span class="difl"><i class="material-icons">today</i></span><?php _e('Day', 'eventprime-event-calendar-management'); ?></a></div>
-                <div class="ep-event-view-sort difl <?php echo $view == 'week' ? 'ep-active-view' : ''; ?>"><a href="?events_view=week"><span class="difl"><i class="material-icons">today</i></span><?php _e('Week', 'eventprime-event-calendar-management'); ?></a></div>
-                <div class="ep-event-view-sort difl <?php echo $view == 'month' ? 'ep-active-view' : ''; ?>"><a href="?events_view=month"><span class="difl"><i class="material-icons">today</i></span><?php _e('Month', 'eventprime-event-calendar-management'); ?></a></div>
+                <?php //Profile Grid group ID  
+                      $gid = isset($_REQUEST['gid']) ? '&gid='.absint($_REQUEST['gid']) : '';  
+                ?>
+                <div class="ep-event-view-sort difl <?php echo $view == 'list' ? 'ep-active-view' : ''; ?>"><a href="?events_view=list<?php echo $gid; ?>"><span class="difl"><i class="material-icons">view_list</i></span><?php _e('List', 'eventprime-event-calendar-management'); ?></a></div>
+                <div class="ep-event-view-sort difl <?php echo $view == 'card' ? 'ep-active-view' : ''; ?>"><a href="?events_view=card<?php echo $gid; ?>"><span class="difl"><i class="material-icons">view_module</i></span><?php _e('Card', 'eventprime-event-calendar-management'); ?></a></div>
+                <div class="ep-event-view-sort difl <?php echo $view == 'day' ? 'ep-active-view' : ''; ?>"><a href="?events_view=day<?php echo $gid; ?>"><span class="difl"><i class="material-icons">today</i></span><?php _e('Day', 'eventprime-event-calendar-management'); ?></a></div>
+                <div class="ep-event-view-sort difl <?php echo $view == 'week' ? 'ep-active-view' : ''; ?>"><a href="?events_view=week<?php echo $gid; ?>"><span class="difl"><i class="material-icons">today</i></span><?php _e('Week', 'eventprime-event-calendar-management'); ?></a></div>
+                <div class="ep-event-view-sort difl <?php echo $view == 'month' ? 'ep-active-view' : ''; ?>"><a href="?events_view=month<?php echo $gid; ?>"><span class="difl"><i class="material-icons">today</i></span><?php _e('Month', 'eventprime-event-calendar-management'); ?></a></div>
             </div>
         </div>
         <!-- Filter -->
@@ -111,12 +113,14 @@ echo $data; ?>" />
                     </div>
                 </div>
             </div>
-
+            <?php do_action('em_event_filter_form'); ?>
             <div class="ep-event-filter-block difl">
                 <div class="ep-event-filter-search_buttons">    
                     <input class="em_bg" type="submit" value="<?php _e('Search', 'eventprime-event-calendar-management'); ?>"/>
                 </div>
             </div>
+            
+            
 
         </div>
     </form> 

@@ -24,8 +24,8 @@ class EventM_Event_DAO extends EventM_Post_Dao
     }
     
      public function save($model)
-     {
-         return parent::save($model);
+     {  
+        return parent::save($model);
      }
      
     /**
@@ -243,12 +243,12 @@ class EventM_Event_DAO extends EventM_Post_Dao
         $event= new EventM_Event_Model($id);
         $meta= $this->get_meta($id,'',true);
         if(is_array($meta)){ 
-           foreach($meta as $key=>$val) {
-            $key= str_replace('em_','',$key);
+            foreach($meta as $key=>$val) {
+                $key= str_replace('em_','',$key);
             if (property_exists($event, $key)) {
-               $event->{$key}= maybe_unserialize($val[0]);
-            }
-        } 
+                $event->{$key}= maybe_unserialize($val[0]);
+            } 
+        }
         }
         
         $event->id= $post->ID;

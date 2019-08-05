@@ -1,5 +1,4 @@
 <?php
-
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
@@ -67,7 +66,7 @@ class EventM_Event {
         wp_enqueue_script('em-event-controller', plugin_dir_url(__DIR__) . '/admin/template/js/em-event-controller.js', false);
         include_once('template/dashboard/social.php');
     }
-
+    
     protected function events() {
         wp_enqueue_script('em-event-controller');
         wp_enqueue_script('em-full-calendar');

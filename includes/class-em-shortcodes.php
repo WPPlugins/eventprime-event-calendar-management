@@ -1,4 +1,5 @@
 <?php
+
 // Exit if accessed directly
 if (!defined('ABSPATH'))
     exit;
@@ -6,21 +7,19 @@ if (!defined('ABSPATH'))
 if (!class_exists('EM_Shortcodes')) {
 
     class EM_Shortcodes {
-        
+
         private static $instance = null;
-        
         public $codes = array('em_events' => 'load_events', 'em_performers' => 'load_performers', 'em_event_types' => 'load_event_types',
             'em_sites' => 'load_venues', 'em_booking' => "load_booking", 'em_profile' => "load_profile", 'em_event' => 'load_single_event',
             'em_event_type' => 'load_single_event_type', 'em_performer' => 'load_single_performer', 'em_event_site' => 'load_single_venue');
-        
-        public static function get_instance()
-        {   
+
+        public static function get_instance() {
             if (self::$instance === null) {
                 self::$instance = new self();
             }
             return self::$instance;
         }
-    
+
         private function __construct() {
             $this->add_shortcodes();
         }
@@ -31,10 +30,16 @@ if (!class_exists('EM_Shortcodes')) {
             }
         }
 
-        public function load_profile() {
-            ob_start();
-            include('templates/user_profile.php');
-            return ob_get_clean();
+        public function load_profile($atts) {
+            $profile_shortcode = apply_filters('ep_load_profile',false,$atts);
+            if(empty($profile_shortcode)){
+                ob_start();
+                include('templates/user_profile.php');
+                return ob_get_clean();
+            }
+            else{
+                return do_shortcode($profile_shortcode);
+            }
         }
 
         public function load_single_event($atts) {
@@ -43,7 +48,7 @@ if (!class_exists('EM_Shortcodes')) {
             $post = get_post($event_id);
             if (!empty($post)) {
                 if ($post->post_type == "em_event" && $post->post_status != "trash") {
-                    $event_id= $post->ID;
+                    $event_id = $post->ID;
                     include('templates/event.php');
                 }
             }
@@ -53,7 +58,7 @@ if (!class_exists('EM_Shortcodes')) {
         public function load_events($atts) {
             ob_start();
             $event_id = absint(event_m_get_param('event'));
-            
+
             if (!empty($event_id)) {
                 $post = get_post($event_id);
                 if (!empty($post) && $post->post_type == "em_event" && $post->post_status != "trash")
@@ -138,7 +143,7 @@ if (!class_exists('EM_Shortcodes')) {
                 return ob_get_clean();
             }
 
-            $event_service= EventM_Factory::get_service('EventM_Service');
+            $event_service = EventM_Factory::get_service('EventM_Service');
             // Creating term object for template
             $type = new stdClass();
             $type->name = $tmp->name;

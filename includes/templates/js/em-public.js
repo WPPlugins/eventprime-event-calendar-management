@@ -466,6 +466,14 @@ jQuery(document).ready(function () {
     });
     
     $(".em_event_disabled .kf_ticket_price,.em_event_disabled .em-cards-footer,.em_event_disabled .kf-upcoming-event-price,.em_event_disabled .kf-upcoming-event-booking").hide();
+    // Profile Grid integration
+    var pmDomColor = $(".pmagic").find("a").css('color');
+    $("#pg_event_booking_tab_content .emActiveTab i").css('color', pmDomColor);
+    $("#pg_group_events #em_event_search_form a").each(function(){
+        var current_href= $(this).attr('href');
+        $(this).attr('href',current_href + "#pg_group_events");
+    });
+
 });
 
 function event_magic_print(el)

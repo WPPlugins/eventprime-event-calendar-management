@@ -1,14 +1,18 @@
 <?php  
     wp_enqueue_style('em-public-css'); 
+    $the_query = $event_service->get_events_the_query();
+    $posts= $the_query->posts;
+    $posts = apply_filters('ep_filter_front_events',$posts,$atts);
     $service= EventM_Factory::get_service('EventM_Service');
     $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
     $global_settings= $setting_service->load_model_from_db();
+    
 ?>  
 <div class="emagic">
-    <?php if ($the_query->have_posts()) : ?>
+    <?php if (!empty($posts)) : ?>
         <div class="em_cards">
             <!-- the loop -->
-            <?php while ($the_query->have_posts()) : $the_query->the_post(); $event= $service->load_model_from_db(get_the_ID());  ?>
+            <?php foreach ($posts as $post) :  $event= $service->load_model_from_db($post->ID);  ?>
                 <div class="em_card difl <?php if (em_is_event_expired($event->id)) echo 'emcard-expired'; ?> <?php echo empty($event->enable_booking) ? 'em_event_disabled' : ''; ?>">
                     <div class="em_event_cover dbfl">
                         <?php if (!empty($event->cover_image_id)): ?>                            
@@ -118,7 +122,7 @@
 
                     </div>
                     </div>
-            <?php endwhile; ?>
+            <?php endforeach; ?>
                 
         </div>     
 

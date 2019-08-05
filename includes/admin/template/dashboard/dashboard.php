@@ -19,8 +19,6 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
                 <?php endforeach; ?>
             </select>
         </span>
-
-
     </div>   
 
     <div class="ep-grid difl">   
@@ -98,28 +96,28 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
                                             <ul class="ep-fd-promo-section-icons">
                                                 <div class="ep-fd-promo-section-title"><?php _e('New Feature(s)', 'eventprime-event-calendar-management'); ?></div>
                                                 <?php if (!in_array('seating', $extensions)): ?>
-                                                    <li onmouseover="showExtFeatures(this,'ep-ext-seating-features','ep-ext-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-seating-integration-icon.png' ?>"></li>
+                                                    <li onmouseover="showExtFeatures(this, 'ep-ext-seating-features', 'ep-ext-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-seating-integration-icon.png' ?>"></li>
                                                 <?php endif; ?>
                                                 <?php if (!in_array('sponser', $extensions)): ?>
-                                                    <li onmouseover="showExtFeatures(this,'ep-ext-sponser-features','ep-ext-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-event-sponser-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
+                                                    <li onmouseover="showExtFeatures(this, 'ep-ext-sponser-features', 'ep-ext-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-event-sponser-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
                                                 <?php endif; ?>    
                                             </ul>
                                             <?php if (!in_array('seating', $extensions)): ?>
-                                            <div class="ep-ext-hover-features" id="ep-ext-seating-features">
-                                                <div class="ep-fd-promo-subsection ep_fd_promo_subsect_tabs">
-                                                    <ul class="ep-fd-promo-section-icons">
-                                                        <div class="ep-fd-promo-section-title"><?php _e('Enhancements to Existing Features', 'eventprime-event-calendar-management'); ?></div>
-                                                        <li onmouseover="showExtFeatures(this,'ep-ext-ticket-features','ep-ext-seating-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-ticket-integration-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
-                                                        <li onmouseover="showExtFeatures(this,'ep-ext-seat-features','ep-ext-seating-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-seating-integration-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
-                                                    </ul>
-                                                    <div class="ep-fd-promo-content-wrap ep-ext-seating-hover-features" id="ep-ext-ticket-features">
-                                                        <div class="ep-fd-promo-content"><?php _e('Create and assign customizable ticket templates for your events to give booking tickets a unique look and feel. You can also allow volume discounts on tickets based on number of bookings.', 'eventprime-event-calendar-management'); ?></div>
+                                                <div class="ep-ext-hover-features" id="ep-ext-seating-features">
+                                                    <div class="ep-fd-promo-subsection ep_fd_promo_subsect_tabs">
+                                                        <ul class="ep-fd-promo-section-icons">
+                                                            <div class="ep-fd-promo-section-title"><?php _e('Enhancements to Existing Features', 'eventprime-event-calendar-management'); ?></div>
+                                                            <li onmouseover="showExtFeatures(this, 'ep-ext-ticket-features', 'ep-ext-seating-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-ticket-integration-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
+                                                            <li onmouseover="showExtFeatures(this, 'ep-ext-seat-features', 'ep-ext-seating-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-seating-integration-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
+                                                        </ul>
+                                                        <div class="ep-fd-promo-content-wrap ep-ext-seating-hover-features" id="ep-ext-ticket-features">
+                                                            <div class="ep-fd-promo-content"><?php _e('Create and assign customizable ticket templates for your events to give booking tickets a unique look and feel. You can also allow volume discounts on tickets based on number of bookings.', 'eventprime-event-calendar-management'); ?></div>
+                                                        </div>
+                                                        <div class="ep-fd-promo-content-wrap ep-ext-seating-hover-features" id="ep-ext-seat-features" style="display: none;">
+                                                            <div class="ep-fd-promo-content"><?php _e('Setup seating arrangement for your Event Sites with specific rows and columns of seats. Seating arrangement can also have walking aisles so attendees can pick and choose seats according to their convenience. Seat chosen by attendees upon booking will be visible on the assigned ticket template.', 'eventprime-event-calendar-management'); ?></div>
+                                                        </div>
                                                     </div>
-                                                    <div class="ep-fd-promo-content-wrap ep-ext-seating-hover-features" id="ep-ext-seat-features" style="display: none;">
-                                                       <div class="ep-fd-promo-content"><?php _e('Setup seating arrangement for your Event Sites with specific rows and columns of seats. Seating arrangement can also have walking aisles so attendees can pick and choose seats according to their convenience. Seat chosen by attendees upon booking will be visible on the assigned ticket template.', 'eventprime-event-calendar-management'); ?></div>
-                                                    </div>
-                                                </div>
-                                            </div>    
+                                                </div>    
                                             <?php endif; ?>  
                                             <?php if (!in_array('sponser', $extensions)): ?>
                                                 <div class="ep-fd-promo-content-wrap ep-ext-hover-features" id="ep-ext-sponser-features" style="display:none">
@@ -131,10 +129,10 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
                                     </div>
 
                                 </div>
-                                
-                           <div class="ep-modal-footer"><a href="https://eventprime.net/plans/" target="_blank">More Information</a></div>
+
+                                <div class="ep-modal-footer"><a href="https://eventprime.net/plans/" target="_blank">More Information</a></div>
                             </div>
-                        
+
                         </div>
                     </div>
                 </div>
@@ -196,6 +194,14 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
             </div>
 
         </div>
+        
+        <?php $external_integrations = apply_filters('ep_external_integrations',array());  ?>
+        <?php if(!empty($external_integrations)): ?>
+            <div class="ep-grid-section dbfl">
+                <div class="ep-grid-section-title dbfl"><?php _e('Integrate','eventprime-event-calendar-management'); ?></div>
+                <?php do_action('ep_ext_integrations',$post_id); ?>
+            </div>
+        <?php endif; ?>
 
     </div>
 
@@ -268,8 +274,5 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
             </div>
 
         </div>
-
-
     </div>
-
 </div>

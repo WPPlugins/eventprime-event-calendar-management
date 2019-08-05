@@ -226,6 +226,8 @@
                 </div>
             </div>
             
+            <?php do_action('ep_admin_event_popup'); ?>
+            
             <div class="form_errors">
                 <ul>
                     <li class="emfield_error" ng-repeat="error in  formErrors">

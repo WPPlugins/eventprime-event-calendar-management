@@ -151,6 +151,7 @@ class EventM_Service {
                 $type_model = $type_service->load_model_from_db($ev->event_type);
                 $event['bg_color'] = '#' . $type_model->color;
             }
+            $event = apply_filters('ep_admin_calendar_event',$event,$ev);
             array_push($data['events'],$event);
         }
         $data['performers']= EventM_Factory::get_service('EventM_Performer_Service')->get_all();
@@ -396,6 +397,7 @@ class EventM_Service {
     }
     
     public function save_popup_event($event){
+        $old_event= clone $event;
         $event->all_day=absint(event_m_get_param('all_day'));
         $start_date= sanitize_text_field(event_m_get_param('start_date'));
         $event->start_date= !empty($start_date) ? em_timestamp($start_date) : '';
@@ -427,7 +429,9 @@ class EventM_Service {
         $event->performer= event_m_get_param('performer');     
         $event->name= sanitize_text_field(strip_tags(event_m_get_param('title')));
         $event->enable_performer= absint(event_m_get_param('performer'));
+        $event = apply_filters('ep_before_saving_popup_event',$event);
         $event_id = $this->dao->save($event);
+        do_action('ep_popup_event_saved',$old_event,$event_id);
         return $event_id;
     }
    
@@ -886,7 +890,8 @@ class EventM_Service {
 
     public function load_model_from_db($id) {
         $event= $this->dao->get($id);
-        return $this->format_model_from_db($event);
+        $event= $this->format_model_from_db($event);
+        return apply_filters('loading_event_from_db',$event);
     }
 
     public function get_venues_dropdown() {
@@ -1107,7 +1112,7 @@ class EventM_Service {
         return $event;
     }
 
-    public function get_events_for_calendar_view() {
+    public function get_events_for_calendar_view($params) {
         $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
         $global_settings= $setting_service->load_model_from_db();
         $currency_symbol = "";
@@ -1124,6 +1129,8 @@ class EventM_Service {
         $type_service = EventM_Factory::get_service('EventTypeM_Service');
         if (empty($posts))
             return $events;
+        
+        $posts = apply_filters('ep_filter_front_events',$posts,$params);
         foreach ($posts as $post) {
             $event = $this->load_model_from_db($post->ID);
             $time_str = '';
@@ -1383,5 +1390,13 @@ class EventM_Service {
     
     public function update_model($model){
         $this->dao->save($model);
+    }
+    
+    public function set_meta($id,$key,$value){
+         $this->dao->set_meta($id,$key,$value);
+    }
+    
+    public function get_meta($id,$key){
+        return $this->dao->get_meta($id,$key);
     }
 }

@@ -42,4 +42,11 @@ class EventM_Event_Model extends EventM_Array_Model
     public $enable_booking = 1;
     public $en_ticket = 0;
     public $all_day=0;
+    
+    public function __construct(){
+        $dynamic_properties = apply_filters('ep_event_model_fields',array());
+        foreach($dynamic_properties as $key=>$val){
+            $this->$key = $val;
+        }
+    }
 }

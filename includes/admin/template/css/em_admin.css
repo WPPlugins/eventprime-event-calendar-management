@@ -2619,6 +2619,22 @@ img.ep-grid-icon {
 }
 
 
+/*---- PG integration ----*/
+
+.kikfyre .eminput select.pg-select-group {   
+    height: 60px;
+    padding: 0px;
+    overflow: auto;
+    padding: 10px 7px;
+    background-image: none;
+}
+
+#calendarPopup .emrow .eminput select.pg-select-group {
+    padding: 7px 7px;
+    height: 48px;
+    overflow: auto;
+}
+
 /* --- Responsive --*/
 
 @media only screen and (max-width:1400px)  {

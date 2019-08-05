@@ -565,6 +565,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                 $scope.calendarNewEventPopup.venue= event.venue;
                                 $scope.calendarNewEventPopup.event_type= event.event_type;
                                 $scope.calendarNewEventPopup.all_day= event.all_day;
+                                $(document).trigger('new_event_popup', [$scope.calendarNewEventPopup,event]);
                                 $scope.calendarEventDropped();
                             }
                             
@@ -613,6 +614,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                     $scope.calendarNewEventPopup.venues= $scope.data.venues;
                                     $scope.calendarNewEventPopup.event_types= $scope.data.event_types;
                                     $scope.calendarNewEventPopup.event_type=  calEvent.event_type;
+                                    $(document).trigger('new_event_popup', [$scope.calendarNewEventPopup,calEvent]);
                                     $("#em_edit_event_title").html(calEvent.title);
                                     $scope.formErrors=[];
                                     $scope.$apply();
@@ -687,6 +689,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                         similarEvents[i].id= ev.id;
                         similarEvents[i].performer= ev.performer;
                         similarEvents[i].venue= ev.venue;
+                        $(document).trigger('after_dropping_event',[similarEvents[i],ev]);
                         $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
                     }
                     }
@@ -738,6 +741,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                             similarEvents[i].bg_color= $scope.data.colors[ev.event_type];
                             similarEvents[i].backgroundColor="#" + $scope.data.colors[ev.event_type];
                         }
+                        $(document).trigger('after_saving_popup_event',[similarEvents[i],ev]);
                         $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
                     }
                     }

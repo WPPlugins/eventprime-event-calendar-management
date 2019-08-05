@@ -1,5 +1,5 @@
 <?php
-    $events= $event_service->get_events_for_calendar_view();
+    $events= $event_service->get_events_for_calendar_view($atts);
     $js_data=array('events' => $events,'view'=>$view);
     wp_localize_script('em-calendar-util', 'em_calendar_data',$js_data);
     wp_enqueue_script('em-calendar-util');
