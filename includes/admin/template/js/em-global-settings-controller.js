@@ -73,32 +73,32 @@ eventMagicApp.controller('globalSettingsCtrl', function ($scope, $http,EMRequest
     $scope.loadContentFromEditors= function()
     {
       
-        if(tinymce.get('registration_email_content')!=null)
+        if(typeof tinymce !== 'undefined' && tinymce.get('registration_email_content')!=null)
             $scope.data.options.registration_email_content= tinymce.get('registration_email_content').getContent();  
         else
            $scope.data.options.registration_email_content= jQuery('#registration_email_content').val();   
 
-        if(tinymce.get('booking_pending_email')!=null)
+        if(typeof tinymce !== 'undefined' && tinymce.get('booking_pending_email')!=null)
             $scope.data.options.booking_pending_email= tinymce.get('booking_pending_email').getContent(); 
         else
             $scope.data.options.booking_pending_email= jQuery('#booking_pending_email').val(); 
         
-        if(tinymce.get('booking_confirmed_email')!=null)
+        if(typeof tinymce !== 'undefined' && tinymce.get('booking_confirmed_email')!=null)
             $scope.data.options.booking_confirmed_email= tinymce.get('booking_confirmed_email').getContent();  
         else
             $scope.data.options.booking_confirmed_email= jQuery('#booking_confirmed_email').val(); 
         
-        if(tinymce.get('booking_cancelation_email')!=null)
+        if(typeof tinymce !== 'undefined' && tinymce.get('booking_cancelation_email')!=null)
              $scope.data.options.booking_cancelation_email= tinymce.get('booking_cancelation_email').getContent();  
         else
              $scope.data.options.booking_cancelation_email= jQuery('#booking_cancelation_email').val();
         
-        if(tinymce.get('booking_refund_email')!=null)
+        if(typeof tinymce !== 'undefined' && tinymce.get('booking_refund_email')!=null)
             $scope.data.options.booking_refund_email= tinymce.get('booking_refund_email').getContent();   
         else
             $scope.data.options.booking_refund_email= jQuery('#booking_refund_email').val(); 
         
-        if(tinymce.get('reset_password_mail')!=null)
+        if(typeof tinymce !== 'undefined' && tinymce.get('reset_password_mail')!=null)
             $scope.data.options.reset_password_mail= tinymce.get('reset_password_mail').getContent();   
         else
             $scope.data.options.reset_password_mail= jQuery('#reset_password_mail').val();

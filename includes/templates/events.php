@@ -2,7 +2,8 @@
 <?php
 wp_enqueue_script('em-public');
 $event_service = EventM_Factory::get_service('EventM_Service');
-$global_settings = new EventM_Global_Settings_Model();
+$gs_service = EventM_Factory::get_service('EventM_Setting_Service');
+$global_settings = $gs_service->load_model_from_db();
 global $wp;
 if (event_m_get_param('em_types')) {
     $type_id = event_m_get_param('em_types');
@@ -19,7 +20,7 @@ if (event_m_get_param('em_types')) {
     }
 }
 $currency_symbol = em_currency_symbol();
-$view = isset($_GET['events_view']) ? $_GET['events_view'] : 'month';
+$view = isset($_GET['events_view']) ? $_GET['events_view'] : $global_settings->default_cal_view;
 $form_action = !empty($events_page_id) ? get_permalink($events_page_id) : "";
 $form_action = add_query_arg('events_view', $view,$form_action);
 $request_data= $_REQUEST;

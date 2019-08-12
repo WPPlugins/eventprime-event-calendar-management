@@ -32,4 +32,5 @@ class EventM_Global_Settings_Model extends EventM_Array_Model
     public $paypal_api_username='';
     public $paypal_api_password='';
     public $paypal_api_sig='';
+    public $default_cal_view= 'month';
 }

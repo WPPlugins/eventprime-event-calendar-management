@@ -389,7 +389,27 @@ wp_enqueue_script('em-global-settings-controller'); ?>
                     </div>
                 </div> 
             </div>    
-
+            
+             <div ng-show="showPageGSettings">
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Default Calendar View', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <select id="default_cal_view" name="default_cal_view" ng-model="data.options.default_cal_view">
+                            <option value="month"><?php _e('Month','eventprime-event-calendar-management') ?></option>
+                            <option value="week"><?php _e('Week','eventprime-event-calendar-management') ?></option>
+                            <option value="day"><?php _e('Day','eventprime-event-calendar-management') ?></option>
+                            <option value="card"><?php _e('Card','eventprime-event-calendar-management') ?></option>
+                            <option value="list"><?php _e('List','eventprime-event-calendar-management') ?></option>
+                        </select>
+                    </div>                   
+                    <div class="emfield_error">
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Select the default view for the Event Calendar on the frontend.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div> 
+            </div>
+            
             <div ng-show="showPayments">
                 <div class="emrow kf_pricefield_checkbox">
                     <div class="emfield"> <?php _e('Payment Processor', 'eventprime-event-seating'); ?></div>

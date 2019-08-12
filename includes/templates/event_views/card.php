@@ -4,9 +4,6 @@
     $posts= $the_query->posts;
     $posts = apply_filters('ep_filter_front_events',$posts,$atts);
     $service= EventM_Factory::get_service('EventM_Service');
-    $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
-    $global_settings= $setting_service->load_model_from_db();
-    
 ?>  
 <div class="emagic">
     <?php if (!empty($posts)) : ?>
