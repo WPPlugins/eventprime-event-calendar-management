@@ -617,7 +617,7 @@ class EventM_Service {
         return $errors;
     }
 
-    public function get_events_the_query() {
+    public function get_events_the_query($custom_args=array()) {
         $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
         $gs = $setting_service->load_model_from_db();
         $hide_past_events = $gs->hide_past_events;
@@ -632,7 +632,6 @@ class EventM_Service {
         $search = event_m_get_param('em_s');
         $args = array(
                         'meta_key' => em_append_meta_key('start_date'),
-                        'numberposts' => -1,
                         'orderby' => 'meta_value',
                         'order' => 'ASC',
                         'posts_per_page' => 10,
@@ -691,6 +690,7 @@ class EventM_Service {
                 $args['tax_query']= $tax_query;
             }
         }
+        $args = wp_parse_args($custom_args, $args);
         add_filter('posts_orderby', 'em_posts_order_by');
         $wp_query = new WP_Query($args);
         remove_filter('posts_orderby', 'em_posts_order_by');
@@ -1122,7 +1122,7 @@ class EventM_Service {
         } else {
             $currency_symbol = EM_DEFAULT_CURRENCY;
         }
-        $the_query = $this->get_events_the_query();
+        $the_query = $this->get_events_the_query(array('nopaging'=>true));
         $posts = $the_query->posts;
         $events = array();
         $performer_service = EventM_Factory::get_service('EventM_Performer_Service');
