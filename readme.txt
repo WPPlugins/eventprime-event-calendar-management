@@ -1,10 +1,11 @@
 ﻿=== EventPrime - Event Calendar Management ===
 Contributors: metagauss
 Donate link: http://eventprime.net/
-Tags: event, events, event management, event list, event registration, event booking, event calendar
-Requires at least: 3.5
+Tags: event, events, calendar, organizer, booking, event management, event list, event registration
+Requires at least: 4.8
 Tested up to: 5.2
-Stable tag: 1.2.8
+Requires PHP: 5.6
+Stable tag: 1.2.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,7 +71,7 @@ EventPrime also allows you to create individual entity pages using shortcodes wi
 
 = User Account Area =
 
-The Directory and Single entity pages are for displaying Events and related entities. For a user to see his/her own activity with events, EventPrime offers a full-fledged User Account Area on the front-end. With this page, users can login and manage their event booking. Users can also cancel their event booking and find directions to an Event Site.
+The Directory and Single entity pages are for displaying Events and related entities. For a user to see his/her own activity with events, our event booking plugin offers a full-fledged User Account Area on the front-end. With this EventPrime page, users can login and manage their event booking. Users can also cancel their event booking and find directions to Event Sites where Events are booked.
 
 == Widgets ==
 
@@ -117,19 +118,22 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Screenshots ==
 
-1. screenshot-1.png
-2. screenshot-2.png
-3. screenshot-3.png
-4. screenshot-4.png
-5. screenshot-5.png
-6. screenshot-6.png
-7. screenshot-7.png
-8. screenshot-8.png
-9. screenshot-9.png
-10. screenshot-10.png
-11. screenshot-11.png
+1. Event Manager Calendar Backend Page
+2. Event Type Manager Backend Page
+3. Event Site Manager Backend Page
+4. Performer Manager Backend Page
+5. Add New Event Backend Form
+6. Event Dashboard Configuration Options
+7. Event Settings Backend Form
+8. Global Settings Configuration Options
+9. Shortcodes Backend Page
+10. All Events Card View on Frontend
+11. All Events Calendar View on Frontend
 
 == Changelog ==
+
+= 1.2.9 =
+* Added sorting options for Performers page in the backend
 
 = 1.2.8 =
 * Fixed an issue with frontend event pagination
@@ -194,6 +198,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.2.9 =
+* Added sorting options for Performers page in the backend
 
 = 1.2.8 =
 * Fixed an issue with frontend event pagination

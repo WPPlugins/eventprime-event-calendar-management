@@ -1,5 +1,6 @@
 <div class="kikfyre" ng-app="eventMagicApp" ng-controller="performerCtrl" ng-init="initialize('list')" ng-cloak>
-    <div class="kf_progress_screen" ng-show="requestInProgress"></div>   
+    <div class="kf_progress_screen" ng-show="requestInProgress"></div>
+    <div class="kf-hidden" style="{{requestInProgress ?'display:none':'display:block'}}">
     <div class="kf-operationsbar dbfl">
          <div class="kf-title difl">
         <?php $manager_navs= em_manager_navs(); ?>
@@ -15,6 +16,10 @@
                 <li><a ng-href="<?php echo admin_url('/admin.php?page=em_performers&tab=add'); ?>"><?php _e('Add New','eventprime-event-calendar-management'); ?></a></li>
                 <li><button class="em_action_bar_button" ng-click="deletePosts()" ng-disabled="selections.length == 0" ><?php _e('Delete','eventprime-event-calendar-management'); ?></button></li>
                 <li> <input type="checkbox" ng-model="selectedAll" ng-click="checkAll()"  ng-checked="selections.length == data.posts.length"id="select_all"/><label for="select_all"><?php _e('Select All','eventprime-event-calendar-management'); ?></label></li>
+                <li class="kf-toggle difr"><?php _e('Sort By', 'eventprime-event-calendar-management'); ?>
+                    <select class="kf-dropdown" ng-change="preparePerformerListPage(sort_option)" ng-options="sort_option.key as sort_option.label for sort_option in data.sort_options" ng-model="data.sort_option">
+                    </select>                                 
+                </li>
             </ul>
         </div>
 
@@ -26,12 +31,12 @@
             <div class="kf_cover_image dbfl"><img ng-show="post.cover_image_url" ng-src="{{post.cover_image_url}}" /></div>
            <div class="kf-card-content dbfl">
                <div class="kf-card-title dbfl kf-wrap"><input type="checkbox" ng-model="post.Selected" ng-click="selectPost(post.id)"  ng-true-value="{{post.id}}" ng-false-value="0" id="{{post.name}}"><label for="{{post.name}}">{{post.name}}</label></div>
-               <div class="kf-card-info dbfl">
+               <div class="dbfl">
             <div class="kf-per-role"> 
                     {{post.role}}
             </div>
-                <div class="kf-per-role"> 
-                    Event(s) {{post.events}}
+            <div class="kf_upcoming dbfl"> 
+                <?php _e('Event(s)', 'eventprime-event-calendar-management'); ?> <span class="kf_upcoming_count">{{post.events}}</span>
             </div>
                </div>
             <div class="em_venue_name kf_performer_descp kf-wrap dbfl">
@@ -56,6 +61,7 @@
              <li class="difl" dir-paginate="post in data.total_posts | itemsPerPage: data.pagination_limit"></li>
         </ul>
          <dir-pagination-controls on-page-change="pageChanged(newPageNumber)"></dir-pagination-controls>
+    </div>
     </div>
 </div>
 

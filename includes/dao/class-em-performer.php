@@ -53,10 +53,10 @@ class EventM_Performer_DAO extends EventM_Post_Dao
     
     public function get_all($args= array()){
         $default = array(
-	'orderby'          => 'date',
+	'orderby'          => 'title',
         'numberposts'      => -1,
         'offset'           => 0,     
-	'order'            => 'DESC',
+	'order'            => 'ASC',
 	'post_type'        => $this->post_type,
 	'post_status'      => 'publish');
         $args= wp_parse_args($args, $default);  

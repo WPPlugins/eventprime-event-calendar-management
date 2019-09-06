@@ -45,16 +45,15 @@ class EventM_Performer_Service {
     {
         $response= new stdClass();
         $response->posts= array();
-         
+        $sort_option = event_m_get_param('sort_option');
+        
         // Get all the performers (posts)
         $args = array(
-            'posts_per_page' => EM_PAGINATION_LIMIT,
-            'offset' => ((int) event_m_get_param('paged')-1) * EM_PAGINATION_LIMIT,
             'post_type' => EM_PERFORMER_POST_TYPE,
             'post_status' => 'publish');
         $performers = $this->get_all($args);
        
-        // Couting number of events for the performer
+        // Counting number of events for the performer
         $event_count= array();
         $event_service = EventM_Factory::get_service('EventM_Service');
         $events= $event_service->get_all();
@@ -81,10 +80,21 @@ class EventM_Performer_Service {
            $response->posts[]= $performer;
         }
         
+        // Loading default sorting options
+        $response->sort_options = em_array_to_options(
+            array(
+                "name" => __('Alphabetically', 'eventprime-event-calendar-management'),
+                "count" => __('No. of events', 'eventprime-event-calendar-management')
+            )
+        );
+        
         $post_count_obj = wp_count_posts($this->dao->post_type);
         $post_count= $post_count_obj->publish;
+        
+        $response->sort_option = $sort_option;
         $response->total_posts= range(1,$post_count);
         $response->pagination_limit= EM_PAGINATION_LIMIT;
+        $response->offset= ((int) event_m_get_param('paged')-1) * EM_PAGINATION_LIMIT;
         return $response;
     }
     

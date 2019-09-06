@@ -5,7 +5,7 @@ class EventM_Constants
     static public $status= array('completed'=>"Completed",
                                  'cancelled'=>"Cancelled",
                                  'pending'=>"Pending",
-                                 'draft'=>'Draft',
+                                 'draft'=>"Draft",
                                  'refunded'=>"Refunded"
     );
     
@@ -72,7 +72,7 @@ class EventM_Constants
         
         );
     
-    static private $fonts= array("FreeSerif","Courier","Helvetica","Times");
+    static private $fonts = array("FreeSerif","Courier","Helvetica","Times");
     
     static public function get_currencies_cons(){
         return self::$currencies;

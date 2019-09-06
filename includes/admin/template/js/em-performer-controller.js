@@ -2,9 +2,10 @@
 /*
  * Performer Controller
  */
-eventMagicApp.controller('performerCtrl', function ($scope, $http, MediaUploader, PostUtility, EMRequest) {
+eventMagicApp.controller('performerCtrl', function ($scope, $http, $filter, MediaUploader, PostUtility, EMRequest) {
     $scope.data = {};
     var post_id = 0;
+    $scope.data.sort_option = "name";
     $scope.paged = 1;
     $scope.selections = [];
     $scope.post_edit = false;
@@ -112,6 +113,7 @@ eventMagicApp.controller('performerCtrl', function ($scope, $http, MediaUploader
     }
 
     $scope.preparePerformerListPage = function () {
+        var sortBy = $scope.data.sort_option;
         $scope.data.em_request_context = 'admin_performers';
         $scope.data.paged = $scope.paged;
         $scope.progressStart();
@@ -120,6 +122,11 @@ eventMagicApp.controller('performerCtrl', function ($scope, $http, MediaUploader
             if(!responseBody.success)
                 return;
             $scope.data = responseBody.data;
+            if(sortBy == "count")
+               $scope.data.posts = $filter('orderBy')($scope.data.posts,'events',true);
+            else if(sortBy == "name")
+               $scope.data.posts = $filter('orderBy')($scope.data.posts,'name',false);
+            $scope.data.posts = $filter('limitTo')($scope.data.posts,$scope.data.pagination_limit,$scope.data.offset);
             $scope.progressStop();
         });
     }
