@@ -520,10 +520,10 @@ function em_is_user_admin() {
 
 function em_manager_navs(){
     $manager_navs= array(
-                        array('key'=>'event_magic','label'=>__('Events Manager','eventprime-event-calendar-management')),
+                        array('key'=>'event_magic','label'=>__('Event Manager','eventprime-event-calendar-management')),
                         array('key'=>'em_event_types','label'=>__('Event Type Manager','eventprime-event-calendar-management')),
                         array('key'=>'em_venues','label'=>__('Event Site Manager','eventprime-event-calendar-management')),
-                        array('key'=>'em_performers','label'=>__('Performers Manager','eventprime-event-calendar-management'))    
+                        array('key'=>'em_performers','label'=>__('Performer Manager','eventprime-event-calendar-management'))    
                     );
     $manager_navs= apply_filters('event_magic_manager_navs',$manager_navs);
     return $manager_navs;

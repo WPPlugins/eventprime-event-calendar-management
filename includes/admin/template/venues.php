@@ -1,3 +1,8 @@
+<?php
+    $gs_service = EventM_Factory::get_service('EventM_Setting_Service');
+    $gs_model = $gs_service->load_model_from_db();
+    $frontend_page_link = get_page_link($gs_model->venues_page);
+?>
 <div class="kikfyre" ng-app="eventMagicApp" ng-controller="venueCtrl" ng-init="initialize('list')" ng-cloak>
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>  
     <div class="kf-hidden" style="{{requestInProgress ?'display:none':'display:block'}}">
@@ -10,8 +15,9 @@
                     <?php endforeach; ?>
                 </select>
             </div>
+            <div class="difr ep-support-links"><a target="__blank" href="https://eventprime.net/contact/"><?php _e('Submit Support Ticket', 'eventprime-event-calendar-management'); ?></a></div>
+            <div class="difr ep-support-links"><a target="__blank" href="<?php echo $frontend_page_link; ?>"><?php _e('Frontend', 'eventprime-event-calendar-management'); ?></a></div>
             <div class="kf-icons difl">
-
             </div>
             <div class="kf-nav dbfl">
                 <ul class="dbfl">
@@ -20,6 +26,7 @@
                     <li> <input type="checkbox" ng-model="selectedAll" ng-click="checkAllVENUES()" ng-checked="selections.length == data.terms.length" id="select_all"/>
                         <label for="select_all"><?php _e('Select All', 'eventprime-event-calendar-management'); ?></label>
                     </li>
+                    <li><a target="_blank" href="https://eventprime.net/how-showcase-event-location-details-event-sites/"><?php _e('Event Sites Guide','eventprime-event-calendar-management'); ?> <span class="dashicons dashicons-book-alt"></span></a></li>
                     <li class="kf-toggle difr"><?php _e('Sort By', 'eventprime-event-calendar-management'); ?>
                         <select class="kf-dropdown" ng-change="prepareVenueListPage(sort_option)" ng-options="sort_option.key as sort_option.label for sort_option in data.sort_options" ng-model="data.sort_option">
                         </select>                                 

@@ -1,3 +1,8 @@
+<?php
+    $gs_service = EventM_Factory::get_service('EventM_Setting_Service');
+    $gs_model = $gs_service->load_model_from_db();
+    $frontend_page_link = get_page_link($gs_model->events_page);
+?>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 <div class="kikfyre" ng-app="eventMagicApp" ng-controller="eventCtrl" ng-init="initialize('list')" ng-cloak>
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
@@ -10,8 +15,8 @@
                 <?php endforeach; ?>
             </select>	
         </div>
-
-        <div class="difr ep-support-links"><a target="__blank" href="https://eventprime.net/contact-us"><?php _e('Submit Support Ticket', 'eventprime-event-calendar-management'); ?></a></div>
+        <div class="difr ep-support-links"><a target="__blank" href="https://eventprime.net/contact/"><?php _e('Submit Support Ticket', 'eventprime-event-calendar-management'); ?></a></div>
+        <div class="difr ep-support-links"><a target="__blank" href="<?php echo $frontend_page_link; ?>"><?php _e('Frontend', 'eventprime-event-calendar-management'); ?></a></div>
         <div class="kf-nav dbfl">
             <ul class="dbfl">
                 <li><a ng-click="addNewPopup()"><?php _e('Add New', 'eventprime-event-calendar-management'); ?></a></li>

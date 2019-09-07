@@ -4,23 +4,18 @@
     
     <div class="kf-operationsbar dbfl">
         <div class="kf-title difl"><?php _e('Attendees','eventprime-event-calendar-management'); ?></div>
-
+        <div class="difr ep-support-links"><a target="__blank" href="https://eventprime.net/contact/"><?php _e('Submit Support Ticket', 'eventprime-event-calendar-management'); ?></a></div>
         <div class="kf-nav dbfl">
             <ul>
-              
                  <li>
                      <form action="admin-ajax.php?action=em_export_bookings" method="post" name="em_booking_export">
                           <a ng-click="prepare_export_link(true)" class="export_data" ><?php _e('Export All','eventprime-event-calendar-management'); ?></a>
                           <input type="hidden" name="post_query" id="em_post_query" />
                           <input type="hidden" name="selected_bookings" id="em_selected_bookings">
-                         
                      </form>
-                    
                  </li>
-
-
                 <li><button ng-disabled="selections.length == 0"  ng-click="deletePosts()"><?php _e('Delete','eventprime-event-calendar-management'); ?></button></li>
-
+                <li><a target="_blank" href="https://eventprime.net/how-manage-attendees-wordpress-events/"><?php _e('Attendee Manager Guide','eventprime-event-calendar-management'); ?> <span class="dashicons dashicons-book-alt"></span></a></li>
                 <li class="kf-toggle difr">
                     <?php _e('Displaying For','eventprime-event-calendar-management'); ?>
                     <select class="kf-dropdown" id="em_form_dropdown" ng-change="filter()" name="event" ng-model="data.event" 

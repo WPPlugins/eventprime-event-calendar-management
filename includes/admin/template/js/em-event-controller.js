@@ -1129,7 +1129,6 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                 }
             });
         });
-
     }
 });
 
