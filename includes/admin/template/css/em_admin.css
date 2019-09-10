@@ -355,11 +355,7 @@ dir-pagination-controls {display: block; float: right;}
     
 }
 
-.kikfyre .emagic-event-cards .kf-card .ep-card-info { 
-    display: none;
-}
-
-.kikfyre .emagic-event-cards .kf-card:hover .ep-card-info {
+.kikfyre .emagic-event-cards .kf-card .ep-card-info {
     position: absolute;
     bottom: 5px;
     left: 0px;
@@ -370,13 +366,6 @@ dir-pagination-controls {display: block; float: right;}
     padding: 5px 40px;
 }
 
-
-.kikfyre .emagic-event-cards .kf-card:hover .ep-card-info {
-    animation-duration: 0.3s;
-    animation-timing-function: ease-out;
-    animation-fill-mode: both;
-}
-
 @keyframes ep-fadeIn {
     from {
         opacity: 0;
@@ -385,11 +374,6 @@ dir-pagination-controls {display: block; float: right;}
         opacity: 1;
     }
 }
-
-.kikfyre .emagic-event-cards .kf-card .ep-card-info {
-    animation-name: ep-fadeIn;
-}
-
 
 .kikfyre .emagic-event-cards .kf-card .ep-card-event-dash{   
     text-align: center;
@@ -1397,6 +1381,9 @@ img.content-asset {
     top: 50px;
     max-height: 100%;
     z-index: 9999;
+    -webkit-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.4);
+    -moz-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.4);
+    box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.4);
 }
 
 .kikfyre .ep-modal-overlay {
@@ -2163,7 +2150,7 @@ img.ep-grid-icon {
     font-size: 22px;
     width: 60px;
     cursor: pointer;
-    margin: 12px;
+    margin: 20px;
     float: right;
 }
 
@@ -2322,6 +2309,8 @@ img.ep-grid-icon {
 }
 
 #em_calendar .fc-view-container .fc-list-view .fc-list-table .fc-list-item .fc-event-dot { background-color: #fff;}
+
+#em_calendar .fc-event { background-color: #0087be; }
 
 /*--- Event Details Popup ------*/
 

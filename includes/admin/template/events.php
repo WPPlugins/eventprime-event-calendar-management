@@ -28,9 +28,9 @@
                 <li class="kf-toggle difr"><?php _e('View As', 'eventprime-event-calendar-management'); ?>
                     <select class="kf-dropdown" ng-change="changeEventView()" ng-model="default_view">
                         <option value="month"><?php _e('Month', 'eventprime-event-calendar-management'); ?></option>
-                        <option value="listWeek"><?php _e('List', 'eventprime-event-calendar-management'); ?></option>
-                        <option value="basicDay"><?php _e('Day', 'eventprime-event-calendar-management'); ?></option>
                         <option value="basicWeek"><?php _e('Week', 'eventprime-event-calendar-management'); ?></option>
+                        <option value="basicDay"><?php _e('Day', 'eventprime-event-calendar-management'); ?></option>
+                        <option value="listWeek"><?php _e('List', 'eventprime-event-calendar-management'); ?></option>
                         <option value="cards"><?php _e('Cards', 'eventprime-event-calendar-management'); ?></option>
                     </select>
                 </li>
@@ -68,7 +68,7 @@
                     <div class="kf-card-info kf-wrap dbfl" ng-show="post.venue_name"><?php _e('at', 'eventprime-event-calendar-management'); ?>
                         <span title="{{post.venue_name}}"> {{post.venue_name}}</span>
                     </div>
-                    <div class="kf-card-info kf-wrap dbfl em_event_date"><?php _e('on', 'eventprime-event-calendar-management'); ?>
+                    <div class="kf-card-info kf-wrap dbfl em_event_date">
                         <span>{{post.between}}</span>
                     </div> 
                     <div class="kf-event-progress dbfl" ng-show="post.capacity > 0"> 
@@ -115,7 +115,7 @@
                 <div class="ep-modal-wrap ep-add-newevent">
                     <form  name="calendarForm" ng-submit="savePopupEvent(calendarForm.$valid)" novalidate >
                         <div class="ep-modal-titlebar">
-                            <div class="ep-modal-title"><?php _e('Add Event', 'eventprime-event-calendar-management'); ?></div>
+                            <div class="ep-modal-title"><?php _e('Add New Event', 'eventprime-event-calendar-management'); ?></div>
                             <span class="ep-modal-close" ng-click="addNewClicked = false;" >&times;</span>
                         </div>
 
@@ -123,7 +123,7 @@
 
                         <div class="emrow">
                             <div class="eminput">
-                                <input type="text" ng-model="calendarNewEventPopup.title" placeholder="<?php _e('Add Title', 'eventprime-event-calendar-management'); ?>" />
+                                <input type="text" ng-model="calendarNewEventPopup.title" placeholder="<?php _e('Add Event Title...', 'eventprime-event-calendar-management'); ?>" />
                             </div>
                         </div>
 

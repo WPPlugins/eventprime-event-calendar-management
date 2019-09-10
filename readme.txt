@@ -5,7 +5,7 @@ Tags: event, events, calendar, organizer, booking, event management, event list,
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.3.1 =
+* Minor UI improvements to the Event Calendar display
+
 = 1.3.0 =
 * More tutorial links added to the backend
 * Linked frontend pages for Events, Event Types, Event Sites, and Performers from their backend pages
@@ -202,6 +205,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+* Minor UI improvements to the Event Calendar display
 
 = 1.3.0 =
 * More tutorial links added to the backend

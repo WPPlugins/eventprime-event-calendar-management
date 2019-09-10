@@ -54,6 +54,7 @@ class EventM_Service {
     public function load_list_page() {
         $gs = EventM_Factory::get_service('EventM_Setting_Service');
         $gs_model = $gs->load_model_from_db();
+        $type_service = EventM_Factory::get_service('EventTypeM_Service');
         
         $response = new stdClass();		             
         $response->posts = array();	
@@ -126,8 +127,30 @@ class EventM_Service {
         foreach($temp_venues as $index=>$v){
             array_push($venues,array('id'=>$v->id,'name'=>$v->name));
         }
-        $response->venues[]= array('id'=>0,'name'=>__('Add Event Site'));
+        $response->venues[]= array('id'=>0,'name'=>__('Select Event Site'));
         $response->venues= array_merge($response->venues,$venues);
+        if(empty($venues)){
+            $response->venues= array();
+        }
+        $types = $type_service->get_types();
+        $event_types = array();
+        $colors= array();
+        if(!empty($types)){
+            // Insert default value 
+            $tmp = new stdClass();
+            $tmp->id = 0;
+            $tmp->name = __('Select Event Type', 'eventprime-event-calendar-management');
+            $event_types[] = $tmp;
+            foreach ($types as $type) {
+                $tmp = new stdClass();
+                $tmp->name = $type->name;
+                $tmp->id = $type->id;
+                $colors[$type->id]= $type->color;
+                $event_types[] = $tmp;
+            }
+        }
+        $response->event_types=$event_types;
+        $response->colors=$colors;
         
         return $response;
     }
@@ -160,7 +183,7 @@ class EventM_Service {
         foreach($temp_venues as $index=>$v){
             array_push($venues,array('id'=>$v->id,'name'=>$v->name));
         }
-        $data['venues'][]= array('id'=>0,'name'=>__('Add Site'));
+        $data['venues'][]= array('id'=>0,'name'=>__('Select Event Site'));
         $data['venues']= array_merge($data['venues'],$venues);
         if(empty($venues)){
             $data['venues']= array();

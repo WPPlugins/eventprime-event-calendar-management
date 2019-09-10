@@ -3334,6 +3334,7 @@ Widgets
     text-align:left;
 }
 
+#em_calendar .fc-event { background-color: #0087be; }
 
 /*--- Event Types ------*/
 
@@ -3345,7 +3346,7 @@ Widgets
 
 .ep-event-types .ep-event-type {
     float: left;
-    margin-right: 10px;
+    margin-right: 20px;
 }
 
 .ep-event-types .ep-event-title {   
@@ -3389,7 +3390,7 @@ Widgets
     width: 15px;
     height: 15px;
     display: inline-block;
-    margin: 5px 0px 0px 4px;
+    margin: 5px 0px -2px 3px;
 }
 
 .ep_menu_item_hide {
