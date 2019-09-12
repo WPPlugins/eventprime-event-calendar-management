@@ -90,7 +90,7 @@ function em_gcal_create_event(eventData) {
     var resource = {
         "summary": eventData.eventTitle,
         "start": {
-          "dateTime": new Date(eventData.s_date ).toISOString()
+          "dateTime": new Date(eventData.s_date).toISOString()
         },
         "end": {
           "dateTime": new Date(eventData.e_date).toISOString()
@@ -104,9 +104,15 @@ function em_gcal_create_event(eventData) {
   
     // execute the request and do something with response
     request.execute(function(resp) {
-      
-      jQuery(".GCal-confirm-message").html("Your event is added to the calendar.Please click <a href='"+resp.htmlLink+"' target=_blank>"+resp.htmlLink+"</a>");
-      //jQuery("#pm_reset_passerror").html(resp.htmlLink);
-       jQuery("#pm-change-password-dialog, .pm-popup-mask").css('display','block');
+      if (typeof resp.htmlLink !== 'undefined') {
+          jQuery(".GCal-confirm-message").html("The Event is now added to your Google Calendar. Please click <a href='"+resp.htmlLink+"' target=_blank>here</a>.");
+          //jQuery("#pm_reset_passerror").html(resp.htmlLink);
+          jQuery("#pm-change-password-dialog, .pm-popup-mask").css('display','block');
+      } else {
+          jQuery(".pm-popup-title .title").text("Error");
+          jQuery(".GCal-confirm-message").html("Unknown error. Event not added to your Google Calendar.");
+          //jQuery("#pm_reset_passerror").html(resp.htmlLink);
+          jQuery("#pm-change-password-dialog, .pm-popup-mask").css('display','block');
+      }
     });
 }

@@ -1383,9 +1383,10 @@ class EventM_Service {
                                 </div></div>'; 
         }
         
-        $popup_html .= '<div class="ep-shortcode dbfl">[em_event id="'.$event->id.'"]</div>';
+        $popup_html .= '<div class="ep-shortcode dbfl"><i class="material-icons">code</i>[em_event id="'.$event->id.'"]</div>';
         $link= '<a href="'.admin_url('admin.php?page=em_dashboard&post_id='.$event->id).'">'.__('Dashboard','eventprime-event-calendar-management').'</a>';
-        $popup_html .= '<div class="ep-dashboard-link dbfl">'.$link.'</div>';
+        $settings_link= '<a style="float:right;" href="'.admin_url('admin.php?page=em_dashboard&tab=setting&post_id='.$event->id).'">'.__('Settings','eventprime-event-calendar-management').'</a>';
+        $popup_html .= '<div class="ep-dashboard-link dbfl">'.$link.$settings_link.'</div>';
         $popup_html .= '</div></div>';
         return $popup_html;
     }

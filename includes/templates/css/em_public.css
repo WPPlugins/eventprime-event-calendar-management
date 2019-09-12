@@ -156,10 +156,13 @@
     color: transparent;
 }
 
-.emagic .em_bg {
+/* Disabling CSS for Event Search Button on Frontend
+.emagic .em_bg,
+.emagic input[type="submit"].em_bg,
+.emagic input[type="submit"].em_bg:hover {
     background-color: rgba(150, 150, 150, 0.1);
-    color: #fff;
 }
+*/
 
 .emagic .em_bg_lt {
     background-color: #fafafa;
@@ -3321,7 +3324,6 @@ Widgets
     border-radius: 0px;
     border: 0px;
     font-size: 12px;
-
     line-height: 20px;
    
 }
@@ -3334,7 +3336,11 @@ Widgets
     text-align:left;
 }
 
-#em_calendar .fc-event { background-color: #0087be; }
+#em_calendar a.fc-event,
+#em_calendar fc-event {
+    background-color: #0087be;
+    color: #fff;
+}
 
 /*--- Event Types ------*/
 

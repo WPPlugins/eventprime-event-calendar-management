@@ -2368,6 +2368,11 @@ img.ep-grid-icon {
     display: grid;
 }
 
+.kikfyre .em_event_detail_popup .ep-event-detail-wrap .ep-shortcode {
+    color: #000;
+    color: rgba(0, 0, 0, 0.70);
+}
+
 .kikfyre .em_event_detail_popup .ep-event-detail-row {  
     font-size: 12px;
     color: #000;
@@ -2377,7 +2382,15 @@ img.ep-grid-icon {
 
 .kikfyre .em_event_detail_popup .ep-event-detail-row i {  
     float: left;
-    margin-right: 5px;}
+    margin-right: 5px;
+    margin-top: -4px;
+}
+
+.kikfyre .em_event_detail_popup .ep-event-detail-wrap .ep-shortcode i {   
+    float: left;
+    margin-right: 5px;
+    margin-top: -4px;
+}
 
 .kikfyre .em_event_detail_popup .ep-event-detail-wrap #progressbar {
     width: 100%;
