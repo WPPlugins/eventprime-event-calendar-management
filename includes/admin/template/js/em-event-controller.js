@@ -892,31 +892,35 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         return String.fromCharCode(65 + parseInt(rowIndex)) + indexNumber;
     }
     
-      $scope.add_event_tourCompleted= function()
-    {
-        EMRequest.send('em_add_event_tour_completed',$scope.data.post).then(function(response){
+    $scope.add_event_tourCompleted= function() {
+        EMRequest.send('em_add_event_tour_completed',$scope.data.post).then(function(response) {
            
         });
     }
-    $scope.events_tourCompleted= function()
-    {
-        EMRequest.send('em_event_tour_completed',$scope.data.post).then(function(response){
+    
+    $scope.events_tourCompleted= function() {
+        EMRequest.send('em_event_tour_completed',$scope.data.post).then(function(response) {
         
         });
     }
+    
     var event_tour_status = jQuery("#em_tour-status").val();
+    
     $scope.event_tour = function() {
-   
-        if(event_tour_status == 0){
+        if(event_tour_status == 0) {
             jQuery("#em-events-joytips").joyride({
-                    tipLocation: 'bottom',
-                    autoStart: true,
-                    nubPosition: 'top',
-                    tipAnimation: 'fade',
-                    scrollSpeed: 500,
-                    tipAdjustmentY:-30,
-                    postRideCallback: $scope.events_tourCompleted
+                tipLocation: 'bottom',
+                autoStart: true,
+                nubPosition: 'auto',
+                tipAnimation: 'fade',
+                next_button: true,
+                prev_button: true,
+                scrollSpeed: 500,
+                tipAdjustmentY: -30,
+                postRideCallback: $scope.events_tourCompleted
             });
+        } else {
+            $scope.another_tour();
         }
     };
     

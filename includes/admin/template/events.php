@@ -2,9 +2,11 @@
     $gs_service = EventM_Factory::get_service('EventM_Setting_Service');
     $gs_model = $gs_service->load_model_from_db();
     $frontend_page_link = get_page_link($gs_model->events_page);
+    $tour_status = get_option(EM_GLOBAL_SETTINGS)['event_tour'];
 ?>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 <div class="kikfyre" ng-app="eventMagicApp" ng-controller="eventCtrl" ng-init="initialize('list')" ng-cloak>
+    <input id="em_tour-status" type="hidden" value="<?php echo $tour_status; ?>">
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
     <div class="kf-operationsbar dbfl">
         <div class="kf-title difl">
@@ -15,17 +17,18 @@
                 <?php endforeach; ?>
             </select>	
         </div>
-        <div class="difr ep-support-links"><a target="__blank" href="https://eventprime.net/contact/"><?php _e('Submit Support Ticket', 'eventprime-event-calendar-management'); ?></a></div>
-        <div class="difr ep-support-links"><a target="__blank" href="<?php echo $frontend_page_link; ?>"><?php _e('Frontend', 'eventprime-event-calendar-management'); ?></a></div>
+        <div class="difr ep-support-links" id="em_support_link"><a target="__blank" href="https://eventprime.net/contact/"><?php _e('Submit Support Ticket', 'eventprime-event-calendar-management'); ?></a></div>
+        <div class="difr ep-support-links" id="em_frontend_link"><a target="__blank" href="<?php echo $frontend_page_link; ?>"><?php _e('Frontend', 'eventprime-event-calendar-management'); ?></a></div>
+        <div class="difr ep-support-links"><a id="tour_link" href="#" ng-click="event_tour()"><?php _e('Tour','eventprime-event-calendar-management'); ?></a></div>
         <div class="kf-nav dbfl">
             <ul class="dbfl">
-                <li><a ng-click="addNewPopup()"><?php _e('Add New', 'eventprime-event-calendar-management'); ?></a></li>
-                <li><button class="em_action_bar_button" ng-click="duplicatePosts()" ng-disabled="selectedAll || selections.length == 0" ><?php _e('Duplicate', 'eventprime-event-calendar-management'); ?></button></li>
-                <li><button class="em_action_bar_button" ng-click="deletePost()" ng-disabled="selections.length == 0" ><?php _e('Delete', 'eventprime-event-calendar-management'); ?></button></li>
-                <li id="em_select_events"><input type="checkbox" id="em_select_all" ng-model="selectedAll" ng-click="checkAll()" ng-true-value='true'/><label for="em_select_all"><?php _e('Select All', 'eventprime-event-calendar-management'); ?></label></li>
-                <li ng-show="eventView == 'cards'"><input type="checkbox" ng-model="data.hideExpired" ng-click="prepareEventListPage(hideExpired)" ng-true-value="1" id="hide_expired"/><label for="hide_expired"><?php _e('Hide Past Events', 'eventprime-event-calendar-management'); ?></label></li>
-                <li><a target="_blank" href="https://eventprime.net/starter-guide/"><?php _e('Starter Guide','eventprime-event-calendar-management'); ?> <span class="dashicons dashicons-book-alt"></span> </a> </li>
-                <li class="kf-toggle difr"><?php _e('View As', 'eventprime-event-calendar-management'); ?>
+                <li id="em_add_new_link"><a ng-click="addNewPopup()"><?php _e('Add New', 'eventprime-event-calendar-management'); ?></a></li>
+                <li id="em_duplicate_link" ng-show="eventView == 'cards'"><button class="em_action_bar_button" ng-click="duplicatePosts()" ng-disabled="selectedAll || selections.length == 0" ><?php _e('Duplicate', 'eventprime-event-calendar-management'); ?></button></li>
+                <li id="em_delete_link" ng-show="eventView == 'cards'"><button class="em_action_bar_button" ng-click="deletePost()" ng-disabled="selections.length == 0" ><?php _e('Delete', 'eventprime-event-calendar-management'); ?></button></li>
+                <li id="em_select_events" ng-show="eventView == 'cards'"><input type="checkbox" id="em_select_all" ng-model="selectedAll" ng-click="checkAll()" ng-true-value='true'/><label for="em_select_all"><?php _e('Select All', 'eventprime-event-calendar-management'); ?></label></li>
+                <li id="em_hide_link" ng-show="eventView == 'cards'"><input type="checkbox" ng-model="data.hideExpired" ng-click="prepareEventListPage(hideExpired)" ng-true-value="1" id="hide_expired"/><label for="hide_expired"><?php _e('Hide Past Events', 'eventprime-event-calendar-management'); ?></label></li>
+                <li id="em_guide_link"><a target="_blank" href="https://eventprime.net/starter-guide/"><?php _e('Starter Guide','eventprime-event-calendar-management'); ?> <span class="dashicons dashicons-book-alt"></span></a></li>
+                <li id="em_view_selector" class="kf-toggle difr"><?php _e('View As', 'eventprime-event-calendar-management'); ?>
                     <select class="kf-dropdown" ng-change="changeEventView()" ng-model="default_view">
                         <option value="month"><?php _e('Month', 'eventprime-event-calendar-management'); ?></option>
                         <option value="basicWeek"><?php _e('Week', 'eventprime-event-calendar-management'); ?></option>
@@ -244,8 +247,28 @@
                 <div ng-show="calendarNewEventPopup.id > 0" class="epcalendarPopup-dash"><a ng-href="<?php echo admin_url('admin.php?page=em_dashboard') ?>&post_id={{calendarNewEventPopup.id}}"><?php _e('Dashboard', 'eventprime-event-calendar-management') ?></a></div>
                 <div class="epcalendarPopup-save"><button type="submit"  ng-disabled="calendarForm.$invalid || requestInProgress"><?php _e('Save', 'eventprime-event-calendar-management'); ?></button></div>
             </div>
-
         </form>
     </div>
+    <ol id="em-events-joytips">
+        <li><?php _e('<h5>Welcome to EventPrime!</h5><br>This begins a tour of Eventprime\'s Event Manager screen, giving you a quick overview of the interface and how to make best use of it.<br><br>Click the <strong>Next</strong> button to get started.<br><br>You can close this tour at any step by clicking the <strong>X</strong> icon in the top-right of the tour popup.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-class="kf-title" data-prev-text="Back"><?php _e('<h5>Title</h5><br>This is the Title of the screen, telling you on which EventPrime screen you are.<br><br>In addition to being the Title, this is also a dropdown menu from where you can navigate to other screens of EventPrime.<br><br>Click on this Title to see a list of other EventPrime screens you can navigate to.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-id="em_add_new_link" data-prev-text="Back"><?php _e('<h5>Add New Event</h5><br>Clicking on the <strong>Add New</strong> link will reveal the Add New Event popup form.<br><br>You can use this form to create new events with EventPrime.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <?php if ($_GET['view'] === 'cards') { ?>
+        <li data-id="em_duplicate_link" data-prev-text="Back"><?php _e('<h5>Duplicate Events</h5><br>Clicking on the <strong>Duplicate</strong> link will take the selected event and create a copy of it.<br><br>The link will remain disabled when no events are selected or more than one events are selected.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-id="em_delete_link" data-prev-text="Back"><?php _e('<h5>Delete Events</h5><br>Clicking on the <strong>Delete</strong> link will delete the selected events.<br><br>The link will remain disabled when no events are selected.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-id="em_select_events" data-prev-text="Back"><?php _e('<h5>Select All Events</h5><br>Use this checkbox to select all events in one go.<br><br>This\'ll help when you wish to delete all the events with a single click by clicking on the <strong>Delete</strong> link.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-id="em_hide_link" data-prev-text="Back"><?php _e('<h5>Hide Past Events</h5><br>Use this checkbox to hide older events, which are no longer active, from the all events display.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <?php } ?>
+        <li data-id="em_guide_link" data-prev-text="Back"><?php _e('<h5>Starter Guide</h5><br>Clicking on this link will take you to the <strong>EventPrime Starter Guide</strong> on the EventPrime website.<br><br>The guide will give you a detailed overview on how to create your first event with EventPrime and publish it on frontend.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-id="em_view_selector" data-prev-text="Back"><?php _e('<h5>All Events View Selection</h5><br>From this dropdown menu, you can choose any one of the various display layouts EventPrime offers for displaying all events.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-id="em_frontend_link" data-prev-text="Back"><?php _e('<h5>View the Frontend</h5><br>EventPrime provides you this link to help you see how your events appear on the frontend with a single click from the backend.<br><br>You can change which page this link opens from the <strong>Global Settings</strong>.<br><br>Just make sure that new page has the shortcode: <strong>[em_events]</strong> on it.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <li data-id="em_support_link" data-prev-text="Back"><?php _e('<h5>Contact EventPrime Support</h5><br>Click on this link to visit the contact form on EventPrime\'s website.<br><br>Our support team is always ready to respond back to your questions/concerns promptly.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <?php if ($_GET['view'] === 'cards') { ?>
+        <li data-prev-text="Back"><?php _e('<h5>All Events</h5><br>Below all the header options and links, you can see the section that will display all the events in neat looking card view.<br><br>Each event card will give you a brief overview of the event\'s details as well as a link to the event\'s dashboard.<br><br>You\'ll get all the options you need inside the <strong>Event Dashbord</strong> to configure an event just the way you want.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <?php } else { ?>
+        <li data-prev-text="Back"><?php _e('<h5>The Event Calendar</h5><br>Below all the header options and links, you can see the event calendar. This will display all the events you create in EventPrime. Click on the right and left arrow signs to navigate to other months/days/weeks.<br><br>As a unique feature of EventPrime, this calendar also allows you to create new events right from it. Click on a date inside the calendar to begin creating an event starting from that date.<br><br>Hover over an exisiting event in the calendar to view its quick detailed popup. Clicking on the popup will allow you to edit its details right there.<br><br>You can also drag and drop existing events from one date to another to quickly change the event\'s date.<br><br>','eventprime-event-calendar-management'); ?></li>
+        <?php } ?>
+        <li data-button="End" data-prev-text="Back"><?php _e('<h5>Tour Complete!</h5><br>This concludes the tour of EventPrime\'s Event Manager screen.<br><br>You are now fully equiped with the knowledge to work with EventPrime\'s backend interface!<br><br>Well done!<br><br>','eventprime-event-calendar-management'); ?></li>
+    </ol>
 </div>
 

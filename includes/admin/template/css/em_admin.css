@@ -254,7 +254,7 @@ dir-pagination-controls {display: block; float: right;}
 .kikfyre .kf-operationsbar {background-color: #FFF; padding: 10px; margin: 0 1%; width: 98%;}
 .kikfyre .kf-title {
     font-size: 20px;
-    padding: 20px;
+    margin: 20px;
     font-weight: lighter;
     color: #23282d !important;
 }
@@ -2657,4 +2657,14 @@ img.ep-grid-icon {
 
 [contentEditable=true]:empty:not(:focus):before{
     content:attr(data-text)
+}
+
+/* --- Joyride --*/
+
+ol#em-events-joytips {
+    display: none;
+}
+
+div.joyride-tip-guide {
+    width: 375px;
 }
