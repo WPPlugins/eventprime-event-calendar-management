@@ -94,11 +94,11 @@
                                 <?php if(is_user_logged_in()): ?>
                                     <?php if($event_service->is_bookable($event)): $current_ts= current_time('timestamp');?>
                                         <?php if($event->status=='expired'):?>
-                                               <div class="em_header_button em_event_expired kf-tickets"><?php _e("Booking Expired",'eventprime-event-calendar-management'); ?></div>
+                                               <div class="em_header_button em_event_expired kf-tickets"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></div>
                                         <?php elseif($current_ts>$event->last_booking_date): ?>
-                                               <div class="em_header_button em_booking-closed kf-tickets"><?php _e("Booking Closed",'eventprime-event-calendar-management'); ?></div>
+                                               <div class="em_header_button em_booking-closed kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></div>
                                         <?php elseif($current_ts<$event->start_booking_date): ?>  
-                                               <div class="em_header_button em_not_started kf-tickets"><?php _e("Booking is not started",'eventprime-event-calendar-management'); ?></div>
+                                               <div class="em_header_button em_not_started kf-tickets"><?php _e("Bookings haven't started yet",'eventprime-event-calendar-management'); ?></div>
                                         <?php else: ?>
                                                     <form action="<?php echo get_permalink($global_settings->booking_page); ?>" method="post" name="em_booking">
                                                         <button class="em_header_button em_event-booking kf-tickets" name="tickets" onclick="em_event_booking(<?php echo $event->id ?>)" id="em_booking"><?php _e('Book Now','eventprime-event-calendar-management'); ?></button>
@@ -108,7 +108,7 @@
                                         <?php endif; ?>
                                     <?php else: ?>
                                         <div class="em_event_attr_box em_eventpage_register difl">
-                                            <div class="em_header_button em_not_bookable kf-tickets"><?php _e("Booking Closed",'eventprime-event-calendar-management'); ?></div>
+                                            <div class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></div>
                                         </div>
                                     <?php endif; ?>
                                 <?php else: ?> 

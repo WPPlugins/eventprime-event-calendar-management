@@ -125,6 +125,7 @@ class EventM_AJAX {
     }
     
     private function admin_performers(){
+        $this->check_permission();
         $response= $this->services['performer']->load_list_page();
         wp_send_json_success($response);
     }

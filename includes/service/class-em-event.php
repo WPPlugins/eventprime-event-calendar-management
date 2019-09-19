@@ -1229,10 +1229,12 @@ class EventM_Service {
             }
             
             $popup_html = '<div class="em_event_detail_popup" style="display:none">
+                            <a href="'.get_permalink($global_settings->events_page).'?event='.$event->id.'">
                             <div class="ep_event_detail_popup_head em_bg dbfl">
-                                <div class="ep_event_title difl"><a href="'.get_permalink($global_settings->events_page).'?event='.$event->id.'">'.$event_arr['title'].'</a></div>
+                                <div class="ep_event_title difl">'.$event_arr['title'].'</div>
                                 <div class="ep_event_price difr">'.$event_arr['ticket_price'].'</div>
                             </div>
+                            </a>
                             <div class="ep-event-detail-wrap">
                                 <div class="ep-event-detail-row dbfl"><i class="material-icons">access_time</i></span><span class="ep_event_time">'.$event_arr['time_str'].'</span></div>';
             if(!empty($event_arr['address'])){

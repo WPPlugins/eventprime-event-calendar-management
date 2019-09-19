@@ -38,5 +38,9 @@ jQuery(document).ready(function () {
         }
     });
     $('#em_calendar .fc-toolbar .fc-center').addClass('em_bg');
+    $('span.fc-time').each(function(index) {
+        console.log($(this).text());
+        $(this).text($(this).text() + "m");
+    });
     em_set_dominent_color();
 });
