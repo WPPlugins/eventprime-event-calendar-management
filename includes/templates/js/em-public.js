@@ -322,6 +322,13 @@ function em_set_dominent_color()
     $("li").css('border-color', emColor);
     $(".emagic .em_card .em-cards-footer .em_eventpage_register button.em_event-booking").css('color',emColor)
 }
+
+function em_update_calendar_time_display() {
+    $ = jQuery;
+    $('span.fc-time').each(function(index) {
+        $(this).text($(this).text() + "m");
+    });
+}
 //CSS Manipulation
 
 function em_width_adjust(cardClass) {

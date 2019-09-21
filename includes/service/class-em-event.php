@@ -1183,20 +1183,20 @@ class EventM_Service {
                 if($bookable){
                     $current_ts = current_time('timestamp');
                     if($event->status=='expired'){
-                        $event_arr['link']='<div class="em_header_button em_event_expired kf-tickets">'.__("Booking Expired",'eventprime-event-calendar-management').'</div>';
+                        $event_arr['link']='<div class="em_header_button em_event_expired kf-tickets">'.__("Bookings Expired",'eventprime-event-calendar-management').'</div>';
                     }
                     elseif($current_ts>$event->last_booking_date){
-                        $event_arr['link']='<div class="em_header_button em_booking-closed kf-tickets">'.__("Booking Closed",'eventprime-event-calendar-management').'</div>';
+                        $event_arr['link']='<div class="em_header_button em_booking-closed kf-tickets">'.__("Bookings Closed",'eventprime-event-calendar-management').'</div>';
                     }
                     elseif($current_ts<$event->start_booking_date){
-                        $event_arr['link']='<div class="em_header_button em_not_started kf-tickets">'.__("Booking is not started",'eventprime-event-calendar-management').'</div>';
+                        $event_arr['link']='<div class="em_header_button em_not_started kf-tickets">'.__("Bookings haven't started yet",'eventprime-event-calendar-management').'</div>';
                     }
                     else {
                         $event_arr['link'] = '<form action="'.get_permalink($global_settings->booking_page).'" method="post" name="em_booking"><input type="hidden" name="event_id" value="'.$event->id.'" /><input type="hidden" name="venue_id" value="'.$event->venue.'" /><button name="tickets" onclick="em_event_booking('.$event->id.')" class="em_color">'.__('Book Now','eventprime-event-calendar-management').'</button>';
                     }
                 }
                 else{
-                    $event_arr['link']='<div class="em_header_button em_booking-closed kf-tickets">'.__("Booking Closed",'eventprime-event-calendar-management').'</div>';
+                    $event_arr['link']='<div class="em_header_button em_booking-closed kf-tickets">'.__("Bookings Closed",'eventprime-event-calendar-management').'</div>';
                 }
             }
             else{

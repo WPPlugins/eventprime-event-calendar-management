@@ -199,11 +199,11 @@ if ($venue->type == 'standings'):
                                         <?php if(is_user_logged_in()): ?>
                                             <?php if($event_service->is_bookable($event)): ?>
                                                 <?php if($event->status=='expired'):?>
-                                                       <div class="em_header_button kf-button"><?php _e("Booking Expired",'eventprime-event-calendar-management'); ?></div>
+                                                       <div class="em_header_button kf-button"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></div>
                                                 <?php elseif($today>$event->last_booking_date): ?>
-                                                       <div class="em_header_button kf-button "><?php _e("Booking Closed",'eventprime-event-calendar-management'); ?></div>
+                                                       <div class="em_header_button kf-button "><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></div>
                                                 <?php elseif($today<$event->start_booking_date): ?>  
-                                                       <div class="em_header_button kf-button"><?php _e("Booking is not started",'eventprime-event-calendar-management'); ?></div>
+                                                       <div class="em_header_button kf-button"><?php _e("Bookings haven't started yet",'eventprime-event-calendar-management'); ?></div>
                                                 <?php else: ?>
                                                             <form action="<?php echo get_permalink($global_settings->booking_page); ?>" method="post" name="em_booking">
                                                                 <button class="em_header_button kf-button em_color" name="tickets" id="em_booking" onclick="em_event_booking(<?php echo $event->id ?>)"><?php _e('Buy Now','eventprime-event-calendar-management'); ?></button>
@@ -213,7 +213,7 @@ if ($venue->type == 'standings'):
                                                 <?php endif; ?>
                                             <?php else: ?>
                                                 <div class="em_event_attr_box em_eventpage_register difl">
-                                                    <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Booking Closed",'eventprime-event-calendar-management'); ?></button>
+                                                    <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></button>
                                                 </div>
                                             <?php endif; ?>
                                         <?php else: ?> 

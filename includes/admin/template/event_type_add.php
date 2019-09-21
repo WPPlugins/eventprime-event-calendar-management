@@ -64,7 +64,7 @@
                     <div class="em_custom_group">{{data.term.custom_group}}</div>
                 </div>
                 <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
-                     <?php _e('Enter Age advisory for this type for example Age should be between 21-28.','eventprime-event-calendar-management'); ?>
+                     <?php _e('Enter Age advisory for this Event Type. For example, age should be between 21-28.','eventprime-event-calendar-management'); ?>
                 </div>
             </div>
             
