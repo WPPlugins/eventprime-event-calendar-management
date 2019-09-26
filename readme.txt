@@ -5,7 +5,7 @@ Tags: event, events, calendar, organizer, booking, event management, event list,
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,11 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.3.7 =
+* Now you can create events for past dates from the Event Calendar
+* Changed the backend loading icon
+* Made minor UI improvements to the add new event popup form
+
 = 1.3.6 =
 * Minor changes to texts for both frontend & backend
 
@@ -221,6 +226,11 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.3.7 =
+* Now you can create events for past dates from the Event Calendar
+* Changed the backend loading icon
+* Made minor UI improvements to the add new event popup form
 
 = 1.3.6 =
 * Minor changes to texts for both frontend & backend

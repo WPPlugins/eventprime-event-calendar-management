@@ -217,14 +217,25 @@ dir-pagination-controls {display: block; float: right;}
 .kf_progress_screen {
     width: 100vw;
     height: 100vh;
-    background-color: #FFF;
     position: fixed;
     top: 0;
     left: 0;
-    background: url(../images/kf-loader.gif) no-repeat;
+    background:rgba(0, 0, 0, 0.61) url(../images/eventprime-logo.png) no-repeat;
     z-index: 999999;
-    background-position: 50% 50%;
+    background-position: center center;
+    animation: ep-shrink .7s infinite alternate;
+
 }
+
+@keyframes ep-shrink {
+  0% {
+    background-size: 5% 10%;
+  }
+  100% {
+    background-size: 10% 20%;
+  }
+}
+
 .kikfyre .form_errors li,
 .kikfyre .emfield_error span, .kikfyre .kf-error {color: #FF0000; letter-spacing: 0px; font-family: monospace;}
 .kikfyre .em_empty_card {text-align: center; color: #FF9900;}
@@ -1468,6 +1479,31 @@ img.content-asset {
 
 #calendarPopup .ep-modal-titlebar .ep-modal-title {
     color: #fff;
+    position: relative;
+    padding-left: 30px;
+}
+
+#calendarPopup .ep-modal-titlebar .ep-modal-title:after {  
+    content: "edit";
+    color: #fff;
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    margin-left: 0px;
+    margin-top: 0px;
+    line-height: 16px;
+    position: absolute;
+    left: 5px;
 }
 
 #calendarPopup .ep-modal-titlebar .ep-modal-close {   

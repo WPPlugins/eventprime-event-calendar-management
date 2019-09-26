@@ -8,7 +8,7 @@
 <div class="kikfyre" ng-app="eventMagicApp" ng-controller="eventCtrl" ng-init="initialize('list')" ng-cloak>
     <input id="em_tour-status" type="hidden" value="<?php echo $tour_status; ?>">
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
-    <div class="kf-operationsbar dbfl">
+    <div class="kf-operationsbar dbfl" ng-hide="requestInProgress">
         <div class="kf-title difl">
             <?php $manager_navs = em_manager_navs(); ?>
             <select class="kf-dropdown" onchange="em_manager_nav_changed(this.value)">
@@ -183,7 +183,7 @@
     <div class="ep-modal-wrap" id="calendarPopup" ng-show="calendarDayClicked">
         <form  name="calendarForm" ng-submit="savePopupEvent(calendarForm.$valid)" novalidate >
             <div class="ep-modal-titlebar">
-                <div class="ep-modal-title" id="em_edit_event_title" data-text="<?php _e('Add Event Title', 'eventprime-event-calendar-management'); ?>" contenteditable="true">{{calendarNewEventPopup.title}}</div>
+                <div class="ep-modal-title" id="em_edit_event_title" data-text="<?php _e('Add Event Title...', 'eventprime-event-calendar-management'); ?>" contenteditable="true">{{calendarNewEventPopup.title}}</div>
 
                 <span class="ep-modal-close" ng-click="calendarDayClicked = false;" >&times;</span>
             </div>

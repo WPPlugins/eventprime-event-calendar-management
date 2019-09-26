@@ -660,13 +660,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                             },
                 dayClick: function(date, jsEvent, view) { // Show popup for creating new events.
                             if(dayClickAllowed){
-                                
-                                if(date<moment().startOf('day')){
-                                return;
-                                }
                                 $scope.calPopup(date,jsEvent);
                             }
-                            
                         }      
         });
     }
