@@ -3599,6 +3599,18 @@ Widgets
 #TB_window #TB_closeWindowButton { top:0px!important;}
 
 
+#em_calendar .fc-row .fc-content-skeleton .fc-day-number {
+position: relative;
+z-index: 9;
+}
+
+#em_calendar .fc-row .fc-content-skeleton .fc-day-top.fc-other-month {
+opacity: 1;
+color: rgba(160, 160, 160, 0.60);
+
+}
+
+
 /* --- Responsive --*/
 
 

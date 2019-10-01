@@ -26,7 +26,7 @@
             <!-- Cover Image -->
             <?php if(!empty($event_model->cover_image_id)): ?>
                 <div class="em_cover_image dbfl">
-                    <?php  echo get_the_post_thumbnail($event_model->id); ?>            
+                    <?php  echo get_the_post_thumbnail($event_model->id); ?>
                 </div>
             <?php endif; ?>
 
@@ -364,7 +364,7 @@
                 ?>
                     <div class="kf-event-venue-map dbfl">
                         <div>
-                            <div data-venue-id="<?php echo $venue_model->id; ?>" id="em_event_map_canvas" style="height: 400px;"</div>
+                            <div data-venue-id="<?php echo $venue_model->id; ?>" id="em_event_map_canvas" style="height: 400px;"></div>
                             </div>
                         </div>
 

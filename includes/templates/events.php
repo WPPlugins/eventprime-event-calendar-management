@@ -117,7 +117,7 @@ echo $data; ?>" />
             <?php do_action('em_event_filter_form'); ?>
             <div class="ep-event-filter-block difl">
                 <div class="ep-event-filter-search_buttons">    
-                    <input class="em_bg" type="submit" value="<?php _e('Search', 'eventprime-event-calendar-management'); ?>"/>
+                    <input class="" type="submit" value="<?php _e('Search', 'eventprime-event-calendar-management'); ?>"/>
                 </div>
             </div>
             

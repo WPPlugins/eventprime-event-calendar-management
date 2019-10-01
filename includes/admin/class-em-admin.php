@@ -31,18 +31,16 @@ class EventM_Admin {
     public function menus() {
         $global_options = get_option(EM_GLOBAL_SETTINGS);
         add_menu_page(__('EventPrime', 'eventprime-event-calendar-management'), __('EventPrime', 'eventprime-event-calendar-management'), 'manage_options', "event_magic", array($this, 'events'), 'dashicons-tickets-alt', '25');
-        add_submenu_page("event_magic", __('All Events', 'eventprime-event-calendar-management'), __('All Events', 'eventprime-event-calendar-management'), "manage_options", "event_magic", array($this, 'events'));
+        add_submenu_page("event_magic", __('Events', 'eventprime-event-calendar-management'), __('Events', 'eventprime-event-calendar-management'), "manage_options", "event_magic", array($this, 'events'));
+        add_submenu_page("event_magic", __('Event Types', 'eventprime-event-calendar-management'), __('Event Types', 'eventprime-event-calendar-management'), "manage_options", "em_event_types", array($this, 'event_types'));
+        add_submenu_page("event_magic", __('Event Sites/Locations', 'eventprime-event-calendar-management'), __('Event Sites/Locations', 'eventprime-event-calendar-management'), "manage_options", "em_venues", array($this, 'venues'));
+        add_submenu_page("event_magic", __('Performers', 'eventprime-event-calendar-management'), __('Performers', 'eventprime-event-calendar-management'), "manage_options", "em_performers", array($this, 'performers'));
+        add_submenu_page("event_magic", __('Attendees', 'eventprime-event-calendar-management'), __('Attendees', 'eventprime-event-calendar-management'), "manage_options", "em_bookings", array($this, 'bookings'));
         add_submenu_page("", __('Event Dashboard', 'eventprime-event-calendar-management'), __('Event Dashboard', 'eventprime-event-calendar-management'), "manage_options", "em_dashboard", array($this, 'events'));
         add_submenu_page("", __('Performers', 'eventprime-event-calendar-management'), __('Performers', 'eventprime-event-calendar-management'), "manage_options", "em_dashboard", array($this, 'events'));
-        add_submenu_page("event_magic", __('Publish Shortcodes', 'eventprime-event-calendar-management'), __('Publish Shortcodes', 'eventprime-event-calendar-management'), "manage_options", "em_frontend", array($this, 'frontend'));
-        add_submenu_page("event_magic", __('Attendees', 'eventprime-event-calendar-management'), __('Attendees', 'eventprime-event-calendar-management'), "manage_options", "em_bookings", array($this, 'bookings'));
         add_submenu_page("", __('Attendee', 'eventprime-event-calendar-management'), __('Attendee', 'eventprime-event-calendar-management'), "manage_options", "em_booking_add", array($this, 'bookings'));
-        add_submenu_page("event_magic", __('Global Settings', 'eventprime-event-calendar-management'), __('Global Settings', 'eventprime-event-calendar-management'), "manage_options", "em_global_settings", array($this, 'global_settings'));
-        add_submenu_page("", __('Performers', 'eventprime-event-calendar-management'), __('Performers', 'eventprime-event-calendar-management'), "manage_options", "em_performers", array($this, 'performers'));
-        add_submenu_page("", __('Event Types', 'eventprime-event-calendar-management'), __('Event Types', 'eventprime-event-calendar-management'), "manage_options", "em_event_types", array($this, 'event_types'));
         add_submenu_page("", __('New Event Type', 'eventprime-event-calendar-management'), __('New Event Type', 'eventprime-event-calendar-management'), "manage_options", "em_event_type_add", array($this, 'event_types'));
-        add_submenu_page("", __('Event Site/Locations', 'eventprime-event-calendar-management'), __('Event Site/Locations', 'eventprime-event-calendar-management'), "manage_options", "em_venues", array($this, 'venues'));
-        add_submenu_page("", __('Event Site/Locations', 'eventprime-event-calendar-management'), __('Event Site/Locations', 'eventprime-event-calendar-management'), "manage_options", "em_venue_add", array($this, 'venues'));
+        add_submenu_page("", __('Event Site/Location', 'eventprime-event-calendar-management'), __('Event Site/Location', 'eventprime-event-calendar-management'), "manage_options", "em_venue_add", array($this, 'venues'));
         add_submenu_page("", __('Add New Event', 'eventprime-event-calendar-management'), __('Add New Event', 'eventprime-event-calendar-management'), "manage_options", "em_new_event", array($this, 'events'));
         $extensions= event_magic_instance()->extensions; 
         if(!in_array('analytics',$extensions)){
@@ -52,6 +50,8 @@ class EventM_Admin {
             add_submenu_page("event_magic", __('Tickets', 'eventprime-event-calendar-management'), __('Tickets', 'eventprime-event-calendar-management'), "manage_options", "em_ticket_templates", array($this, 'ticket_templates_banner'));
         }
         do_action('event_magic_menus');
+        add_submenu_page("event_magic", __('Global Settings', 'eventprime-event-calendar-management'), __('Global Settings', 'eventprime-event-calendar-management'), "manage_options", "em_global_settings", array($this, 'global_settings'));
+        add_submenu_page("event_magic", __('Publish Shortcodes', 'eventprime-event-calendar-management'), __('Publish Shortcodes', 'eventprime-event-calendar-management'), "manage_options", "em_frontend", array($this, 'frontend'));
         add_submenu_page("event_magic", __('Extensions', 'eventprime-event-calendar-management'), __('Extensions', 'eventprime-event-calendar-management'), "manage_options", "em_extensions", array($this, 'extensions'));
     }
 

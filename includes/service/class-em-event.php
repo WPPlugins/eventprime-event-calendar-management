@@ -891,7 +891,7 @@ class EventM_Service {
         $setting_service= EventM_Factory::get_service('EventM_Setting_Service');
         $options= $setting_service->load_model_from_db();
         wp_enqueue_script('jquery-ui-tabs', array('jquery'));
-        get_header();
+        //get_header();
         wp_enqueue_script('em-single-event');
         wp_enqueue_script('jquery-colorbox');
         if (!empty($options->gcal_sharing)){
