@@ -63,39 +63,39 @@
                     <div class="kf_ticket_price">
                         <div class="kf-tickets-button difr">
                             <div class="em_event_attr_box em_eventpage_register difl">
-                                <?php if(is_user_logged_in()): ?>
-                                    <?php if($event_service->is_bookable($event_model)): $current_ts= current_time('timestamp');?>
-                                        <?php if($event_model->status=='expired'):?>
-                                               <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></button>
-                                        <?php elseif($current_ts>$event_model->last_booking_date): ?>
-                                               <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></button>
-                                        <?php elseif($current_ts<$event_model->start_booking_date): ?>  
-                                               <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings haven't started yet",'eventprime-event-calendar-management'); ?></button>
-                                        <?php else: ?>
-                                                    <form action="<?php echo get_permalink($global_settings->booking_page); ?>" method="post" name="em_booking">
-                                                        <button class="kf-tickets" name="tickets" onclick="em_event_booking(<?php echo $event_model->id ?>)" class="em_header_button" id="em_booking">
-                                                            <i class="fa fa-ticket" aria-hidden="true"></i>
-                                                            <?php
-                                                                _e('Book Now','eventprime-event-calendar-management');
-                                                                echo " - ";
-                                                                if ($event_model->ticket_price <= 0)
-                                                                    _e("Free",'eventprime-event-calendar-management');
-                                                                else
-                                                                    echo $currency_symbol.$event_model->ticket_price;
-                                                            ?>
-                                                        </button>
-                                                        <input type="hidden" name="event_id" value="<?php echo $event_model->id; ?>" />
-                                                        <input type="hidden" name="venue_id" value="<?php echo $event_model->venue; ?>" />
-                                                    </form>
-                                        <?php endif; ?>
+                                <?php if($event_service->is_bookable($event_model)): $current_ts= current_time('timestamp');?>
+                                    <?php if($event_model->status=='expired'):?>
+                                           <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></button>
+                                    <?php elseif($current_ts>$event_model->last_booking_date): ?>
+                                           <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></button>
+                                    <?php elseif($current_ts<$event_model->start_booking_date): ?>  
+                                           <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings haven't started yet",'eventprime-event-calendar-management'); ?></button>
                                     <?php else: ?>
-                                        <div class="em_event_attr_box em_eventpage_register difl">
-                                            <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Booking Closed",'eventprime-event-calendar-management'); ?></button>
-                                        </div>
+                                        <?php if(is_user_logged_in()): ?>
+                                            <form action="<?php echo get_permalink($global_settings->booking_page); ?>" method="post" name="em_booking">
+                                                <button class="kf-tickets" name="tickets" onclick="em_event_booking(<?php echo $event_model->id ?>)" class="em_header_button" id="em_booking">
+                                                    <i class="fa fa-ticket" aria-hidden="true"></i>
+                                                    <?php
+                                                        _e('Book Now','eventprime-event-calendar-management');
+                                                        echo " - ";
+                                                        if ($event_model->ticket_price <= 0)
+                                                            _e("Free",'eventprime-event-calendar-management');
+                                                        else
+                                                            echo $currency_symbol.$event_model->ticket_price;
+                                                    ?>
+                                                </button>
+                                                <input type="hidden" name="event_id" value="<?php echo $event_model->id; ?>" />
+                                                <input type="hidden" name="venue_id" value="<?php echo $event_model->venue; ?>" />
+                                            </form>
+                                        <?php else: ?>
+                                            <a class="em_header_button kf-tickets" target="_blank" href="<?php echo add_query_arg('event_id',$event_model->id,get_permalink($global_settings->profile_page)); ?>"><?php _e('Register for Booking','eventprime-event-calendar-management'); ?></a>
+                                        <?php endif; ?>
                                     <?php endif; ?>
-                                <?php else: ?> 
-                                        <a class="em_header_button kf-tickets" target="_blank" href="<?php echo add_query_arg('event_id',$event_model->id,get_permalink($global_settings->profile_page)); ?>"><?php _e('Register Now','eventprime-event-calendar-management'); ?></a>
-                                <?php endif; ?>  
+                                <?php else: ?>
+                                    <div class="em_event_attr_box em_eventpage_register difl">
+                                        <button class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></button>
+                                    </div>
+                                <?php endif; ?> 
                             </div>
                         </div>
                         <!-- Making older price display DIV obsolete

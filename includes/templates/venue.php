@@ -217,7 +217,7 @@ if ($venue->type == 'standings'):
                                                 </div>
                                             <?php endif; ?>
                                         <?php else: ?> 
-                                            <a class="em_header_button kf-tickets" target="_blank" href="<?php echo get_permalink($global_settings->profile_page); ?>"><?php _e('Register Now','eventprime-event-calendar-management'); ?></a>
+                                            <a class="em_header_button kf-tickets" target="_blank" href="<?php echo get_permalink($global_settings->profile_page); ?>"><?php _e('Register for Booking','eventprime-event-calendar-management'); ?></a>
                                         <?php endif; ?> 
                                     </div>
             <?php endif; ?>
