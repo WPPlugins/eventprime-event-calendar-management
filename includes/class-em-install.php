@@ -148,6 +148,9 @@ class EventM_Install {
         if (!isset($global_options['dashboard_hide_past_events'])) {
             $global_options['dashboard_hide_past_events'] = 0;
         }
+        if (!isset($global_options['disable_filter_options'])) {
+            $global_options['disable_filter_options'] = 0;
+        }
         // Update settings
         update_option(EM_GLOBAL_SETTINGS, $global_options);
         $wp_rewrite->flush_rules();

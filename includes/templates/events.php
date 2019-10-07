@@ -32,6 +32,7 @@ if(!empty($request_data['em_s'])){
 }
 ?>
 <div class="emagic">
+    <?php if ((isset($global_settings->disable_filter_options) && $global_settings->disable_filter_options == 0) || !isset($global_settings->disable_filter_options)) { ?>
     <form id="em_event_search_form" class="ep-event_search_form dbfl" name="em_event_search_form" action="<?php echo $form_action; ?>"> 
         <div class="em_event_views_wrap dbfl">
             <div class="em_event-filter-reset difl"><a href="<?php echo home_url(add_query_arg(array('events_view'=>$view),$wp->request)); ?>"><?php _e('Reset Filters', 'eventprime-event-calendar-management'); ?></a></div>
@@ -120,11 +121,9 @@ echo $data; ?>" />
                     <input class="" type="submit" value="<?php _e('Search', 'eventprime-event-calendar-management'); ?>"/>
                 </div>
             </div>
-            
-            
-
         </div>
     </form> 
+    <?php } ?>
 </div>  
 <?php
 switch ($view) {

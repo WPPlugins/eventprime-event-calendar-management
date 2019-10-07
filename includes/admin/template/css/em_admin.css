@@ -220,20 +220,27 @@ dir-pagination-controls {display: block; float: right;}
     position: fixed;
     top: 0;
     left: 0;
-    background:rgba(0, 0, 0, 0.61) url(../images/eventprime-logo.png) no-repeat;
+    background-color: rgba(0, 0, 0, 0.6);
     z-index: 999999;
-    background-position: center center;
-    animation: ep-shrink .7s infinite alternate;
-
 }
 
-@keyframes ep-shrink {
-  0% {
-    background-size: 5% 10%;
-  }
-  100% {
-    background-size: 10% 20%;
-  }
+.kf_progress_screen:after  {
+    content: "";
+    border: 16px solid #d4d3d3;
+    border-top: 16px solid #3498db;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    animation: rm-loader-spin 2s linear infinite;
+    position: absolute;
+    top: 40%;
+    left: 45%;
+    z-index: 9999;
+}
+
+@keyframes rm-loader-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .kikfyre .form_errors li,
@@ -1926,6 +1933,14 @@ img.ep-grid-icon {
     margin-left: 10px;
 }
 
+.kikfyre #em-calendar-info {
+    text-align: center;
+    padding: 6px 0px;
+    font-size: 12px;
+    width: 98%;
+    margin: 0 1%;
+}
+
 /*---- Dashboard sidebar 1------*/
 
 
@@ -2193,10 +2208,10 @@ img.ep-grid-icon {
 /*--- All form Calendar ----*/
 
 .kikfyre #em_calendar.ep-event-calendar {
-    margin-top: 20px;
+    margin-top: 0;
     max-width: 1200px;
     padding: 0px;
-    margin: 20px 1%;
+    margin: 2px 1%;
     width: 98%;
     margin-bottom: 150px;
 }

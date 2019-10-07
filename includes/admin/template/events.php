@@ -40,7 +40,12 @@
             </ul>
         </div>
     </div>
-
+    <div ng-hide="requestInProgress">
+        <div id="em-calendar-info" class="difl" ng-show="eventView != 'cards'">
+            <i class="fa fa-info-circle" aria-hidden="true"></i>
+            <?php _e('Click on any date in the calendar to create an event starting from that date', 'eventprime-event-calendar-management'); ?>
+        </div>
+    </div>
     <!-------------------------------- Calendar View ------------------------------------->
     <div ng-show="eventView != 'cards'">
         <!----- Calendar container ------->
@@ -96,8 +101,8 @@
                 <!---------------Card Loop ends here--------------------->
 
                 <!---------------Empty card if data not available--------------------->
-                <div class="em_empty_card" ng-show="data.posts.length == 0">		
-                    <?php _e('The Events you create will appear here as neat looking Event Cards. Presently, you do not have any event scheduled.', 'eventprime-event-calendar-management'); ?>		
+                <div class="em_empty_card" ng-show="data.posts.length == 0">
+                    <?php _e('The Events you create will appear here as neat looking Event Cards. Presently, you do not have any event scheduled.', 'eventprime-event-calendar-management'); ?>
                 </div>
             </div>   
 

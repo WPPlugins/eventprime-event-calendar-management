@@ -380,7 +380,7 @@ wp_enqueue_script('em-global-settings-controller'); ?>
                 <div class="emrow">
                     <div class="emfield"><?php _e('Hide Past Events from Events Directory', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
-                        <input type="checkbox" ng-true-value="1" ng-false-value="0" name="hide_past_events" id="hide_past_events" ng-model="data.options.hide_past_events" /></li>
+                        <input type="checkbox" ng-true-value="1" ng-false-value="0" name="hide_past_events" id="hide_past_events" ng-model="data.options.hide_past_events" />
                     </div>                   
                     <div class="emfield_error">
                     </div>
@@ -388,7 +388,7 @@ wp_enqueue_script('em-global-settings-controller'); ?>
                         <?php _e('This will hide past events from Events Directory page.', 'eventprime-event-calendar-management'); ?>
                     </div>
                 </div> 
-            </div>    
+            </div>
             
              <div ng-show="showPageGSettings">
                 <div class="emrow">
@@ -406,6 +406,20 @@ wp_enqueue_script('em-global-settings-controller'); ?>
                     </div>
                     <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
                         <?php _e('Select the default view for the Event Calendar on the frontend.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div> 
+            </div>
+        
+            <div ng-show="showPageGSettings">
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Disable Event Filter Options on Frontend', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <input type="checkbox" ng-true-value="1" ng-false-value="0" name="disable_filter_options" id="disable_filter_options" ng-model="data.options.disable_filter_options" />
+                    </div>                   
+                    <div class="emfield_error">
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('This will disable event search, filter and view options that appear on the frontend events page.', 'eventprime-event-calendar-management'); ?>
                     </div>
                 </div> 
             </div>
