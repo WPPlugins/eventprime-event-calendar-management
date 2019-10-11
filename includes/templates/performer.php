@@ -12,16 +12,18 @@
             <?php if(!empty($performer->role)): ?>                   
                     <div title="<?php echo $performer->role; ?>" class="em_performer_role em_color em_wrap"><?php echo $performer->role; ?></div>
             <?php endif; ?>
-                    <div class="kf_performer_desc em_block"><?php echo $performer->description; ?></div>
+                    <div class="kf_performer_desc em_block"><?php if (isset($performer->description) && $performer->description !== '') echo $performer->description; else _e('No desciption available','eventprime-event-calendar-management'); ?></div>
         </div> 
 
         <?php
             $event_service = EventM_Factory::get_service('EventM_Service');
             $events = $event_service->upcoming_events_for_performer($performer->id);
         ?>
+        <!--
         <div class="kf-performer-card-footer dbfl">
-            <span class="kf-event-counter-title  difr"><?php _e('Events','eventprime-event-calendar-management'); ?> <span class="kf-events-count-wrap em_bg" ><span class="em_events_count_no em_color" ><?php echo count($events); ?></span></span>
+            <span class="kf-event-counter-title  difr"><?php //_e('Events','eventprime-event-calendar-management'); ?> <span class="kf-events-count-wrap em_bg" ><span class="em_events_count_no em_color" ><?php //echo count($events); ?></span></span>
             </span>
         </div>
+        -->
     </div> 
 </div>

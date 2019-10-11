@@ -1,15 +1,13 @@
 <?php
-        wp_enqueue_script('em-public');
-        wp_enqueue_style('em-public-css');
-        $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
-        $service= EventM_Factory::get_service('EventTypeM_Service');
-        $types= $service->get_types(array('paged' => $paged,'offset'=> (int) ($paged-1) * EM_PAGINATION_LIMIT,'number'=>EM_PAGINATION_LIMIT));
-         
+    wp_enqueue_script('em-public');
+    wp_enqueue_style('em-public-css');
+    $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
+    $service= EventM_Factory::get_service('EventTypeM_Service');
+    $types= $service->get_types(array('paged' => $paged,'offset'=> (int) ($paged-1) * EM_PAGINATION_LIMIT,'number'=>EM_PAGINATION_LIMIT));
 ?>
-
 <div class="emagic">
     <?php if (!empty($types)): ?>    
-        <div class="em_cards dbfl em_event_type">
+        <div class="ep-event-type-cards dbfl">
             <?php foreach($types as $type)
                 {
                   include('event_type.php');  
@@ -32,7 +30,7 @@
         <!-- Pagination ends here -->
     <?php else: ?>
             <article>       
-                <p><?php _e('No Event type found','eventprime-event-calendar-management'); ?></p>
+                <p><?php _e('No Event Type found','eventprime-event-calendar-management'); ?></p>
             </article>
     <?php endif; ?>
 </div>

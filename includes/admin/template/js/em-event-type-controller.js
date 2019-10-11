@@ -1,6 +1,6 @@
 /************************************* EventType Controller ***********************************/
 
-eventMagicApp.controller('eventTypeCtrl',function($scope, $http,TermUtility,EMRequest){
+eventMagicApp.controller('eventTypeCtrl',function($scope, $http, TermUtility, EMRequest, MediaUploader){
     $scope.data={};
     $scope.requestInProgress= false;
     $scope.formErrors=[];
@@ -42,12 +42,37 @@ eventMagicApp.controller('eventTypeCtrl',function($scope, $http,TermUtility,EMRe
             var responseBody= response.data;
             if(!responseBody.success)
                 return;
-             $scope.data= responseBody.data;
-             if($scope.data.term.color)
+            $scope.data= responseBody.data;
+            if($scope.data.term.color)
                 $("#em_color_picker").css("background-color","#" + $scope.data.term.color);
-             $scope.setupSlider();   
+            $scope.setupSlider();
+            console.log($scope.data.term.image_id);
          });
     };
+    
+    /*
+     * 
+     * WordPress default media uploader to choose image
+     */
+    $scope.mediaUploader = function (multiImage) {
+        var mediaUploader = MediaUploader.openUploader(multiImage);
+        // When a file is selected, grab the URL and set it as the text field's value
+        mediaUploader.on('select', function () {
+            attachments = mediaUploader.state().get('selection');
+            attachments.map(function (attachment) {
+                attachment = attachment.toJSON();
+                console.log(attachment);
+                if (!multiImage) {
+                    // Event Type Image
+                    $scope.data.term.image = attachment.sizes.thumbnail === undefined ? attachment.sizes.full.url : attachment.sizes.thumbnail.url;
+                    $scope.data.term.image_id = attachment.id;
+                    $scope.$apply();
+                }
+            });
+        });
+        // Open the uploader dialog
+        mediaUploader.open();
+    }
     
     $scope.setupSlider= function(){
         var ranges= [21,28];

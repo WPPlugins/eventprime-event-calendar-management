@@ -36,7 +36,7 @@
             }
             ?>
         </div>   
-    </div>     
+       
 
     <?php
         unset($args['posts_per_page']);
@@ -51,7 +51,7 @@
             echo '</ul>';  
         }
     ?>
-
+</div>  
 <?php else: ?>
     <article>
         <p><?php _e(' No performers found for the listed events.'); ?></p>

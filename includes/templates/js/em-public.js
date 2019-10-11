@@ -315,6 +315,8 @@ function em_set_dominent_color()
     $(".em_color").css('color', emColor);
     $(".emagic .em_event_views .ep-event-view-sort.ep-active-view a").css('color', emColor);
     $(".emagic .em_event_views_wrap .em_event-filter-reset button").css('color', emColor);
+    $(".emagic .ep-event-type-age .ep-event-type-title").css('color',emColor);
+    $(".emagic .ep-event-type-cards .ep-event-type-count").css('background-color',emColor);
     var style = document.createElement('style');
     style.type = 'text/css';
     style.innerHTML = '.em_bg {background-color:' + emColor + ' !important;} .em_color{color:' + emColor + ' !important;}';
@@ -372,7 +374,6 @@ jQuery(document).ready(function () {
 
     $('.emagic').prepend('<a></a>'); // Prepending a tag to detect dominent color
     em_width_adjust(".em_card");
-    em_width_adjust(".em_performer_card");
 
     $("#em_register").click(function () { // Event register button
         $('html, body').animate({
@@ -516,3 +517,43 @@ function print_seating_ticket(url){
    }
    document.location.href=url;
 }
+
+
+//CSS Manipulation
+
+function ep_performer_width_adjust(performer_cardClass) {
+    $ = jQuery;
+    ep_card_Width = $(".emagic").innerWidth();
+    if (kfWidth < 720) {
+        $(".emagic").addClass("narrow");
+    }
+    switch (true) {
+        
+        case ep_card_Width <= 450:
+            $(performer_cardClass).addClass("em_card1");
+            break;
+        case ep_card_Width <= 650:
+            $(performer_cardClass).addClass("em_card2");
+            break;
+        case ep_card_Width <= 850:
+            $(performer_cardClass).addClass("em_card3");
+            break;
+        case ep_card_Width <= 1150:
+            $(performer_cardClass).addClass("em_card4");
+            break;
+        case ep_card_Width <= 1280:
+            $(performer_cardClass).addClass("em_card5");
+            break;
+     
+        default:
+            $(performer_cardClass).addClass("em_card3");
+            break;
+    }
+}
+
+/*********************** On Ready statement ***************/
+jQuery(document).ready(function () {
+    $ = jQuery;
+    ep_performer_width_adjust(".em_performer_card");
+
+    });

@@ -1112,6 +1112,7 @@ Revamped Single Event
 .emagic .kf-performer-wrap {
     display: inline-block;
     border: 1px solid rgba(204, 204, 204, 0.53);
+    min-height: 300px;
 }
 
 .emagic .kf-event-counter-title .kf-events-count-wrap {
@@ -1157,7 +1158,7 @@ Revamped Single Event
 
 .emagic .em_performers .kf-performer-wrap .em_performer_description {
     text-align: center;
-    min-height: 170px;
+    min-height: 100px;
 }
 
 .emagic .em_performers .kf-performer-wrap .em_performer_name a {
@@ -1165,12 +1166,14 @@ Revamped Single Event
 }
 
 .emagic .em_performers .kf-performer-wrap .kf_performer_desc {
-    height: 90px;
     overflow: hidden;
     padding: 0px 8px 0px 8px;
     font-size: 14px;
     line-height: 22px;
     margin-bottom: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;    
+    width: 96%;
 }
 
 
@@ -3608,6 +3611,72 @@ z-index: 9;
 opacity: 1;
 color: rgba(160, 160, 160, 0.60);
 
+}
+
+/*---- Event Types----*/
+
+.emagic .ep-event-type-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+}
+
+.emagic .ep-event-type-cards .ep-event-type-card {
+    flex: 0 0 28%;
+    margin-bottom: 35px;
+    margin-right: 4%;
+}
+
+.emagic .ep-event-type-cards .ep-event-type-card {   
+    border-width: 1px;
+    -webkit-border-width: 1px;
+    -moz-border-width: 1px;
+    position: relative;
+}
+
+.emagic .ep-event-type-cards .ep-event-type-name,
+.emagic .ep-event-type-cards .ep-event-type-age,
+.emagic .ep-event-type-cards .ep-event-type-instructions{
+    padding: 5px 8px;
+}
+.emagic .ep-event-type-cards .ep-event-type-age .ep-event-type-title {   
+    display: inline-block;
+    margin-right: 7px;
+}
+
+.emagic .ep-event-type-cards .ep-event-type-age {
+    font-size: 0.8em;
+}
+
+.emagic .ep-event-type-cards .ep-event-type-instructions {
+    font-size: 12px;
+    border-top: 1px solid rgba(150, 150, 150, 0.3);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 90px;
+    margin-top: 10px;
+}
+
+.emagic .ep-event-type-card .ep-event-type-cover img { 
+    width: 100%;
+    object-fit: cover;
+    height: 130px
+}
+
+.emagic .ep-event-type-cards .ep-event-type-count{     
+    position: absolute;
+    top: -17px;
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    background-color: #037acc;
+    color: #fff;
+    text-align: center;
+    border-radius: 50%;
+    line-height: 32px;
 }
 
 

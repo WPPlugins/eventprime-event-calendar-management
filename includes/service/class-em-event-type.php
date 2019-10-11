@@ -28,6 +28,7 @@ class EventTypeM_Service {
         $id = event_m_get_param('term_id');
         $event_type = $this->load_model_from_db($id);
         $event_type->age_groups = $this->age_dropdown($event_type->age_group);
+        $event_type->image = $this->get_image($event_type->image_id);
         return $event_type;
     }
 
@@ -58,6 +59,11 @@ class EventTypeM_Service {
         $custom_age_group = isset($model->custom_group) ? $model->custom_group : '';
         if (!empty($custom_age_group)) {
             $model->custom_group = $custom_age_group;
+        }
+        // Check if user added any image
+        $image_id = isset($model->image_id) ? $model->image_id : '';
+        if (!empty($image_id)) {
+            $model->image_id = $image_id;
         }
         $type = $this->dao->save($model);
         return $type;
@@ -110,6 +116,13 @@ class EventTypeM_Service {
     public function get_types($args = array()) {
         $types = $this->dao->get_all($args);
         return $types;
+    }
+    
+    public function get_image($id, $size='thumbnail') {
+       $img = wp_get_attachment_image_src($id, $size);
+       if (!empty($img))
+         return $img[0];
+       return null;
     }
 
 }

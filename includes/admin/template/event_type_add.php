@@ -1,6 +1,6 @@
 <div class="kikfyre kf-container"  ng-controller="eventTypeCtrl" ng-app="eventMagicApp" ng-cloak ng-init="initialize('edit')">
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
-    <div class="kf-db-content">
+    <div class="kf-db-content" ng-hide="requestInProgress">
         
             <div class="kf-db-title">
                 <?php _e('Add/Edit Event Type','eventprime-event-calendar-management'); ?>
@@ -55,7 +55,20 @@
                 </div>
             </div>
             
-             
+            <div class="emrow">
+                <div class="emfield"><?php _e('Image','eventprime-event-calendar-management'); ?></div>
+                <div class="eminput">
+                    <input class="kf-upload" type="button" ng-click="mediaUploader(false)" value="<?php _e('Upload','eventprime-event-calendar-management'); ?>" />
+                    <div class="em_cover_image em_gallery_images">
+                     <img ng-src="{{data.term.image}}" />
+                    </div>
+                </div>
+                <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <?php _e('Image or icon of the Event Type. Will be displayed on the Event Types directory page.','eventprime-event-calendar-management'); ?>
+                </div>
+                <input type="text" class="hidden" ng-model="term.image_id" />
+            </div>
+            
             <div class="emrow" ng-show="data.term.age_group=='custom_group'">
                 <div class="emfield"> <?php _e('Custom Age','eventprime-event-calendar-management'); ?></div>
                 <div class="eminput ep_custom_age-slider">

@@ -598,3 +598,11 @@ function em_is_price_conversion_req_for_stripe($currency){
         }
         return false;
 }
+
+function em_code_to_display_string($string = '') {
+    if ($string !== '') {
+        $string = str_replace('_', ' ', $string);
+        $string = ucwords($string);
+    }
+    return $string;
+}
