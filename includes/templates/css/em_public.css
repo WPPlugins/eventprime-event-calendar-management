@@ -1176,6 +1176,11 @@ Revamped Single Event
     width: 96%;
 }
 
+.emagic .em_performers .kf-performer-wrap .kf_performer_desc p {
+    padding: 0px;
+    margin: 0px;
+}
+
 
 .emagic .em_performers .em_performer_card {
     margin: 20px 1%;
@@ -1314,6 +1319,10 @@ Revamped Single Event
 .emagic .kf-venue-wrap {
     display: inline-block;
     border: 1px solid rgba(204, 204, 204, 0.53);
+}
+
+.emagic .em_venues .em_venue_card {   
+    margin: 20px 1%;
 }
 
 .emagic .em_venues .kf-venue-wrap .em_venue_description {
@@ -3677,6 +3686,53 @@ color: rgba(160, 160, 160, 0.60);
     text-align: center;
     border-radius: 50%;
     line-height: 32px;
+}
+
+/*---- Single Event Types----*/
+
+
+.emagic .ep-event-type-single .ep-event-type-head {  
+    border-bottom-width: 1px;
+    padding-bottom: 15px
+}
+
+.emagic .ep-event-type-single .ep-event-type-head .ep-event-type-name {  
+    font-size: 1.3em
+}
+
+.emagic .ep-event-type-single .ep-event-type-head .ep-event-type-title {
+    display: inline-block;
+    margin-right: 7px;
+}
+
+.emagic .ep-event-type-cover img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+}
+
+.emagic .ep-event-type-events .kf-row-title {
+    bottom: 10px;
+    font-style: normal;
+    text-transform: capitalize;
+}
+
+.emagic .ep-event-type-events .em_events_count-wrap {
+    border-radius: 100%;
+    -webkit-border-radius: 100%;
+    -moz-border-radius: 100%;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.emagic .ep-event-type-events .em_events_count-wrap .em_events_count_no {
+    background-color: rgba(255, 255, 255, 0.95);
+    min-width: 30px;
+    min-height: 30px;
+    display: inline-block;
+    text-align: center;
+    padding: 3px;
+    line-height: 20px;
 }
 
 

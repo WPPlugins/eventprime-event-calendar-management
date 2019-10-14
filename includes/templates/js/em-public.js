@@ -521,7 +521,7 @@ function print_seating_ticket(url){
 
 //CSS Manipulation
 
-function ep_performer_width_adjust(performer_cardClass) {
+function ep_card_width_adjust(performer_cardClass) {
     $ = jQuery;
     ep_card_Width = $(".emagic").innerWidth();
     if (kfWidth < 720) {
@@ -554,6 +554,7 @@ function ep_performer_width_adjust(performer_cardClass) {
 /*********************** On Ready statement ***************/
 jQuery(document).ready(function () {
     $ = jQuery;
-    ep_performer_width_adjust(".em_performer_card");
+    ep_card_width_adjust(".em_performer_card");
+    ep_card_width_adjust(".em_venue_card");
 
     });

@@ -30,10 +30,12 @@ wp_enqueue_style('em-public-css');
 </div>
 */ ?>
 <div class="ep-event-type-card" style="border-bottom:3px solid #<?php echo $type->color; ?>">
-    <div class="ep-event-type-cover">
-        <img src="<?php if (isset($type->image_id)) echo wp_get_attachment_image_src($type->image_id, 'medium')[0]; else echo esc_url(EM_BASE_FRONT_IMG_URL.'dummy_image.png'); ?>" alt="<?php _e('Event Type Image', 'eventprime-event-calendar-management'); ?>">
-    </div>  
-    <div class="ep-event-type-name"><?php echo $type->name; ?></div>
+    <a href="<?php echo add_query_arg("type", $type->id, $types_page_url); ?>">
+        <div class="ep-event-type-cover">
+            <img src="<?php if (isset($type->image_id)) echo wp_get_attachment_image_src($type->image_id, 'medium')[0]; else echo esc_url(EM_BASE_FRONT_IMG_URL.'dummy_image.png'); ?>" alt="<?php _e('Event Type Image', 'eventprime-event-calendar-management'); ?>">
+        </div>  
+        <div class="ep-event-type-name"><?php echo $type->name; ?></div>
+    </a>
     <div class="ep-event-type-age">
         <span class="ep-event-type-title"><?php _e('Age Group', 'eventprime-event-calendar-management'); ?></span>
         <span><?php if ($type->age_group !== 'custom_group') echo em_code_to_display_string($type->age_group); else echo $type->custom_group; ?></span>

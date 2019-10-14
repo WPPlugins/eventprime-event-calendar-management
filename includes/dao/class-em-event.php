@@ -65,10 +65,17 @@ class EventM_Event_DAO extends EventM_Post_Dao
     }
 
     // Get all the events  
-    public function get_events($args= array()) {
-        $defaults= array('post_status'=>'any','meta_key'=> 'em_start_date', 'orderby' => 'meta_value_num', 'order' => 'ASC', 'post_type' => EM_EVENT_POST_TYPE,'numberposts'=>-1);
-        $args = wp_parse_args($args,$defaults );
-        $posts = get_posts($args);   
+    public function get_events($args = array()) {
+        $defaults = array(
+            'post_status' => 'any',
+            'meta_key' => 'em_start_date',
+            'orderby' => 'meta_value_num',
+            'order' => 'ASC',
+            'post_type' => EM_EVENT_POST_TYPE,
+            'numberposts' => -1,
+        );
+        $args = wp_parse_args($args, $defaults);
+        $posts = get_posts($args);
         return $posts;
     }
     
@@ -348,19 +355,19 @@ class EventM_Event_DAO extends EventM_Post_Dao
         return count($events);
     }
     
-    public function events_by_type($type_id){
+    public function events_by_type($type_id) {
         $args = array(
-            'post_type'=>EM_EVENT_POST_TYPE,
-            'numberposts'=>-1,
+            'post_type' => EM_EVENT_POST_TYPE,
+            'numberposts' => -1,
             'tax_query' => array(
                 array(
                     'taxonomy' => EM_EVENT_TYPE_TAX,
                     'field' => 'term_id',
-                    'terms' => $type_id
-                )
-            )
+                    'terms' => $type_id,
+                ),
+            ),
         );
-        $events = $this->get_events( $args);
+        $events = $this->get_events($args);
         return $events;
     }
 

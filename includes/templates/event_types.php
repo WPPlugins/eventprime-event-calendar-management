@@ -2,8 +2,9 @@
     wp_enqueue_script('em-public');
     wp_enqueue_style('em-public-css');
     $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
-    $service= EventM_Factory::get_service('EventTypeM_Service');
-    $types= $service->get_types(array('paged' => $paged,'offset'=> (int) ($paged-1) * EM_PAGINATION_LIMIT,'number'=>EM_PAGINATION_LIMIT));
+    $service = EventM_Factory::get_service('EventTypeM_Service');
+    $types = $service->get_types(array('paged' => $paged,'offset'=> (int) ($paged-1) * EM_PAGINATION_LIMIT,'number'=>EM_PAGINATION_LIMIT));
+    $types_page_url = get_permalink(em_global_settings("event_types"));
 ?>
 <div class="emagic">
     <?php if (!empty($types)): ?>    

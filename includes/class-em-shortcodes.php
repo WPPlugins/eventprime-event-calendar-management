@@ -129,35 +129,42 @@ if (!class_exists('EM_Shortcodes')) {
 
         public function load_event_types($atts) {
             ob_start();
-            include('templates/event_types.php');
+            $type_id = absint(event_m_get_param('type'));
+            $event_type_service = EventM_Factory::get_service('EventTypeM_Service');
+            if (!empty($type_id)) {
+                $type = $event_type_service->load_model_from_db($type_id);
+                if (is_wp_error($type) || empty($type) || is_null($type)) {
+                    _e('No such Event Type exists', 'eventprime-event-calendar-management');
+                    return ob_get_clean();
+                } else {
+                    include('templates/single-event-type.php');
+                }
+            } else {
+                include('templates/event_types.php');
+            }
             return ob_get_clean();
         }
 
         public function load_single_event_type($atts) {
             ob_start();
             $type_id = absint($atts['id']);
-
-            $tmp = get_term($type_id, EM_EVENT_TYPE_TAX);
-            if (is_wp_error($tmp) || empty($tmp)) {
-                _e('No such Event Type exists', 'eventprime-event-calendar-management');
-                return ob_get_clean();
+            $event_type_service = EventM_Factory::get_service('EventTypeM_Service');
+            if (!empty($type_id)) {
+                $type = $event_type_service->load_model_from_db($type_id);
+                if (is_wp_error($type) || empty($type) || is_null($type)) {
+                    _e('No such Event Type exists', 'eventprime-event-calendar-management');
+                    return ob_get_clean();
+                } else {
+                    include('templates/single-event-type.php');
+                }
+            } else {
+                include('templates/event_types.php');
             }
-
-            $event_service = EventM_Factory::get_service('EventM_Service');
-            // Creating term object for template
-            $type = new stdClass();
-            $type->name = $tmp->name;
-            $type->id = $tmp->term_id;
-            $type->count = $event_service->event_count_by_type($type->id);
-            $type->color = em_get_term_meta($type->id, 'color', true);
-
-
-            include('templates/event_type.php');
             return ob_get_clean();
         }
-
+        
     }
-
+    
 }
 
 EM_Shortcodes::get_instance();

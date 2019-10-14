@@ -103,7 +103,7 @@
 <script>
     jQuery(document).ready(function () {
         em_load_map('venues', 'venues_map_canvas');
-        em_width_adjust(".em_venue_card");
+  
     });
 </script>   
 <?php } ?>

@@ -1,19 +1,19 @@
-﻿=== EventPrime - Event Calendar Management ===
+﻿=== EventPrime - Events Calendar ===
 Contributors: metagauss
 Donate link: http://eventprime.net/
 Tags: event, events, calendar, organizer, booking, event management, event list, event registration
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-EventPrime is a beginner-friendly Event Calendar Management plugin that allows managing Events from an Events Calendar within the WordPress Dashboard
+Beginner-friendly Events Calendar plugin to create free as well as paid Events. Includes Event Types, Event Sites & Performers too.
 
 == Description ==
 
-EventPrime is an easy to use, beginner-friendly WordPress Event Calendar Management plugin that empowers you with the ability to create events directly using the Events Calendar 📅 in the WordPress Dashboard. Just click on a date in the calendar to begin creating event starting from that day. With this versatile event plugin, you can also assign Event Types, Performer(s), and Event Site(s) to your events. You can create free, as well as paid events by enabling Bookings 🎫 from the event dashboard.
+EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin that empowers you with the ability to create events directly using the Events Calendar 📅 in the WordPress Dashboard. Just click on a date in the calendar to begin creating event starting from that day. With this versatile event plugin, you can also assign Event Types, Performer(s), and Event Site(s) to your events. You can create free, as well as paid events by enabling Bookings 🎫 from the event dashboard.
 
 >EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provide WordPress users the same level of control over event management that RegistrationMagic provides over user registration management. We are eager to get as much feedback from you as possible on our new event booking plugin. Give it a go and let us know how we did.
  
@@ -132,6 +132,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.4.2 =
+* Fixed minor UI issue on Performers directory page
+* Added single Event Type pages linked from the Event Types directory page
+
 = 1.4.1 =
 * Improved frontend layout for Event Types directory page
 * Improved frontend layout for Performers directory page
@@ -243,6 +247,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+* Fixed minor UI issue on Performers directory page
+* Added single Event Type pages linked from the Event Types directory page
 
 = 1.4.1 =
 * Improved frontend layout for Event Types directory page
