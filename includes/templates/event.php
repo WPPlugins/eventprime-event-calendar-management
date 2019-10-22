@@ -15,7 +15,7 @@
       $global_settings= $setting_service->load_model_from_db();
       $event_model= $event_service->load_model_from_db($event_id);
       $event_service->get_header($event_model);
-      $currency_symbol= em_currency_symbol();  
+      $currency_symbol= em_currency_symbol();
       $venue_service= EventM_Factory::get_service('EventM_Venue_Service');
       $venue_model= $venue_service->load_model_from_db($event_model->venue);
       $booked_seats = $event_service->booked_seats($event_model->id);

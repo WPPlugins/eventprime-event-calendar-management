@@ -1,6 +1,8 @@
 <?php
 wp_enqueue_script('em-public');
 wp_enqueue_style('em-public-css');
+$event_service = EventM_Factory::get_service('EventM_Service');
+$type->count = $event_service->event_count_by_type($type->id);
 ?>
 <?php
  /*<div class="emagic">
@@ -43,9 +45,9 @@ wp_enqueue_style('em-public-css');
     <div class="ep-event-type-instructions">
         <?php if (isset($type->description) && $type->description !== '') echo $type->description; else _e('No description available', 'eventprime-event-calendar-management'); ?>
     </div>
-    <!--
-    <div class="ep-event-type-count">
-        <span class="em_event_typecount"><?php //echo $type->count; ?></span>
-    </div>
-    -->
+    <a href="<?php echo add_query_arg("type", $type->id, $types_page_url); ?>">
+        <div class="ep-event-type-count">
+            <span class="em_event_typecount"><?php echo $type->count; ?></span>
+        </div>
+    </a>
 </div>              

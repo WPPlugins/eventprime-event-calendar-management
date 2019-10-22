@@ -1,11 +1,11 @@
 ﻿=== EventPrime - Events Calendar ===
 Contributors: metagauss
 Donate link: http://eventprime.net/
-Tags: event, events, calendar, organizer, booking, event management, event list, event registration
+Tags: events, calendar, free events, paid events, booking, event, organizer, planner, event manager, event list, event registration, conference, workshop, concert, meeting, seminar, summit, class
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,19 +13,19 @@ Beginner-friendly Events Calendar plugin to create free as well as paid Events. 
 
 == Description ==
 
-EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin that empowers you with the ability to create events directly using the Events Calendar 📅 in the WordPress Dashboard. Just click on a date in the calendar to begin creating event starting from that day. With this versatile event plugin, you can also assign Event Types, Performer(s), and Event Site(s) to your events. You can create free, as well as paid events by enabling Bookings 🎫 from the event dashboard.
+EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin. Using EventPrime, you can now create events with a single click. Just click on a date from the Events Calendar 📅 in the WordPress backend and begin creating an event starting from that date. Create free as well as paid Events by enabling Bookings 🎫 from EventPrime's Event Settings. The EventPrime event plugin also allows you to create and assign Event Types, Performer(s), and Event Site(s) to your Events.
 
->EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provide WordPress users the same level of control over event management that RegistrationMagic provides over user registration management. We are eager to get as much feedback from you as possible on our new event booking plugin. Give it a go and let us know how we did.
+>EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provides WordPress users the same level of control over event management that RegistrationMagic provides over user registrations. We are eager to get as much feedback from you as possible on our new event booking plugin. Give it a go and let us know how we did.
  
 >Cheers, EventPrime Team
 
-With EventPrime, you now have an event management system to create your own event list just the way you always wanted. No more discord between what you create from the Dashboard and what is visible on the front-end. The Event Calendar on the front-end will appear exactly the way you configure it from the Dashboard. Event management in WordPress is now as easy as it can be.
+With EventPrime, you now have an event management system to create your event list the way you always wanted. No more discord between what you create from the back-end and what is visible to users on the front-end. The Event Calendar on the front-end will appear exactly the way you configure it from the back-end. Event management in WordPress is now as easy as it can ever be.
 
 EventPrime is an event plugin that supports single day events, multi-day events, event galleries, event feature image, event registration, event list and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
 
 > If you want more of EventPrime, do check out its [Extensions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, Stripe Payments and a lot more planned for the future!
 
-== EventPrime Dashboard ==
+== EventPrime Back-end ==
 
 = Event Manager =
 
@@ -131,6 +131,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 11. All Events Calendar View on Frontend
 
 == Changelog ==
+
+= 1.4.3 =
+* UI improvements for Event Types, Performers, and Event Sites frontend directory pages
 
 = 1.4.2 =
 * Fixed minor UI issue on Performers directory page
@@ -247,6 +250,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.3 =
+* UI improvements for Event Types, Performers, and Event Sites frontend directory pages
 
 = 1.4.2 =
 * Fixed minor UI issue on Performers directory page

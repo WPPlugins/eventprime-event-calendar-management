@@ -15,32 +15,32 @@
         <div id="post-<?php echo $performer->id; ?>">
             <div class="em_performer_profile dbfl">     
                    <!---- Side-bar----->  
-                    <div class="kf-event-col2 difl">
+                    <div class="kf-event-cover dbfl">
                         <div class="kf-single-performer">
-                        <?php
-                            if(!empty($performer->feature_image_id)) {
-                               echo wp_get_attachment_image($performer->feature_image_id, 'thumbnail');
-                            } 
-                            else { ?>
-                               <img src="<?php echo esc_url(plugins_url('/images/dummy-performer.png', __FILE__)) ?>" alt="<?php _e('Dummy Image','eventprime-event-calendar-management'); ?>" >
-                            <?php } ?>
-                                <div class="kf-performer-name dbfl em_block " title="<?php echo $performer->name; ?>"><?php echo $performer->name; ?></div>   
+                            <img src="<?php if (!empty($performer->feature_image_id)) echo wp_get_attachment_image_src($performer->feature_image_id, 'large')[0]; else echo esc_url(plugins_url('/images/dummy-performer.png', __FILE__)); ?>" alt="<?php _e('Performer Feature Image','eventprime-event-calendar-management'); ?>">
+                        </div>
+                        <div class="ep-single-performer-head em_block dbfl">
+                            <div class="kf-performer-name difl " title="<?php echo $performer->name; ?>"><?php echo $performer->name; ?></div>   
                         <?php if(isset($performer->role)): ?>                   
-                                <div class="kf-performer-role em_color em_wrap dbfl">
+                                <div class="kf-performer-role em_color difr">
                                     <?php echo $performer->role; ?>
                                 </div>
                             <?php endif; ?>   
                         </div>
                     </div>
-                    <div class="kf-event-col1 difl">
-                        <?php echo $performer->description;?>   
+                    <div class="ep-performer-description em_block dbfl">
+                        <?php if (isset($performer->description) && $performer->description !== '') echo $performer->description; else _e('No desciption available','eventprime-event-calendar-management'); ?>
                     </div>
             </div>
 
             <?php $upcoming_events = $event_service->upcoming_events_for_performer($performer->id); ?>
             <div class="em_performer_events em_block dbfl">
                 <div class="kf-row-heading">
-                    <span class="kf-row-title"><?php echo __('Upcoming Events','eventprime-event-calendar-management'); ?><span class="em_events_count-wrap em_bg"><?php echo '<span class="em_events_count_no em_color">' . count($upcoming_events) . '</span>'; ?></span>
+                    <span class="kf-row-title"><?php _e('Upcoming Events','eventprime-event-calendar-management'); ?>
+                        <span class="em_events_count-wrap em_bg">
+                            <span class="em_events_count_no em_color"><?php echo count($upcoming_events); ?></span>
+                        </span>
+                    </span>
                 </div> 
                 <?php if(!empty($upcoming_events)): ?>
                     <div class="em_event_list">
@@ -74,8 +74,8 @@
                                             }
                                             else
                                             {
-                                               $start_date= em_showDateTime($event->start_date);
-                                               $end_date= em_showDateTime($event->start_date);
+                                               $start_date= date(get_option('date_format').' '.get_option('time_format'), $event->start_date);;
+                                               $end_date= date(get_option('date_format').' '.get_option('time_format'), $event->end_date);
                                             }
                                         ?>
                                         <div class="kf-upcoming-event-post-date">
@@ -94,11 +94,8 @@
                                            <?php endif; ?> 
                                         </div>
                                     </div>
-                                    <div class="kf-upcoming-event-price em-col-2 em-col-pad20 difl">
-                                        <?php echo em_currency_symbol().$event->ticket_price ?>
-                                    </div>
                                   
-                                    <div class="kf-upcoming-event-booking em-col-3 em-col-pad20 difl">
+                                    <div class="kf-upcoming-event-booking em-col-5 em-col-pad20 difl">
                                         <?php if($event_service->is_bookable($event)): $current_ts= current_time('timestamp');?>
                                             <?php if($event->status=='expired'):?>
                                                    <div class="em_header_button kf-button"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></div>
@@ -109,12 +106,22 @@
                                             <?php else: ?>
                                                 <?php if(is_user_logged_in()): ?>
                                                     <form action="<?php echo get_permalink($global_settings->booking_page); ?>" method="post" name="em_booking">
-                                                        <button class="em_header_button kf-button em_color" name="tickets" onclick="em_event_booking(<?php echo $event->id ?>)" class="em_header_button" id="em_booking"><?php _e('Book Now','eventprime-event-calendar-management'); ?></button>
+                                                        <button class="em_header_button kf-button em_color" name="tickets" onclick="em_event_booking(<?php echo $event->id ?>)" class="em_header_button" id="em_booking">
+                                                            <i class="fa fa-ticket" aria-hidden="true"></i>
+                                                            <?php
+                                                                _e('Book Now','eventprime-event-calendar-management');
+                                                                echo " - ";
+                                                                if ($event->ticket_price <= 0)
+                                                                    _e("Free",'eventprime-event-calendar-management');
+                                                                else
+                                                                    echo em_currency_symbol().$event->ticket_price;
+                                                            ?>
+                                                        </button>
                                                         <input type="hidden" name="event_id" value="<?php echo $event->id; ?>" />
                                                         <input type="hidden" name="venue_id" value="<?php echo $event->venue; ?>" />
                                                     </form>
                                                 <?php else: ?>
-                                                    <a class="em_header_button kf-button em_color" target="_blank" href="<?php echo add_query_arg('event_id',$event->id,get_permalink($global_settings->profile_page)); ?>"><?php _e('Register Now','eventprime-event-calendar-management'); ?></a>
+                                                    <a class="em_header_button kf-button em_color" target="_blank" href="<?php echo add_query_arg('event_id',$event->id,get_permalink($global_settings->profile_page)); ?>"><?php _e('Register for Booking','eventprime-event-calendar-management'); ?></a>
                                                 <?php endif; ?>
                                             <?php endif; ?>
                                         <?php else: ?>

@@ -25,5 +25,9 @@
             </span>
         </div>
         -->
+           <div class="em_event_count">
+            <span class="em_event_hendling em-bg"><?php echo count($events); ?></span>
+        </div>
+        
     </div> 
 </div>

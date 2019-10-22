@@ -317,6 +317,7 @@ function em_set_dominent_color()
     $(".emagic .em_event_views_wrap .em_event-filter-reset button").css('color', emColor);
     $(".emagic .ep-event-type-age .ep-event-type-title").css('color',emColor);
     $(".emagic .ep-event-type-cards .ep-event-type-count").css('background-color',emColor);
+    $(".emagic .kf-performer-wrap .em_event_count").css('background-color',emColor);
     var style = document.createElement('style');
     style.type = 'text/css';
     style.innerHTML = '.em_bg {background-color:' + emColor + ' !important;} .em_color{color:' + emColor + ' !important;}';

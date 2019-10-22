@@ -292,6 +292,11 @@ class EventM_Event_DAO extends EventM_Post_Dao
                 array(
                     'relation' => 'AND',
                     array(
+                        'key' => 'em_venue',
+                        'value' => $venue_id,
+                        'compare' => '='
+                    ),
+                    array(
                         'key' => em_append_meta_key('hide_event_from_events'),
                         'value' => '1', //
                         'compare' => '!='
@@ -299,31 +304,20 @@ class EventM_Event_DAO extends EventM_Post_Dao
                     array(
                         'relation' => 'OR',
                         array(
-                            'key' => em_append_meta_key('start_date'), // Check the start date field
-                            'value' => current_time('timestamp'), // Set today's date (note the similar format)
-                            'compare' => '>='// Return the ones greater than today's date
-                        ),
-                        array(
-                            'key' => em_append_meta_key('end_date'), // Check the start date field
-                            'value' => current_time('timestamp'), // Set today's date (note the similar format)
-                            'compare' => '>=' // Return the ones greater than today's date
-                        )),
-                    array(
-                        'relation' => 'OR',
-                        array(
                             'key' => em_append_meta_key('parent_event'),
                             'value' => 0,
                             'compare' => '=',
-                            'type' => 'NUMERIC,'
+                            'type' => 'NUMERIC'
                         ),
                         array(
                             'key' => em_append_meta_key('parent_event'),
                             'compare' => 'NOT EXISTS',
                         )
-                    ))),
-            'tax_query' => array(array('taxonomy' => 'em_venue', 'field' => 'term_id', 'terms' => $venue_id)),
-            'post_type' => $this->post_type);
-
+                    )
+                )
+            ),
+            'post_type' => $this->post_type
+        );
 
         $posts= $this->get_events($filter);
         $events= array();
@@ -334,38 +328,32 @@ class EventM_Event_DAO extends EventM_Post_Dao
     }
     
     public function event_count_by_type($type_id){
-        $args = array(
-            'post_type'=>EM_EVENT_POST_TYPE,
-            'numberposts'=>-1,
-            'tax_query' => array(
-                array(
-                    'taxonomy' => EM_EVENT_TYPE_TAX,
-                    'field' => 'term_id',
-                    'terms' => $type_id
-                )),
-            
-            'meta_query' => array(	
-                array(
-                'key'     => em_append_meta_key('hide_event_from_events'),
-		'value'   => '1',
-                'compare' => '!='            
-               ))
-        );
-        $events = $this->get_events($args); 
-        return count($events);
+        return count($this->events_by_type($type_id));
     }
     
     public function events_by_type($type_id) {
         $args = array(
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
             'post_type' => EM_EVENT_POST_TYPE,
-            'numberposts' => -1,
-            'tax_query' => array(
+            'meta_key' => em_append_meta_key('start_date'),
+            'orderby' => 'meta_value_num',
+            'order' => 'ASC',
+            'meta_query' => array(
                 array(
-                    'taxonomy' => EM_EVENT_TYPE_TAX,
-                    'field' => 'term_id',
-                    'terms' => $type_id,
-                ),
-            ),
+                    'relation' => 'AND',
+                    array(
+                        'key' => EM_EVENT_TYPE_TAX,
+                        'value' => $type_id,
+                        'compare' => '='
+                    ),
+                    array(
+                        'key' => em_append_meta_key('hide_event_from_events'),
+                        'value' => '1',
+                        'compare' => '!='
+                    )
+                )
+            )
         );
         $events = $this->get_events($args);
         return $events;

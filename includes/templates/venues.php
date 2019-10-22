@@ -49,7 +49,7 @@
                                         if ($venue->type == 'standings'):
                                 ?>
                                             <div class="kf-event-attr-name em_color dbfl"><?php echo __("Type",'eventprime-event-calendar-management'); ?></div>
-                                            <div class="kf-event-attr-value dbfl"><?php echo __("Standings",'eventprime-event-calendar-management'); ?></div>
+                                            <div class="kf-event-attr-value dbfl"><?php echo __("Standing",'eventprime-event-calendar-management'); ?></div>
 
                                         <?php else: ?>
                                             <div class="kf-event-attr-name em_color dbfl"><?php echo __("Capacity",'eventprime-event-calendar-management'); ?></div>
@@ -70,11 +70,10 @@
                             </div>
                         </div>
                         <?php $events = $service->get_upcoming_events($venue->id); // Upcoming events?>
-                        <div class="kf-venue-card-footer dbfl"><span class="kf-event-counter-title  difl"><?php echo __('Upcoming Events','eventprime-event-calendar-management'); ?>
-                                <span class="kf-events-count-wrap em_bg" ><span class="em_events_count_no em_color" ><?php echo count($events); ?></span></span>
-                            </span>
-                            <span class="kf-venue-details difr"><a href="<?php echo add_query_arg('venue', $venue->id, get_permalink($venue_page_id)); ?>" title="<?php _e('Details','eventprime-event-calendar-management'); ?>"><?php echo __("Details",'eventprime-event-calendar-management'); ?></a></span>
-                        </div>
+                      
+
+                        <div class="kf-events-count-wrap em_bg" ><span class="em_events_count_no" ><?php echo count($events); ?></span></div>
+                     
                     </div>
                 </div>
                 <?php
