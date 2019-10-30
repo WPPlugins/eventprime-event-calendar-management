@@ -34,7 +34,7 @@
             <div class="emrow" ng-show="data.post.venue=='new_venue'">
                 <div class="emfield"><?php _e('New Event Site Name','eventprime-event-calendar-management'); ?><sup>*</sup></div>
                 <div class="eminput">
-                    <input type="text" name="new_venue" ng-required="data.post.venue=='new_venue'" ng-model="data.post.new_venue" /></select>
+                    <input type="text" name="new_venue" ng-required="data.post.venue=='new_venue'" ng-model="data.post.new_venue" />
                    <div class="emfield_error">
                         <span ng-show="postForm.new_venue.$error.required && !postForm.new_venue.$pristine"><?php _e('This is a required field.','eventprime-event-calendar-management'); ?></span>
                     </div>

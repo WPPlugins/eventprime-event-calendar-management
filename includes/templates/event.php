@@ -1,34 +1,33 @@
 <?php 
-      em_localize_map_info('em-google-map');
-      wp_enqueue_script('jquery-ui-tabs');
-      wp_enqueue_script('em-public');
-      wp_enqueue_script('jquery-colorbox');
-      wp_enqueue_style('em-colorbox-css');
-      wp_enqueue_style('em-public-css');
-      wp_enqueue_script('em-single-event');
-      wp_enqueue_script('fontawesome');
-      global $wp;
-      
-      $event_service = EventM_Factory::get_service('EventM_Service');
-      $performer_service= EventM_Factory::get_service('EventM_Performer_Service');
-      $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
-      $global_settings= $setting_service->load_model_from_db();
-      $event_model= $event_service->load_model_from_db($event_id);
-      $event_service->get_header($event_model);
-      $currency_symbol= em_currency_symbol();
-      $venue_service= EventM_Factory::get_service('EventM_Venue_Service');
-      $venue_model= $venue_service->load_model_from_db($event_model->venue);
-      $booked_seats = $event_service->booked_seats($event_model->id);
+    em_localize_map_info('em-google-map');
+    wp_enqueue_script('jquery-ui-tabs');
+    wp_enqueue_script('em-public');
+    wp_enqueue_script('jquery-colorbox');
+    wp_enqueue_style('em-colorbox-css');
+    wp_enqueue_style('em-public-css');
+    wp_enqueue_script('em-single-event');
+    wp_enqueue_script('fontawesome');
+    global $wp;
+
+    $event_service = EventM_Factory::get_service('EventM_Service');
+    $performer_service= EventM_Factory::get_service('EventM_Performer_Service');
+    $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
+    $global_settings= $setting_service->load_model_from_db();
+    $event_model= $event_service->load_model_from_db($event_id);
+    $event_service->get_header($event_model);
+    $currency_symbol= em_currency_symbol();
+    $venue_service= EventM_Factory::get_service('EventM_Venue_Service');
+    $venue_model= $venue_service->load_model_from_db($event_model->venue);
+    $upcoming_events = $venue_service->get_upcoming_events($venue_model->id);
+    $booked_seats = $event_service->booked_seats($event_model->id);
 ?>
 <div class="emagic">
     <!-- .content-area starts-->
         <div id="em_primary" class="em_content_area <?php echo empty($event_model->enable_booking) ? 'em_event_disabled' : ''; ?>">
             <!-- Cover Image -->
-            <?php if(!empty($event_model->cover_image_id)): ?>
-                <div class="em_cover_image dbfl">
-                    <?php  echo get_the_post_thumbnail($event_model->id); ?>
-                </div>
-            <?php endif; ?>
+            <div class="em_cover_image dbfl">
+                <img src="<?php if(!empty($event_model->cover_image_id)): echo wp_get_attachment_image_src($event_model->cover_image_id, 'large')[0]; else: echo esc_url(EM_BASE_FRONT_IMG_URL.'dummy_image.png'); ?>" alt="<?php _e('Event Cover Image', 'eventprime-event-calendar-management'); endif; ?>">
+            </div>
 
             <div class="kf-event-header dbfl">
                 <div class="kf-event-title dbfl">
@@ -48,9 +47,10 @@
                         </div>
                     </div>
                 </div>
-                  
+
+                <?php if(!empty($global_settings->social_sharing) || $event_service->is_bookable($event_model)): ?>
                 <div class="kf-event-buy-tickets dbfl">
-                    <?php  if(!empty($global_settings->social_sharing)): ?>
+                    <?php if(!empty($global_settings->social_sharing)): ?>
                         <div class="kf-event-share difl">
                             <a href="https://twitter.com/share?url=<?php echo home_url($wp->request.'?event='.$event_model->id); ?>&amp;" target="_blank">
                                <i class="fa fa-twitter em_share" aria-hidden="true"></i>
@@ -104,12 +104,13 @@
                         -->
                     </div>    
                 </div>
+                <?php endif; ?>
                 
                 <div class="kf-event-attributes dbfl">
-                    <div class="dbfl">
+                   
                         <div class="kf-event-attr difl">
                             <div class="kf-event-attr-name dbfl">
-                                <?php echo __('Date and Time','eventprime-event-calendar-management'); ?>
+                                <?php _e('Date and Time','eventprime-event-calendar-management'); ?>
                             </div>
                             <div class="kf-event-attr-value dbfl">
                                 <?php if(!empty($event_model->all_day)){
@@ -182,8 +183,8 @@
                                 </div>
                             </div>
                         <?php endif; ?>
-                    </div>
-                    <div class="dbfl">
+                   
+                
                         <?php  
                             $capacity =  em_event_seating_capcity($event_model->id);
                             if(!empty($event_model->enable_booking) && empty($event_model->hide_booking_status) && !empty($capacity)):
@@ -217,7 +218,7 @@
                                         echo __("Venue details are not available.",'eventprime-event-calendar-management');
                                 endif; ?>
                             </div>
-                    </div>
+                 
                 </div>
             </div>
         <!--Event Header Ends--->
@@ -291,7 +292,7 @@
                         <div class="kf-event-gallery dbfl">
                               <div class="em_photo_gallery dbfl">
                                 <?php foreach ($gallery_ids as $id): ?>
-                                      <a class="difl" rel="gal" href="<?php echo wp_get_attachment_url($id); ?>"><?php echo wp_get_attachment_image($id, array(50, 50)); ?> </a>
+                                      <a class="difl" rel="gal" href="<?php echo wp_get_attachment_url($id); ?>"><?php echo wp_get_attachment_image($id, array(100, 100)); ?> </a>
                                 <?php endforeach; ?>
                               </div> 
                         </div>                   
@@ -305,7 +306,7 @@
                         <div class="kf-row-heading">
                             <span class="kf-row-title em_color"><i class="fa fa-star-o" aria-hidden="true"></i> <?php  echo __('FEATURING', 'eventprime-event-calendar-management'); ?></span>
                         </div>
-                    <?php if(!empty($event_model->match)): ?>
+                    <?php if(!empty($event_model->match) && count($event_model->performer) > 1): ?>
                         <div class="kf-match-performers"> <span class="em_bg"><?php _e('VS','eventprime-event-calendar-management'); ?></span></div>
                     <?php endif;
                            foreach ($event_model->performer as $id):  
@@ -318,13 +319,13 @@
                                             <?php if (!empty($performer->feature_image_id)): ?>                               
                                                 <a href="<?php echo get_permalink($id); ?>"><?php echo get_the_post_thumbnail($id, 'full'); ?></a>
                                             <?php else : ?>
-                                                <a href="<?php echo get_permalink($id); ?>"><img src="<?php echo esc_url(plugins_url('/images/dummy-performer.png', __FILE__)) ?>" alt="Dummy Image" ></a>
+                                                <a href="<?php echo get_permalink($id); ?>"><img src="<?php echo esc_url(plugins_url('/images/dummy-performer.png', __FILE__)) ?>" alt="Dummy Image"></a>
                                             <?php endif; ?>
                                         </div>
 
                                         <div class="kf-performer-details difl">
                                             <div class="kf-performer-name dbfl em_wrap" title="<?php echo $performer->name; ?>">
-                    <?php echo $performer->name; ?><a href="<?php echo add_query_arg('performer',$performer->id,get_permalink($global_settings->performers_page)); ?>" target="_blank"><?php echo '<i class="fa fa-external-link" aria-hidden="true"></i>'.'<br>'?></a>         
+                                                <a href="<?php echo add_query_arg('performer',$performer->id,get_permalink($global_settings->performers_page)); ?>" target="_blank"><?php echo $performer->name; ?></a>         
                                         </div>
                                         <?php
                                             $role = em_get_post_meta($id, 'role', true);
@@ -335,16 +336,12 @@
                         <?php echo em_get_post_meta($id, 'role', true); ?>
                                             </div>
                     <?php endif; ?>
-
-                                        <?php if (!empty($performer->post_content)) { ?>
-                                            <div class="kf-performer-description dbfl"><span class="ep-performer-description"><?php echo wp_trim_words($performer->post_content, 4); ?></span> <a href="<?php echo get_permalink($id); ?>" target="_blank"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i></a></div>
-
-                                        <?php
-                                    } else {
-                                        echo '<span class="kf-performer-nodetails">Performer details are not available</span>';
-                                    }
-                                    ?>
-                                              </div>
+                                            <div class="kf-performer-description dbfl">
+                                                <span class="ep-performer-description" style="width:100%;text-align:center;">
+                                                    <?php if (!empty($performer->description)) echo wp_trim_words($performer->description, 6); else _e('Performer details are not available', 'eventprime-event-calendar-management'); ?>
+                                                </span>
+                                            </div>
+                                        </div>
                                 </div>                            
                             <?php
                             endif;
@@ -429,38 +426,35 @@
            </div>
 
             <?php if (!empty($venue_model->description)): ?>
-                <div class="kf-event-venue-description difl">
+                <div class="kf-event-venue-description difl" <?php if (empty($upcoming_events)) echo 'style="width:100%;"'; ?>>
                     <?php echo do_shortcode(wp_trim_words(wpautop($venue_model->description), 50, '...')); ?>                             
                     <a href="<?php echo add_query_arg('venue',$venue_model->id,get_permalink($global_settings->venues_page)); ?>" target="_blank"><?php echo '<i class="fa fa-arrow-circle-right" aria-hidden="true"></i>'.'<br>'?></a>                  
                 </div> 
             <?php endif;?>
 
+            <?php if (!empty($upcoming_events)) { ?>
             <div class="kf-event-venue-events em_bg difl">
                 <div class="kf-event-attr-name em_bg dbfl">
                     <i class="fa fa-clock-o" aria-hidden="true"></i>
                     <?php echo __('Upcoming Events Here', 'eventprime-event-calendar-management');?>
                 </div>
                 <div class="kf-upcoming-events dbfl">
-                    <?php 
-                        $upcoming_events = $venue_service->get_upcoming_events($venue_model->id); 
-                            foreach ($upcoming_events as $index=>$ev):
-                                if($ev->id==$event_id){
-                                    unset($upcoming_events[$index]);
-                                    continue;
-                                }
-                        ?>
-                                <div class="dbfl">
-                                    <a href="<?php echo get_permalink($ev->id); ?>"><?php echo $ev->name; ?></a>
-                                    <?php if(current_time('timestamp') > $ev->start_date && current_time('timestamp') <$ev->end_date): ?>
-                                        <span class="kf-live em_color"><?php echo __('Live', 'eventprime-event-calendar-management');?></span>
-                                    <?php endif; ?>
-                                </div>
+                    <?php foreach ($upcoming_events as $index=>$ev):
+                            if($ev->id==$event_id){
+                                unset($upcoming_events[$index]);
+                                continue;
+                            } ?>
+                            <div class="dbfl">
+                                <a href="<?php echo get_permalink($ev->id); ?>" target="_blank"><?php echo $ev->name; ?></a>
+                                <?php if(current_time('timestamp') > $ev->start_date && current_time('timestamp') <$ev->end_date): ?>
+                                    <span class="kf-live em_color"><?php echo __('Live', 'eventprime-event-calendar-management');?></span>
+                                <?php endif; ?>
+                            </div>
                             <?php endforeach; ?>
-                        <?php echo empty($upcoming_events) ? __('No upcoming events at this venue.', 'eventprime-event-calendar-management') : ''; ?> 
                 </div> 
             </div>
+            <?php } ?>
         </div>
-
         <?php do_action('event_magic_event_sponsers',$event_model); ?>
     </div>
 </div>

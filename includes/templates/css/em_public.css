@@ -640,6 +640,25 @@ Revamped Single Event
     width: 100%;
 }
 
+.emagic .kf-event-header .kf-event-attributes {	
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    align-content: center;
+}
+
+.emagic .kf-event-content.kf-event-row .kf-event-col1 .kf-event-attr-name {
+    padding: 10px 0px;
+}
+
+.emagic .kf-event-gallery .em_photo_gallery a img {  
+    margin: 3px;
+    width: 90px;
+    height: 90px;
+}
+
 .emagic .kf-event-buy-tickets .kf-tickets-button a.kf-tickets {
     text-transform: uppercase;
     width: 80%;

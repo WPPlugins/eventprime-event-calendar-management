@@ -5,7 +5,7 @@ Tags: events, calendar, free events, paid events, booking, event, organizer, pla
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.4.4 =
+* UI improvements for the Single Event page on frontend
+
 = 1.4.3 =
 * UI improvements for Event Types, Performers, and Event Sites frontend directory pages
 
@@ -250,6 +253,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.4 =
+* UI improvements for the Single Event page on frontend
 
 = 1.4.3 =
 * UI improvements for Event Types, Performers, and Event Sites frontend directory pages
