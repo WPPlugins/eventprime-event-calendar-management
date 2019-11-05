@@ -322,19 +322,23 @@ class EventM_AJAX {
         $event= $this->services['event']->load_model_from_db($id);
         $event->start_date= em_timestamp(event_m_get_param('start_date'));
         $event->end_date= em_timestamp(event_m_get_param('end_date'));
-        $event->start_booking_date= $event->start_date;
-        $event->last_booking_date= $event->end_date;
+        $event->start_booking_date= em_get_local_timestamp();
+        $event->last_booking_date= $event->start_date;
         $event_id = $this->services['event']->save_popup_event($event);
         $event= $this->services['event']->load_model_from_db($event_id);
         $cal_event= array();
         $cal_event['id']= $event->id;
         $cal_event['title']= $event->name;
         $cal_event['start']= date('c',$event->start_date);
+        $cal_event['start_booking_date']= $event->start_booking_date;
         $cal_event['end']= date('c',$event->end_date);
+        $cal_event['last_booking_date']= $event->last_booking_date;
+        $cal_event['enable_booking']= $event->enable_booking;
+        $cal_event['ticket_price']= $event->ticket_price;
         $cal_event['allDay']= $event->all_day;
         $cal_event['performer']= $event->performer;
         $cal_event['venue']= $event->venue;
-        $cal_event['popup']= $this->services['event']->admin_event_hover_poup($event);
+        $cal_event['popup']= $this->services['event']->admin_event_hover_popup($event);
         $redirect = admin_url('admin.php?page=em_dashboard&post_id='.$event->id);
         wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect));
     }
@@ -357,9 +361,8 @@ class EventM_AJAX {
         if($end_date<=$start_date){
             array_push($errors,__('Start date should be prior to End date.','eventprime-event-calendar-management'));
         }
-        
         if (!empty($errors)) {
-         wp_send_json_error(array('errors'=>$errors));
+            wp_send_json_error(array('errors'=>$errors));
         }
         
         $event_id = $this->services['event']->save_popup_event($event);
@@ -368,12 +371,16 @@ class EventM_AJAX {
         $cal_event['id']= $event->id;
         $cal_event['title']= $event->name;
         $cal_event['start']= date('c',$event->start_date);
+        $cal_event['start_booking_date']= $event->start_booking_date;
         $cal_event['end']= date('c',$event->end_date);
+        $cal_event['last_booking_date']= $event->last_booking_date;
+        $cal_event['enable_booking']= $event->enable_booking;
+        $cal_event['ticket_price']= $event->ticket_price;
         $cal_event['all_day']= $event->all_day;
         $cal_event['performer']= $event->performer;
         $cal_event['venue']= $event->venue;
         $cal_event['event_type']= $event->event_type;
-        $cal_event['popup']= $this->services['event']->admin_event_hover_poup($event);
+        $cal_event['popup']= $this->services['event']->admin_event_hover_popup($event);
         $cal_event= apply_filters('ep_admin_calendar_event',$cal_event,$event);
         $redirect = admin_url('admin.php?page=em_dashboard&post_id='.$event->id);
         wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect));

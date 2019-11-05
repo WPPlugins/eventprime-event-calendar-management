@@ -165,11 +165,15 @@ class EventM_Service {
             $event['title']= $ev->name;
             $event['start']= date('c',$ev->start_date);
             $event['end']= date('c',$ev->end_date);
+            $event['enable_booking']= (isset($ev->enable_booking) && !empty($ev->enable_booking)) ? absint($ev->enable_booking) : 0;
+            $event['ticket_price']= (isset($ev->ticket_price) && !empty($ev->ticket_price)) ? abs(floatval($ev->ticket_price)) : 0.00;
+            $event['start_booking_date']= (isset($ev->start_booking_date) && !empty($ev->start_booking_date)) ? $ev->start_booking_date : '';
+            $event['last_booking_date']= (isset($ev->last_booking_date) && !empty($ev->last_booking_date)) ? $ev->last_booking_date : '';
             $event['performer']= $ev->performer;
             $event['venue']= $ev->venue;
             $event['event_type']= $ev->event_type;
             $event['all_day']= $ev->all_day;
-            $event['popup']= $this->admin_event_hover_poup($ev);
+            $event['popup']= $this->admin_event_hover_popup($ev);
             if (!empty($ev->event_type)) {
                 $type_model = $type_service->load_model_from_db($ev->event_type);
                 $event['bg_color'] = '#' . $type_model->color;
@@ -422,12 +426,25 @@ class EventM_Service {
     public function save_popup_event($event){
         $old_event= clone $event;
         $event->all_day=absint(event_m_get_param('all_day'));
+        $event->enable_booking=absint(event_m_get_param('enable_booking'));
         $start_date= sanitize_text_field(event_m_get_param('start_date'));
         $event->start_date= !empty($start_date) ? em_timestamp($start_date) : '';
         $end_date= sanitize_text_field(event_m_get_param('end_date'));
         $event->end_date= !empty($end_date) ? em_timestamp($end_date) : '';
-        $event->start_booking_date= $event->start_date;
-        $event->last_booking_date= $event->end_date;
+        // Setting booking dates automatically if bookings are enabled
+        if ($event->enable_booking === 1) {
+            if (!isset($event->start_booking_date) || $event->start_booking_date == '') {
+                $event->start_booking_date= em_get_local_timestamp();
+                $event->last_booking_date= $event->start_date;
+            } else {
+                $event->start_booking_date= sanitize_text_field(event_m_get_param('start_booking_date'));
+                $event->last_booking_date= sanitize_text_field(event_m_get_param('last_booking_date'));
+            }
+        } else {
+            $event->start_booking_date= '';
+            $event->last_booking_date= '';
+        }
+        $event->ticket_price=abs(floatval(event_m_get_param('ticket_price')));
         $event->event_type=absint(event_m_get_param('event_type'));
         $venue = absint(event_m_get_param('venue'));
         // Save Venue info
@@ -1177,7 +1194,7 @@ class EventM_Service {
             }
             $venue_address = em_get_term_meta($event->venue, 'address', true);
             $event_arr['address']= !empty($venue_address) ? $venue_address : '';
-            $event_arr['ticket_price']= empty($event->ticket_price) ? __('Free', 'eventprime-event-calendar-management') : em_currency_symbol().$event->ticket_price;
+            $event_arr['ticket_price']= (abs(floatval($event->ticket_price))<=0) ? __('Free', 'eventprime-event-calendar-management') : em_currency_symbol().$event->ticket_price;
             $bookable= $this->is_bookable($event);
             if($bookable){
                 $current_ts = current_time('timestamp');
@@ -1319,8 +1336,8 @@ class EventM_Service {
         return $events;
     }
     
-    public function admin_event_hover_poup($event){
-        $price= empty($event->ticket_price) ? __('Free', 'eventprime-event-calendar-management') : em_currency_symbol().$event->ticket_price;
+    public function admin_event_hover_popup($event){
+        $price= (abs(floatval($event->ticket_price))<=0) ? __('Free', 'eventprime-event-calendar-management') : em_currency_symbol().$event->ticket_price;
         $time_str = '';
         if (em_compare_event_dates($event->id)){
             $day = date('D, M d, Y',$event->start_date);
@@ -1356,7 +1373,7 @@ class EventM_Service {
         }
         $booking_status='';
         $capacity = em_event_seating_capcity($event->id);
-        if(!empty($event->enable_booking) && empty($event->hide_booking_status) && !empty($capacity)){
+        if($event->enable_booking==1 && empty($event->hide_booking_status) && !empty($capacity)){
                $sum = $this->booked_seats($event->id);
                $width= ($sum / $capacity) * 100;
                $booking_status= array('stats'=>$sum.' / '.$capacity,'width'=>$width);
@@ -1386,9 +1403,10 @@ class EventM_Service {
         }
         
         $popup_html .= '<div class="ep-shortcode dbfl"><i class="material-icons">code</i>[em_event id="'.$event->id.'"]</div>';
-        $link= '<a href="'.admin_url('admin.php?page=em_dashboard&post_id='.$event->id).'">'.__('Dashboard','eventprime-event-calendar-management').'</a>';
-        $settings_link= '<a style="float:right;" href="'.admin_url('admin.php?page=em_dashboard&tab=setting&post_id='.$event->id).'">'.__('Settings','eventprime-event-calendar-management').'</a>';
-        $popup_html .= '<div class="ep-dashboard-link dbfl">'.$link.$settings_link.'</div>';
+        $link= '<div class="ep-event-link ep-event-dash"><a href="'.admin_url('admin.php?page=em_dashboard&post_id='.$event->id).'">'.__('Dashboard','eventprime-event-calendar-management').'</a></div>';
+        $delete_link= '<div class="ep-event-link ep-event-delete"><a href="#" data-id="'.$event->id.'"><i class="material-icons">delete_forever</i></a></div>';
+        $settings_link= '<div class="ep-event-link ep-event-setting"><a style="float:right;" href="'.admin_url('admin.php?page=em_dashboard&tab=setting&post_id='.$event->id).'">'.__('Settings','eventprime-event-calendar-management').'</a></div>';
+        $popup_html .= '<div class="ep-dashboard-link dbfl">'.$link.$delete_link.$settings_link.'</div>';
         $popup_html .= '</div></div>';
         return $popup_html;
     }

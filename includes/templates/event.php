@@ -26,7 +26,7 @@
         <div id="em_primary" class="em_content_area <?php echo empty($event_model->enable_booking) ? 'em_event_disabled' : ''; ?>">
             <!-- Cover Image -->
             <div class="em_cover_image dbfl">
-                <img src="<?php if(!empty($event_model->cover_image_id)): echo wp_get_attachment_image_src($event_model->cover_image_id, 'large')[0]; else: echo esc_url(EM_BASE_FRONT_IMG_URL.'dummy_image.png'); ?>" alt="<?php _e('Event Cover Image', 'eventprime-event-calendar-management'); endif; ?>">
+                <img class="ep-event-cover" src="<?php if(!empty($event_model->cover_image_id)): echo wp_get_attachment_image_src($event_model->cover_image_id, 'large')[0]; else: echo esc_url(EM_BASE_FRONT_IMG_URL.'dummy_image.png'); ?>" alt="<?php _e('Event Cover Image', 'eventprime-event-calendar-management'); endif; ?>">
             </div>
 
             <div class="kf-event-header dbfl">
@@ -325,7 +325,7 @@
 
                                         <div class="kf-performer-details difl">
                                             <div class="kf-performer-name dbfl em_wrap" title="<?php echo $performer->name; ?>">
-                                                <a href="<?php echo add_query_arg('performer',$performer->id,get_permalink($global_settings->performers_page)); ?>" target="_blank"><?php echo $performer->name; ?></a>         
+                                                <a href="<?php echo add_query_arg('performer',$performer->id,get_permalink($global_settings->performers_page)); ?>" target="_blank" style="padding-left:0;"><?php echo $performer->name; ?></a>         
                                         </div>
                                         <?php
                                             $role = em_get_post_meta($id, 'role', true);
@@ -426,17 +426,17 @@
            </div>
 
             <?php if (!empty($venue_model->description)): ?>
-                <div class="kf-event-venue-description difl" <?php if (empty($upcoming_events)) echo 'style="width:100%;"'; ?>>
+                <div class="kf-event-venue-description difl" <?php if (count($upcoming_events) <= 1) echo 'style="width:100%;"'; ?>>
                     <?php echo do_shortcode(wp_trim_words(wpautop($venue_model->description), 50, '...')); ?>                             
                     <a href="<?php echo add_query_arg('venue',$venue_model->id,get_permalink($global_settings->venues_page)); ?>" target="_blank"><?php echo '<i class="fa fa-arrow-circle-right" aria-hidden="true"></i>'.'<br>'?></a>                  
                 </div> 
             <?php endif;?>
 
-            <?php if (!empty($upcoming_events)) { ?>
+            <?php if (count($upcoming_events) > 1) { ?>
             <div class="kf-event-venue-events em_bg difl">
                 <div class="kf-event-attr-name em_bg dbfl">
                     <i class="fa fa-clock-o" aria-hidden="true"></i>
-                    <?php echo __('Upcoming Events Here', 'eventprime-event-calendar-management');?>
+                    <?php _e('Upcoming Events Here', 'eventprime-event-calendar-management');?>
                 </div>
                 <div class="kf-upcoming-events dbfl">
                     <?php foreach ($upcoming_events as $index=>$ev):

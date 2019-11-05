@@ -95,6 +95,10 @@
                         <div class="ep-card-event-dash difl">
                             <a ng-href="<?php echo admin_url('/admin.php?page=em_dashboard'); ?>&post_id={{post.id}}"><?php _e('Dashboard', 'eventprime-event-calendar-management'); ?></a>
                         </div>
+                        
+                          <div class="ep-card-event-setting difl">
+                            <a ng-href="<?php echo admin_url('/admin.php?page=em_dashboard&tab=setting'); ?>&post_id={{post.id}}"><?php _e('Settings', 'eventprime-event-calendar-management'); ?></a>
+                        </div>
 
                     </div>    
                 </div>
@@ -145,11 +149,44 @@
 
                         <div class="emrow">
                             <div class="eminput">
-                                <input type="checkbox" ng-model="calendarNewEventPopup.all_day" ng-model="calendarNewEventPopup.all_day" ng-true-value="1" ng-false-value="0" /> <?php _e('All Day', 'eventprime-event-calendar-management'); ?>
+                                <label><input type="checkbox" ng-model="calendarNewEventPopup.all_day" ng-model="calendarNewEventPopup.all_day" ng-true-value="1" ng-false-value="0"><?php _e('All Day', 'eventprime-event-calendar-management'); ?></label>
                             </div>
+                        </div>
+                        
+                        <div class="emrow">
+                            <div class="eminput">
+                                <label><input type="checkbox" ng-model="calendarNewEventPopup.enable_booking" ng-true-value="1" ng-false-value="0"><?php _e('Enable Bookings', 'eventprime-event-calendar-management'); ?></label>
+                            </div>
+                            <div class="emwarning" ng-show="calendarNewEventPopup.enable_booking==1">
+                                <i class="fa fa-info-circle" aria-hidden="true"></i>
+                                <?php _e('Bookings will open immediately and close once the event begins. You can set custom booking dates from the Event Settings.', 'eventprime-event-calendar-management'); ?>
+                            </div>
+                        </div>
+                        
+                        <div class="emrow" ng-show="calendarNewEventPopup.enable_booking==1">
+                            <div class="epinputicon">&nbsp;</div>
+                            <div class="eminput">
+                                <span class="em_price_symbol ng-binding"><?php echo em_currency_symbol(); ?></span> 
+                                <input id="new_calendar_booking_price" type="number" ng-model="calendarNewEventPopup.ticket_price" min="0">
+                            
+                              <?php if (!em_is_payment_gateway_enabled()) { ?>
+                            <div class="emwarning"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                                <?php _e(
+                                    sprintf(
+                                        'Configure payment gateway from %sGlobal Settings%s before adding booking price here',
+                                        '<a href="' . add_query_arg('page', 'em_global_settings', admin_url().'admin.php') . '" target="_blank">',
+                                        '</a>'
+                                    ),
+                                    'eventprime-event-calendar-management');
+                                ?>
+                            </div>
+                            <?php } ?>
+                            </div>
+                          
                         </div>
 
                         <div class="emrow" ng-show="calendarNewEventPopup.performers.length>0">
+                            <div class="emlabel"><?php _e('Select Performers','eventprime-event-calendar-management'); ?></div>
                             <div class="eminput">
                                 <select name="performer" class="emmultiselect" ie-select-fix="calendarNewEventPopup.performers"  ng-model="calendarNewEventPopup.performer" multiple ng-options="performer.id as performer.name for performer in calendarNewEventPopup.performers"></select>
                             </div>
@@ -174,11 +211,11 @@
                                 </li>
                             </ul>  
                         </div>
-                        <div class="dbfl emrow kf-popup-button-area"">
+                        <div class="dbfl emrow kf-popup-button-area">
                             <div ng-show="calendarNewEventPopup.id > 0"><a ng-href="<?php echo admin_url('admin.php?page=em_dashboard') ?>&post_id={{calendarNewEventPopup.id}}"><?php _e('Dashboard', 'eventprime-event-calendar-management') ?></a></div>
                             <div><button type="submit" class="btn btn-primary" ng-disabled="calendarForm.$invalid || requestInProgress"><?php _e('Save', 'eventprime-event-calendar-management'); ?></button></div>
                         </div>
-
+                        
                     </form>
                 </div>
             </div>
@@ -217,6 +254,44 @@
                     <input type="checkbox" ng-model="calendarNewEventPopup.all_day" ng-model="calendarNewEventPopup.all_day" ng-true-value="1" ng-false-value="0" /> <?php _e('All Day', 'eventprime-event-calendar-management'); ?>
                 </div>
             </div>
+            
+            <div class="emrow">
+                     <div class="epinputicon epbooking-icon"><i class="material-icons">monetization_on</i></div>
+                <div class="eminput">
+                    <label><input type="checkbox" ng-model="calendarNewEventPopup.enable_booking" ng-true-value="1" ng-false-value="0"><?php _e('Enable Bookings', 'eventprime-event-calendar-management'); ?></label>
+                
+                
+                 <div class="emwarning" ng-show="calendarNewEventPopup.enable_booking==1 && calendarNewEventPopup.start_booking_date==''">
+                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <?php _e('Bookings will open immediately and close once the event begins. You can set custom booking dates from the Event Settings.', 'eventprime-event-calendar-management'); ?>
+                </div>
+                </div>
+               
+            </div>
+                        
+            <div class="emrow" ng-show="calendarNewEventPopup.enable_booking==1">
+                    <div class="epinputicon">&nbsp;</div>
+                <div class="eminput">
+                    <span class="em_price_symbol ng-binding"><?php echo em_currency_symbol(); ?></span>
+                    <input id="calendar_booking_price" type="number" ng-model="calendarNewEventPopup.ticket_price" min="0">
+                
+                    <?php if (!em_is_payment_gateway_enabled()) { ?>
+                <div class="emwarning">
+                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <?php _e(
+                        sprintf(
+                            'Configure payment gateway from %sGlobal Settings%s before adding booking price here',
+                            '<a href="' . add_query_arg('page', 'em_global_settings', admin_url().'admin.php') . '" target="_blank">',
+                            '</a>'
+                        ),
+                        'eventprime-event-calendar-management');
+                    ?>
+                </div>
+                <?php } ?>
+                
+                </div>
+           
+            </div>
 
             <div class="emrow" ng-show="calendarNewEventPopup.performers.length>0">
                 <div class="epinputicon"><i class="material-icons">person_add</i></div>
@@ -228,14 +303,14 @@
             <div class="emrow" ng-if="calendarNewEventPopup.venues.length>0">
                 <div class="epinputicon ep-add-location"><i class="material-icons">add_location</i></div>
                 <div class="eminput">
-                    <select name="venue" ie-select-fix="calendarNewEventPopup.venues"  ng-model="calendarNewEventPopup.venue" ng-options="venue.id as venue.name for venue in calendarNewEventPopup.venues"></select>
+                    <select name="venue" ie-select-fix="calendarNewEventPopup.venues" ng-model="calendarNewEventPopup.venue" ng-options="venue.id as venue.name for venue in calendarNewEventPopup.venues"></select>
                 </div>
             </div>
             
             <div class="emrow" ng-if="calendarNewEventPopup.event_types.length>0">
                 <div class="epinputicon ep-add-location"><i class="material-icons">style</i></div>
                 <div class="eminput">
-                    <select name="event_type" ie-select-fix="calendarNewEventPopup.event_types"  ng-model="calendarNewEventPopup.event_type" ng-options="event_type.id as event_type.name for event_type in calendarNewEventPopup.event_types"></select>
+                    <select name="event_type" ie-select-fix="calendarNewEventPopup.event_types" ng-model="calendarNewEventPopup.event_type" ng-options="event_type.id as event_type.name for event_type in calendarNewEventPopup.event_types"></select>
                 </div>
             </div>
             

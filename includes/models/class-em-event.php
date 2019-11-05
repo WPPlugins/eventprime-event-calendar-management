@@ -39,7 +39,7 @@ class EventM_Event_Model extends EventM_Array_Model
     public $match = 0;
     public $is_daily_event = 0;
     public $enable_performer = 0;
-    public $enable_booking = 1;
+    public $enable_booking = 0;
     public $en_ticket = 0;
     public $all_day=0;
     

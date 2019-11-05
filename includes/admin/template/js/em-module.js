@@ -63,7 +63,7 @@ eventMagicApp.service('MediaUploader', function () {
  * Post utility service
  */
 eventMagicApp.service('PostUtility', function ($http) {
-
+    
     /*
      * Function to delete posts
      */

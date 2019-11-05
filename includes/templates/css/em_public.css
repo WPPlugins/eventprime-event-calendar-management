@@ -621,6 +621,13 @@ Revamped Single Event
     margin-bottom: 50px;
 }
 
+.emagic #em_primary.em_content_area  .em_cover_image img.ep-event-cover {  
+    width: 100%;
+    height: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
 .emagic .kf-event-title {
     border-bottom: 2px solid #e5e5e5;
     background-color: #fafafa;

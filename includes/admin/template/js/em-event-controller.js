@@ -1,7 +1,7 @@
 
 /************************************* Event Controller ***********************************/
 
-eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Seat,TermUtility,EMRequest,PostUtility,$location) {
+eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Seat, TermUtility, EMRequest, PostUtility, $location) {
     // Model for Event data
     $scope.data = {};
     $scope.screen='';
@@ -474,7 +474,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
     * Add/Edit event popup in calendar view.
     */
     $scope.resetCalendarNewEventPopup= function(){
-       $scope.calendarNewEventPopup= {id:0,title: '',start_date:'',end_date:'',all_day:0,performer:[],venue:0,event_type:0};
+       $scope.calendarNewEventPopup= {id:0,title: '',start_date:'',end_date:'',start_booking_date:'',last_booking_date:'',all_day:0,enable_booking:0,ticket_price:0,performer:[],venue:0,event_type:0};
     } 
     
     /************************** Event List page functions *****************/
@@ -561,6 +561,10 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                 $scope.calendarNewEventPopup.end_date= event.end.format('MM/DD/YYYY H:mm');
                                 $scope.calendarNewEventPopup.id=event.id;
                                 $scope.calendarNewEventPopup.title=event.title;
+                                $scope.calendarNewEventPopup.enable_booking=event.enable_booking;
+                                $scope.calendarNewEventPopup.ticket_price=event.ticket_price;
+                                $scope.calendarNewEventPopup.start_booking_date= event.start_booking_date;
+                                $scope.calendarNewEventPopup.last_booking_date= event.last_booking_date;
                                 $scope.calendarNewEventPopup.performer= event.performer;
                                 $scope.calendarNewEventPopup.venue= event.venue;
                                 $scope.calendarNewEventPopup.event_type= event.event_type;
@@ -607,6 +611,10 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                     $scope.calendarNewEventPopup.end_date= end_date.format('MM/DD/YYYY h:mm');
                                     $scope.calendarNewEventPopup.id=calEvent.id;
                                     $scope.calendarNewEventPopup.all_day=calEvent.all_day;
+                                    $scope.calendarNewEventPopup.enable_booking=calEvent.enable_booking;
+                                    $scope.calendarNewEventPopup.ticket_price=calEvent.ticket_price;
+                                    $scope.calendarNewEventPopup.start_booking_date=calEvent.start_booking_date;
+                                    $scope.calendarNewEventPopup.last_booking_date=calEvent.last_booking_date;
                                     $scope.calendarNewEventPopup.title=calEvent.title;
                                     $scope.calendarNewEventPopup.performer= calEvent.performer;
                                     $scope.calendarNewEventPopup.venue= calEvent.venue;
@@ -643,7 +651,11 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                 element.append(event.popup);
                                 var pop_dash_link= element.find('.ep-dashboard-link a'); 
                                 pop_dash_link.on('click',function(e){
-                                  eventDashLinkClicked= true;
+                                    eventDashLinkClicked= true;
+                                    if ($(this).data('id')) {
+                                        $scope.selections.push($(this).data('id'));
+                                        $scope.deletePost();
+                                    }
                                 });
                                 if (event.hasOwnProperty('bg_color')) {
                                     element.css({
@@ -681,9 +693,15 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                         similarEvents[i].start= ev.start;
                         similarEvents[i].end= ev.end;
                         similarEvents[i].all_day= ev.allDay;
+                        similarEvents[i].enable_booking= ev.enable_booking;
+                        similarEvents[i].ticket_price= ev.ticket_price;
+                        similarEvents[i].start_booking_date= ev.start_booking_date;
+                        similarEvents[i].last_booking_date= ev.last_booking_date;
                         similarEvents[i].id= ev.id;
                         similarEvents[i].performer= ev.performer;
                         similarEvents[i].venue= ev.venue;
+                        similarEvents[i].event_type= ev.event_type;
+                        similarEvents[i].popup= ev.popup;
                         $(document).trigger('after_dropping_event',[similarEvents[i],ev]);
                         $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
                     }
@@ -728,10 +746,15 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                         similarEvents[i].start= ev.start;
                         similarEvents[i].end= ev.end;
                         similarEvents[i].all_day= ev.all_day;
+                        similarEvents[i].enable_booking= ev.enable_booking;
+                        similarEvents[i].ticket_price= ev.ticket_price;
+                        similarEvents[i].start_booking_date= ev.start_booking_date;
+                        similarEvents[i].last_booking_date= ev.last_booking_date;
                         similarEvents[i].id= ev.id;
                         similarEvents[i].performer= ev.performer;
                         similarEvents[i].venue= ev.venue;
                         similarEvents[i].event_type= ev.event_type;
+                        similarEvents[i].popup= ev.popup;
                         if($scope.data.colors.hasOwnProperty(ev.event_type)){
                             similarEvents[i].bg_color= $scope.data.colors[ev.event_type];
                             similarEvents[i].backgroundColor="#" + $scope.data.colors[ev.event_type];
@@ -795,14 +818,16 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         if ($scope.isSelectAll) {
             $scope.deleteAllPost();
         } else {
-            var confirmed = confirm("Are you sure you want to delete " + $scope.selections.length + " event(s). Please confirm");
+            if ($scope.eventView!='cards') {
+                var confirmed = confirm("Are you sure you want to permanently delete this event?");
+            } else {
+                var confirmed = confirm("Are you sure you want to permanently delete the selected " + $scope.selections.length + " event(s)?");
+            }
             if (confirmed) {
-                //$scope.progressStart(); 
-
+                $scope.progressStart(); 
                 PostUtility.delete($scope.selections).then(function (data) {
                     location.reload();
                 });
-
             }
         }
     }
@@ -997,6 +1022,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         $("#new_calendar_end_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
         $scope.calendarNewEventPopup.start_date= startDate;
         $scope.calendarNewEventPopup.end_date= endDate;
+        $scope.calendarNewEventPopup.enable_booking= 0;
+        $scope.calendarNewEventPopup.ticket_price= 0;
         $scope.calendarNewEventPopup.performers= $scope.data.performers;
         $scope.calendarNewEventPopup.venues= $scope.data.venues;
         $scope.calendarNewEventPopup.event_types= $scope.data.event_types;
@@ -1016,6 +1043,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         $("#calendar_end_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
         $scope.calendarNewEventPopup.start_date= startDate;
         $scope.calendarNewEventPopup.end_date= endDate;
+        $scope.calendarNewEventPopup.enable_booking= 0;
+        $scope.calendarNewEventPopup.ticket_price= 0;
         $scope.calendarNewEventPopup.performers= $scope.data.performers;
         $scope.calendarNewEventPopup.venues= $scope.data.venues;
         $scope.calendarNewEventPopup.event_types= $scope.data.event_types;
@@ -1033,7 +1062,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         
     }
     
-    $scope.closeEventPopup= function(){
+    $scope.closeEventPopup = function() {
         $("#new_event_popup").hide();
     }
     

@@ -60,6 +60,10 @@ function em_timestamp($str_date,$format='m/d/Y H:i'){
         return false;
     return $date->getTimestamp();
 }
+
+function em_get_local_timestamp() {
+    return time() + (floatval(get_option('gmt_offset')) * 3600);
+}
 /*
  * Return time in H:i format from timestamp
  */
@@ -502,6 +506,16 @@ function em_currency_symbol() {
     $all_currency_symbols = EventM_Constants::get_currency_symbol();
     $currency_symbol = $all_currency_symbols[$setting->currency];
     return $currency_symbol;
+}
+
+function em_is_payment_gateway_enabled() {
+    $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
+    $setting = $setting_service->load_model_from_db();
+    if ($setting->paypal_processor == 1 || $setting->stripe_processor == 1) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 function em_global_js_strings() {

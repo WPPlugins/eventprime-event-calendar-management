@@ -1,11 +1,11 @@
 ﻿=== EventPrime - Events Calendar ===
 Contributors: metagauss
 Donate link: http://eventprime.net/
-Tags: events, calendar, free events, paid events, booking, event, organizer, planner, event manager, event list, event registration, conference, workshop, concert, meeting, seminar, summit, class
+Tags: event calendar, events calendar, event manager, events manager, event booking, event bookings, booking manager, bookings manager, event organizer, events organizer, event planner, events planner, paid events, event list, events list, event registration, event registrations
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,36 +13,57 @@ Beginner-friendly Events Calendar plugin to create free as well as paid Events. 
 
 == Description ==
 
-EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin. Using EventPrime, you can now create events with a single click. Just click on a date from the Events Calendar 📅 in the WordPress backend and begin creating an event starting from that date. Create free as well as paid Events by enabling Bookings 🎫 from EventPrime's Event Settings. The EventPrime event plugin also allows you to create and assign Event Types, Performer(s), and Event Site(s) to your Events.
+EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin. Using EventPrime, you can now create events with a single click. Just click on a date from the Events Calendar 📅 in the WordPress backend and begin creating an event starting from that date. Create free as well as paid Events by enabling Bookings 🎫 from EventPrime's Event Settings. PayPal payment gateway is supported out-of-the-box. The EventPrime event plugin also allows you to create and assign Event Types, Performer(s), and Event Site(s) to your Events.
 
 >EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provides WordPress users the same level of control over event management that RegistrationMagic provides over user registrations. We are eager to get as much feedback from you as possible on our new event booking plugin. Give it a go and let us know how we did.
  
 >Cheers, EventPrime Team
 
-With EventPrime, you now have an event management system to create your event list the way you always wanted. No more discord between what you create from the back-end and what is visible to users on the front-end. The Event Calendar on the front-end will appear exactly the way you configure it from the back-end. Event management in WordPress is now as easy as it can ever be.
+With EventPrime, you now have an event management system to create an event list the way you always wanted. No more difference between the event calendar you create from the back-end and the calendar that is visible to users on the front-end. The Event Calendar on the front-end will appear exactly the way you configure it from the back-end. Event management in WordPress is now as easy as it can ever be.
 
-EventPrime is an event plugin that supports single day events, multi-day events, event galleries, event feature image, event registration, event list and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
+EventPrime is an event plugin that supports free event bookings, paid event bookings, single day events, multi-day events, event performers, event sites, event gallery, event registration, event calendar widget and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
 
 > If you want more of EventPrime, do check out its [Extensions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, Stripe Payments and a lot more planned for the future!
 
 == EventPrime Back-end ==
 
-= Event Manager =
+= Events Manager =
 
-* Create/Edit Events directly on the Events Calendar.
-* Set Event Date, Event Site, and Performer(s) from the Add Event pop-up.
-* Event Cards with at-the-glance information.
-* Access Event Dashboard for complete event manager toolkit where you'll find all settings associated with an event.
-* Change view of the Calendar to Monthly, Weekly, or Daily for better event visibility.
-* Drag & drop Event on the Calendar from one date/time to another for a quick change in the Event's timing.
-* Enable or disable event registration for attendees.
-* Additional Event Site Manager from where you can create/edit Event Sites.
-* Additional Performer Manager from where you can create/edit Performer(s) for your events. Such as Keynote Speakers, Actors, Hosts etc.
-* Additional Event Types Manager where you can create special Event Types. You can then assign these Event Types to specific events.
+* Create or Edit Events directly from the Events Calendar.
+* Click on a date on the calendar to open the Add Event Pop-up form.
+* Set Event Start & End Dates, All Day Event, Enable Bookings, Booking Price, Event Type, Event Site, and Performer(s) from the Add Event Pop-up.
+* View events on the calendar as colored bars spanning from the start date to the end date of the event.
+* Hover cursor over an existing event in the calendar to view its details in a quick pop-up.
+* Drag and drop events from one date to another in the calendar to quickly change event dates.
+* Click on an exiting event in the calendar to open the Edit Event Pop-up. Allowing you to edit event details on the fly.
+* Click on the Dashboard link from the Event Details Pop-up to access Event Dashboard for complete event manager toolkit. You'll find all settings associated with an event in the Event Dashboard for more detailed event configuration.
+* Change view of the Events Calendar to Monthly, Weekly, Daily, List, or Cards for better event visibility.
+
+= Event Types Manager =
+
+* Create or Edit Event Types that you can then assign to Events.
+* Set specific name, color, age group, image, and special instructions for your Event Types.
+* Events in the Events Calendar will appear in the color of their assigned Event Type.
+
+= Event Sites Manager =
+
+* Create or Edit Event Sites that you can then assign to Events.
+* Event Sites have their own name, description, address, date of establishment, seating type, operator, Facebook page, and photo gallery.
+* Sort Event Sites Alphabetically or by their number of events.
+
+= Performers Manager =
+
+* Create or Edit Performers that you can then assign to Events.
+* Performers have their own type (person or group), name, role, cover image, and description.
+* Sort Event Sites Alphabetically or by their number of events.
+* You can also create events that are a match between more than one Performers. Configurable from the Event Dashboard.
 
 = Attendees Manager =
 
-The Attendees Manager is where you can see all attendees for a specific event, or for all events. You can also view individual attendee details, and even add note for an attendee which the attendee can see on his/her event booking.
+* View a complete list of all Attendees for all your events.
+* Filter Attendees by their events, booking time, and booking status.
+* See a table of Attendee details containing their booking ID, username, email, and number of tickets per booking ID.
+* Edit Attendees' individual booking details and also add note for an attendee which the attendee can see on his/her event booking.
 
 == EventPrime Front-end ==
 
@@ -118,7 +139,7 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Screenshots ==
 
-1. Event Manager Calendar Backend Page
+1. Event Manager Backend Page
 2. Event Type Manager Backend Page
 3. Event Site Manager Backend Page
 4. Performer Manager Backend Page
@@ -129,8 +150,14 @@ We are always happy to hear your particular needs and requirements. Similar to r
 9. Shortcodes Backend Page
 10. All Events Card View on Frontend
 11. All Events Calendar View on Frontend
+12. Single Event View on Frontend
 
 == Changelog ==
+
+= 1.4.5 =
+* Added option for enabling booking and setting booking price from the Add/Edit Event Pop-up
+* Added option to delete event from the Hover Event Pop-up
+* Minor UI fixes for the front-end
 
 = 1.4.4 =
 * UI improvements for the Single Event page on frontend
@@ -253,6 +280,11 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.5 =
+* Added option for enabling booking and setting booking price from the Add/Edit Event Pop-up
+* Added option to delete event from the Hover Event Pop-up
+* Minor UI fixes for the front-end
 
 = 1.4.4 =
 * UI improvements for the Single Event page on frontend
