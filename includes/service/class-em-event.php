@@ -1280,7 +1280,8 @@ class EventM_Service {
             
             $popup_html .= '</div></div>';
             
-            $event_arr['popup_html']=  $popup_html;       
+            $event_arr['popup_html']=  $popup_html;
+            $event_arr['url']= add_query_arg('event', $post->ID, get_page_link($global_settings->events_page));
             array_push($events, $event_arr);
         }
         return $events;

@@ -74,6 +74,7 @@ class EventM_AJAX {
             'add_event_tour_completed' => false,
             'event_tour_completed' => false,
             'load_admin_events'=> false,
+            'deactivation_feedback'=> false,
         );
         foreach ($ajax_events as $ajax_event => $nopriv) {
             add_action('wp_ajax_em_' . $ajax_event, array($this, $ajax_event));
@@ -1024,6 +1025,37 @@ class EventM_AJAX {
         $booking_service->revoke_seats($order_id, 'tmp', 'general');
         wp_delete_post($order_id);
         exit(0);
+    }
+    
+    public function deactivation_feedback() {
+        $msg = event_m_get_param('msg');
+        $feedback = event_m_get_param('feedback');
+        $message= '';
+        $from_email_address = em_get_admin_user_email();
+        switch($feedback) {
+            case 'feature_not_available': $body='Feature not available: '; break;
+            case 'feature_not_working': $body='Feature not working: '; break;
+            case 'found_a_better_plugin': $body='Found a better plugin: '; break;
+            case 'plugin_broke_site': $body='Plugin broke my site'; break;
+            case 'plugin_stopped_working': $body='Plugin stopped working'; break;
+            case 'temporary_deactivation': $body = "It's a temporary deactivation"; break;
+            case 'other': $body='Other: '; break;
+            default: return;
+        }
+        if(!empty($feedback)) {
+            $message .= $body."\n\r";
+            if(!empty($msg)) {
+                $message .= $msg."\n\r";
+            }
+            $message .= "\n\r EventPrime Version - ".EM_VERSION;
+            $headers = "MIME-Version: 1.0\r\n";
+            $headers .= "Content-type:text/html;charset=UTF-8\r\n";
+            $headers .= 'From:'.$from_email_address."\r\n";
+            if (wp_mail('feedback@cmshelplive.com','EventPrime Feedback',$message,$headers))
+                wp_send_json_success();
+            else
+                wp_send_json_error();
+        }
     }
     
     private function check_permission(){

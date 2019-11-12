@@ -620,3 +620,9 @@ function em_code_to_display_string($string = '') {
     }
     return $string;
 }
+
+function em_get_admin_user_email() {
+    $email = get_option('admin_email');
+    $email = '<'.$email.'>';
+    return $email;
+}

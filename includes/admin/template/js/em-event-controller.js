@@ -551,27 +551,33 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                 },
                 editable : true,
                 eventDrop: function(event, delta, revertFunc) {
-                            if(event.start<new Date()){ // Do not allow to drop event in past dates.
-                                revertFunc();
+                            if (event.enable_booking==1) {
+                                var confirmed = confirm("Moving this event to a new date will disable its bookings. Are you sure you want to continue?");
+                                if (confirmed) {
+                                    event.enable_booking=0;
+                                    event.start_booking_date='';
+                                    event.last_booking_date='';
+                                } else {
+                                    revertFunc();
+                                    return;
+                                }
                             }
-                            else{
-                                // Saving updated event details.
-                                $scope.resetCalendarNewEventPopup();
-                                $scope.calendarNewEventPopup.start_date= event.start.format('MM/DD/YYYY H:mm');
-                                $scope.calendarNewEventPopup.end_date= event.end.format('MM/DD/YYYY H:mm');
-                                $scope.calendarNewEventPopup.id=event.id;
-                                $scope.calendarNewEventPopup.title=event.title;
-                                $scope.calendarNewEventPopup.enable_booking=event.enable_booking;
-                                $scope.calendarNewEventPopup.ticket_price=event.ticket_price;
-                                $scope.calendarNewEventPopup.start_booking_date= event.start_booking_date;
-                                $scope.calendarNewEventPopup.last_booking_date= event.last_booking_date;
-                                $scope.calendarNewEventPopup.performer= event.performer;
-                                $scope.calendarNewEventPopup.venue= event.venue;
-                                $scope.calendarNewEventPopup.event_type= event.event_type;
-                                $scope.calendarNewEventPopup.all_day= event.all_day;
-                                $(document).trigger('new_event_popup', [$scope.calendarNewEventPopup,event]);
-                                $scope.calendarEventDropped();
-                            }
+                            // Saving updated event details.
+                            $scope.resetCalendarNewEventPopup();
+                            $scope.calendarNewEventPopup.start_date= event.start.format('MM/DD/YYYY H:mm');
+                            $scope.calendarNewEventPopup.end_date= event.end.format('MM/DD/YYYY H:mm');
+                            $scope.calendarNewEventPopup.id=event.id;
+                            $scope.calendarNewEventPopup.title=event.title;
+                            $scope.calendarNewEventPopup.enable_booking=event.enable_booking;
+                            $scope.calendarNewEventPopup.ticket_price=event.ticket_price;
+                            $scope.calendarNewEventPopup.start_booking_date= event.start_booking_date;
+                            $scope.calendarNewEventPopup.last_booking_date= event.last_booking_date;
+                            $scope.calendarNewEventPopup.performer= event.performer;
+                            $scope.calendarNewEventPopup.venue= event.venue;
+                            $scope.calendarNewEventPopup.event_type= event.event_type;
+                            $scope.calendarNewEventPopup.all_day= event.all_day;
+                            $(document).trigger('new_event_popup', [$scope.calendarNewEventPopup,event]);
+                            $scope.calendarEventDropped();
                             
                 },
                 defaultView: default_view,

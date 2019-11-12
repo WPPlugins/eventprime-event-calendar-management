@@ -2792,3 +2792,140 @@ ol#em-events-joytips {
 div.joyride-tip-guide {
     width: 375px;
 }
+
+
+
+/*--- Feedback form---*/
+
+.kikfyre .ep-uimrow {
+    display: block;
+    float: left;
+    position: inherit;
+    padding: 20px;
+    min-height: 60px;
+    width: 100%;
+}
+
+
+.kikfyre .ep-deactivate-feedback .ep-deactivate-feedback-dialog-input-wrapper {  
+    margin: 10px auto;
+    width: 100%;
+    float: left;
+}
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback {
+    width: 50%;
+    left: 30%;
+    min-height: 470px;
+}
+
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback .ep-modal-footer {
+    display: block;
+    float: left;
+    position: inherit;
+    padding: 20px;
+    min-height: 60px;
+    width: 100%;
+    border-top: 2px solid #fafafa;
+}
+
+.kikfyre .ep-deactivate-feedback .ep-deactivate-feedback-dialog-label {
+    font-size: 14px;
+}
+
+.kikfyre  #ep-deactivate-feedback-dialog-form-caption {
+    font-size: 14px;  
+    margin-bottom: 10px;
+}
+
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback .ep-modal-footer input {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 26px;
+    height: 28px;
+    margin: 0 10px 0 0;
+    padding: 0 10px 1px;
+    cursor: pointer;
+    border: solid 1px #0087be;
+    border-style: solid;
+    -webkit-appearance: none;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    white-space: nowrap;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    color: #FFF;
+    border-color: #0087be;
+    background: #00aadc;
+    vertical-align: top;
+    transition: .1s;
+    outline: 0px;
+}
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback .ep-modal-footer input:hover {
+    background-color: #0087be;
+    border-color: #0087be;
+}
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback .ep-modal-footer input:active {
+    background: #006a95;
+    border-color: #00435d;
+    box-shadow: inset 0 1px 0 #00435d;
+}
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback .ep-modal-footer input#ep-feedback-cancel-btn {
+    background: transparent;
+    color: #0087be;
+    box-shadow: none;
+    border: 0px;
+    outline: 0px;
+}
+
+
+.kikfyre .ep-deactivate-feedback .ep-deactivate-feedback-dialog-input-wrapper input.ep-feedback-text{   
+    height: 35px;
+    width: 80%;
+    font-size: 13px;
+    background-color: #fff;
+    border: 1px solid #8d96a0;
+    border-radius: 4px;
+    box-shadow: 0 0 0 transparent;
+    color: #32373c;
+    cursor: text;
+    margin: 0;
+    padding: 4px;
+    transition: box-shadow .1s linear;
+    padding: 2px 0 2px 8px;
+}
+
+.kikfyre .ep-deactivate-feedback .ep-deactivate-feedback-dialog-input-wrapper input.ep-feedback-text:focus {
+    border-color: #00a0d2;
+    box-shadow: 0px 0px 0px 1px #00a0d2;
+    color: #191e23;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+}
+
+.kikfyre .ep-deactivate-feedback .epinput {  
+    width: 100%;
+    float: left;
+    margin: 15px;
+}
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback .ep-ajax-loader {
+    text-align: center;
+    margin: 10px auto;
+    float: left;
+    width: 100%;
+}
+
+.kikfyre .ep-modal-wrap.ep-deactivate-feedback .ep-ajax-loader .fa-spinner { 
+    font-size: 3em;
+    color:#00aadc;
+}

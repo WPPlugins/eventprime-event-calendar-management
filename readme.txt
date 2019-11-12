@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, event manager, events manager, event book
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.4.6 =
+* Events can now be dragged and dropped to past dates from the calendar in backend
+* Clicking on event bar on the front-end calendar will now open its single event page
+
 = 1.4.5 =
 * Added option for enabling booking and setting booking price from the Add/Edit Event Pop-up
 * Added option to delete event from the Hover Event Pop-up
@@ -280,6 +284,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.6 =
+* Events can now be dragged and dropped to past dates from the calendar in backend
+* Clicking on event bar on the front-end calendar will now open its single event page
 
 = 1.4.5 =
 * Added option for enabling booking and setting booking price from the Add/Edit Event Pop-up

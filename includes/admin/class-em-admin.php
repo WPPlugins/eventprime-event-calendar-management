@@ -25,6 +25,7 @@ class EventM_Admin {
         add_action('admin_menu', array($this, 'menus'));
         add_action('admin_enqueue_scripts', array($this, 'enqueue'));
         add_action('admin_init', array($this,'plugin_redirect'));
+        add_action('admin_footer', array($this,'deactivation_feedback_form'));
         $this->current_page= isset($_GET['page']) ? $_GET['page'] : '';
     }
 
@@ -185,6 +186,19 @@ class EventM_Admin {
             delete_option('event_magic_do_activation_redirect');
             wp_redirect(admin_url("admin.php?page=event_magic"));
             exit;
+        }
+    }
+    
+    public function deactivation_feedback_form() {
+        // Enqueue feedback form scripts and render HTML on the Plugins backend page
+        if (get_current_screen()->parent_base == 'plugins') {
+            wp_enqueue_script('em-angular', EM_BASE_URL . 'includes/js/angular.js');
+            wp_enqueue_script('dir-pagination', EM_BASE_URL . 'includes/admin/template/js/dirPagination.js', array('em-angular'));
+            wp_enqueue_script('em-angular-module', EM_BASE_URL . 'includes/admin/template/js/em-module.js', array('dir-pagination'));
+            wp_localize_script('em-angular-module', 'em_ajax_object', array('ajax_url' => admin_url('admin-ajax.php')));
+            wp_enqueue_script('em-feedback-controller', EM_BASE_URL . 'includes/admin/template/js/em-feedback-controller.js', array('em-angular-module'));
+            wp_enqueue_style('em_admin_css', plugin_dir_url(__DIR__) . 'admin/template/css/em_admin.css', false);
+            include_once('template/feedback.php');
         }
     }
     
