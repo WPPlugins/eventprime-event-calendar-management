@@ -156,6 +156,7 @@
     color: transparent;
 }
 
+
 /* Disabling CSS for Event Search Button on Frontend
 .emagic .em_bg,
 .emagic input[type="submit"].em_bg,
@@ -621,7 +622,7 @@ Revamped Single Event
     margin-bottom: 50px;
 }
 
-.emagic #em_primary.em_content_area  .em_cover_image img.ep-event-cover {  
+.emagic #em_primary.em_content_area .em_cover_image img.ep-event-cover {
     width: 100%;
     height: 100%;
     max-height: 350px;
@@ -647,7 +648,7 @@ Revamped Single Event
     width: 100%;
 }
 
-.emagic .kf-event-header .kf-event-attributes {	
+.emagic .kf-event-header .kf-event-attributes {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -660,7 +661,7 @@ Revamped Single Event
     padding: 10px 0px;
 }
 
-.emagic .kf-event-gallery .em_photo_gallery a img {  
+.emagic .kf-event-gallery .em_photo_gallery a img {
     margin: 3px;
     width: 90px;
     height: 90px;
@@ -801,7 +802,9 @@ Revamped Single Event
     width: 60%;
 }
 
-.emagic .kf-tickets-button .em_eventpage_register button.kf-tickets {float: right;}
+.emagic .kf-tickets-button .em_eventpage_register button.kf-tickets {
+    float: right;
+}
 
 .emagic .kf-event-price {
     font-weight: lighter;
@@ -914,7 +917,6 @@ Revamped Single Event
     font-weight: bold;
     margin: 2px 0;
 }
-
 
 .emagic .em_progressbar {
     height: 5px;
@@ -1107,7 +1109,7 @@ Revamped Single Event
     font-size: 14px;
 }
 
-.emagic .kf-event-performers.kf-event-row .kf-performer-card .kf-performer-details .kf-performer-description .ep-performer-description {  
+.emagic .kf-event-performers.kf-event-row .kf-performer-card .kf-performer-details .kf-performer-description .ep-performer-description {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1195,7 +1197,7 @@ Revamped Single Event
     line-height: 22px;
     margin-bottom: 10px;
     text-overflow: ellipsis;
-    white-space: nowrap;    
+    white-space: nowrap;
     width: 96%;
 }
 
@@ -1204,13 +1206,12 @@ Revamped Single Event
     margin: 0px;
 }
 
-
 .emagic .em_performers .em_performer_card {
     margin: 20px 1%;
-    position:relative;
+    position: relative;
 }
 
-.emagic .kf-performer-wrap .em_event_count {   
+.emagic .kf-performer-wrap .em_event_count {
     position: absolute;
     top: -17px;
     right: 4px;
@@ -1362,39 +1363,37 @@ Revamped Single Event
     max-height: 82%;
 }
 
-.emagic.emagic_archive .ep-venue-description  {   
+.emagic.emagic_archive .ep-venue-description {
     border-top: 1px solid rgba(150, 150, 150, 0.3);
     margin-top: 16px;
     padding-top: 12px;
 }
 
-.emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar .kf-event-attr {   
-    width: 100%;   
+.emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar .kf-event-attr {
+    width: 100%;
     padding: 2px 20px 2px 20px;
 }
 
-.emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar .kf-event-attr .kf-event-attr-name  {
+.emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar .kf-event-attr .kf-event-attr-name {
     margin: 0px 0;
 }
 
-
 .emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar .kf-event-col-title {
     padding: 8px 15px;
-
 }
 
-.emagic .ep-single-venue-map  {    
+.emagic .ep-single-venue-map {
     position: relative;
     margin: 40px 0px;
 }
 
-.emagic .ep-single-venue-map .em-venue-direction {   
+.emagic .ep-single-venue-map .em-venue-direction {
     width: 100%;
     height: 300px;
 }
 
 .emagic .ep-single-venue-map .em-venue-direction .kf-row-title,
-.emagic .em_photo_gallery.em-single-venue-photo-gallery .kf-row-title{    
+.emagic .em_photo_gallery.em-single-venue-photo-gallery .kf-row-title {
     left: calc(50% - 2em);
     font-style: normal;
     text-transform: capitalize;
@@ -1416,7 +1415,7 @@ Revamped Single Event
     border: 1px solid rgba(204, 204, 204, 0.53);
 }
 
-.emagic .em_venues .em_venue_card {   
+.emagic .em_venues .em_venue_card {
     margin: 20px 1%;
     position: relative;
 }
@@ -1555,7 +1554,7 @@ Revamped Single Event
 }
 
 .emagic .kf-event-single-venue-sidebar .kf-event-attr-value {
-    min-height: inherit;   
+    min-height: inherit;
     word-break: break-all;
 }
 
@@ -1646,6 +1645,7 @@ Performers Page
     text-transform: capitalize;
     margin: 0px 0;
 }
+
 
 /*Performer Page*/
 
@@ -1911,7 +1911,7 @@ Performers Page
 }
 
 .emagic .payment_prcoessors .kf-payment-mode-select input[type="radio"] {
--webkit-appearance: radio;
+    -webkit-appearance: radio;
     width: auto;
     margin: 0px;
     margin-right: 10px;
@@ -2178,9 +2178,14 @@ Widgets
     border-bottom: 0px;
 }
 
+.emagic .em_venue_seating tr {
+    padding: 0px !important;
+}
 
-.emagic .em_venue_seating tr { padding: 0px !important; }
-.emagic .em_venue_seating tr td {padding: 2px 2px !important;}
+.emagic .em_venue_seating tr td {
+    padding: 2px 2px !important;
+}
+
 .emagic .em_venue_seating tr th {}
 
 .emagic .seat_avail {
@@ -2253,7 +2258,7 @@ Widgets
     margin: 0px;
 }
 
-.emagic .em_venue_seating tr.row td:nth-child(1) .em_seat_row_number {  
+.emagic .em_venue_seating tr.row td:nth-child(1) .em_seat_row_number {
     font-size: 14px;
 }
 
@@ -2292,10 +2297,10 @@ Widgets
     width: 95% !important;
 }
 
-
-.em_modal_wrapper#em_booking_details_modal {   
+.em_modal_wrapper#em_booking_details_modal {
     font-size: 14px;
 }
+
 
 /*From External library*/
 
@@ -2385,10 +2390,9 @@ Widgets
     margin-left: 5px;
 }
 
-.em_widget_container .em_upcoming_events .em_upcoming_event a { 
+.em_widget_container .em_upcoming_events .em_upcoming_event a {
     display: inline-block;
 }
-
 
 .emagic .kf-legends {
     margin-bottom: 20px;
@@ -2737,11 +2741,11 @@ Widgets
     padding: 10px 0px 10px 0px;
 }
 
-#em_calendar .fc-widget-content td.fc-today {  
+#em_calendar .fc-widget-content td.fc-today {
     background-color: rgba(238, 238, 238, 0);
 }
 
-#em_calendar .fc-view-container .fc-scroller.fc-day-grid-container {  
+#em_calendar .fc-view-container .fc-scroller.fc-day-grid-container {
     height: inherit !important;
     overflow: visible !important;
 }
@@ -2750,28 +2754,27 @@ Widgets
     margin-right: 0px !important;
 }
 
-#em_calendar .fc-icon-left-single-arrow:after {  
+#em_calendar .fc-icon-left-single-arrow:after {
     color: #fff;
     content: '\e314';
     font-family: 'Material Icons';
-        
 }
 
 #em_calendar .fc-view-container .fc-list-view .fc-list-table .fc-list-heading,
-#em_calendar .fc-view-container .fc-list-view .fc-list-table .fc-list-item{ 
+#em_calendar .fc-view-container .fc-list-view .fc-list-table .fc-list-item {
     position: relative;
     float: left;
     width: 100%;
     display: inline-table;
 }
 
-#em_calendar .fc-view-container .fc-list-view .fc-scroller {  
+#em_calendar .fc-view-container .fc-list-view .fc-scroller {
     height: auto !important;
     overflow: unset !important;
 }
 
 #em_calendar .fc-icon-left-single-arrow,
-#em_calendar .fc-icon-right-single-arrow{
+#em_calendar .fc-icon-right-single-arrow {
     height: 44px;
     width: 43px;
     top: 10px;
@@ -2779,7 +2782,7 @@ Widgets
     margin: 0px;
 }
 
-#em_calendar .fc-icon-right-single-arrow:after { 
+#em_calendar .fc-icon-right-single-arrow:after {
     color: #fff;
     content: '\e315';
     font-family: 'Material Icons';
@@ -3035,21 +3038,13 @@ Widgets
     }
 }
 
-.emagic .kf-seat-table-popup.kf_config_pop_wrap {
+.emagic .kf-seat-table-popup.kf_config_pop_wrap {}
 
-}
+.emagic .kf-seat-table-popup {}
 
-.emagic .kf-seat-table-popup {
+.emagic #kf-seat-table-parent.kf_config_pop {}
 
-}
-
-.emagic #kf-seat-table-parent.kf_config_pop {
-
-}
-
-.emagic #kf-seat-table-parent {
-
-}
+.emagic #kf-seat-table-parent {}
 
 .emagic #kf-seat-table-parent .kf-booking-seat-wrap {
     overflow: auto;
@@ -3076,10 +3071,10 @@ Widgets
     margin-bottom: 20px;
     padding: 18px 0px;
 }
-.csscalc .site-main .type-page {   
+
+.csscalc .site-main .type-page {
     width: 100%;
 }
-
 
 .emagic .kf-seat-table-popup-overlay {
     width: 100%;
@@ -3116,13 +3111,9 @@ Widgets
     opacity: 0.5;
 }
 
-.emagic .kf-standing-type-popup.kf-standing-type-popup-wrap {
+.emagic .kf-standing-type-popup.kf-standing-type-popup-wrap {}
 
-}
-
-.emagic .kf-standing-type-popup {
-
-}
+.emagic .kf-standing-type-popup {}
 
 .emagic #kf-seat-table-parent .kf-standing-order input {
     width: 300px;
@@ -3145,7 +3136,7 @@ Widgets
     margin-top: 10px;
 }
 
-.emagic .kf-booking-confirmation .kf-booked-event-details .kf-booked-event-print a {    
+.emagic .kf-booking-confirmation .kf-booked-event-details .kf-booked-event-print a {
     padding: 18px 3px;
 }
 
@@ -3270,7 +3261,7 @@ Widgets
     font-weight: 700;
 }
 
-#kf-reconfirm-popup .kf-reconfirm-popup-close {   
+#kf-reconfirm-popup .kf-reconfirm-popup-close {
     top: 0px;
     text-align: right;
     font-size: 22px;
@@ -3281,6 +3272,7 @@ Widgets
     position: absolute;
     right: 7px;
 }
+
 
 /*--- Bokking Page Filters-----*/
 
@@ -3316,7 +3308,7 @@ Widgets
     outline: 0px;
 }
 
-.emagic .em_event_views_wrap .em_event-filter-reset button:hover {   
+.emagic .em_event_views_wrap .em_event-filter-reset button:hover {
     box-shadow: 0 0px 0 0 currentColor;
 }
 
@@ -3324,9 +3316,10 @@ Widgets
     margin: 2px 4px;
 }
 
-.emagic .em_event_views .ep-event-view-sort a  {   
+.emagic .em_event_views .ep-event-view-sort a {
     color: #000;
-    color: rgb(0, 0, 0);}
+    color: rgb(0, 0, 0);
+}
 
 .emagic .em_event_views .ep-event-view-sort a i {
     margin-right: 4px;
@@ -3346,12 +3339,12 @@ Widgets
     height: auto;
 }
 
-.emagic .ep-event-filter-search_buttons{   
+.emagic .ep-event-filter-search_buttons {
     margin-top: 22px;
     text-align: center;
 }
 
-.emagic .ep-event-filter-search_buttons input {  
+.emagic .ep-event-filter-search_buttons input {
     text-transform: capitalize;
     padding: 12px 24px;
     font-weight: normal;
@@ -3375,13 +3368,13 @@ Widgets
     padding: 0px;
 }
 
-.emagic .ep-event-serach-venue select {  
+.emagic .ep-event-serach-venue select {
     max-width: 100%;
     -webkit-appearance: none;
     width: 100%;
     float: left;
     box-shadow: none;
-    border: 0 solid rgba(150,150,150,0.3);
+    border: 0 solid rgba(150, 150, 150, 0.3);
     background-color: rgb(255, 255, 255);
     background: url(../images/ep-arrow-icon.png) right no-repeat;
     outline: 0px;
@@ -3391,10 +3384,11 @@ Widgets
     padding-top: 0px;
     padding-left: 0px;
     padding: 0px 30px 0px 0px;
-    line-height: 24px;   
+    line-height: 24px;
 }
 
 .emagic .ep-event-serach-venue select:after {}
+
 
 /*--- Bokking Page Calendar-----*/
 
@@ -3452,26 +3446,25 @@ Widgets
     color: rgb(255, 255, 255);
 }
 
+#em_calendar .fc-row .fc-content-skeleton {
+    position: static;
+    z-index: 1;
+}
 
-#em_calendar .fc-row .fc-content-skeleton {  
-    position:static;
-    z-index: 1;}
-
-#em_calendar .fc-day-grid .fc-row {    
+#em_calendar .fc-day-grid .fc-row {
     z-index: unset;
 }
 
-#em_calendar .fc-row .fc-content-skeleton .fc-today{   
+#em_calendar .fc-row .fc-content-skeleton .fc-today {
     position: relative;
     z-index: 9;
 }
 
-#em_calendar .fc-row .fc-content-skeleton .fc-event-container .fc-day-grid-event {  
+#em_calendar .fc-row .fc-content-skeleton .fc-event-container .fc-day-grid-event {
     border-radius: 0px;
     border: 0px;
     font-size: 12px;
     line-height: 20px;
-   
 }
 
 #em_calendar .fc-row .fc-content-skeleton .fc-event-container > .fc-day-grid-event .fc-content {
@@ -3479,7 +3472,7 @@ Widgets
     z-index: 99;
     background-color: inherit;
     padding: 2px 5px;
-    text-align:left;
+    text-align: left;
 }
 
 #em_calendar a.fc-event,
@@ -3487,6 +3480,7 @@ Widgets
     background-color: #0087be;
     color: #fff;
 }
+
 
 /*--- Event Types ------*/
 
@@ -3501,11 +3495,10 @@ Widgets
     margin-right: 20px;
 }
 
-.ep-event-types .ep-event-title {   
+.ep-event-types .ep-event-title {
     float: left;
     width: 100%;
-    position:relative;
-    
+    position: relative;
 }
 
 .ep-event-types .ep-event-title:after {
@@ -3549,7 +3542,7 @@ Widgets
     display: none
 }
 
-.ep-event-types-wrap { 
+.ep-event-types-wrap {
     position: absolute;
     top: 66px;
     background-color: rgb(255, 255, 255);
@@ -3569,13 +3562,15 @@ Widgets
 
 /*--- Event Details Popup ------*/
 
-.emagic #em_calendar { position: relative;}
+.emagic #em_calendar {
+    position: relative;
+}
 
 .emagic .ep-all_event_calendar {
     margin-bottom: 170px;
 }
 
-.emagic #em_calendar .em_event_detail_popup {  
+.emagic #em_calendar .em_event_detail_popup {
     position: absolute;
     top: -23px;
     left: 111px;
@@ -3588,58 +3583,59 @@ Widgets
     text-align: left;
 }
 
-.emagic .em_event_detail_popup .ep-event-detail-row .ep_event_performers ul  {
-    margin: 0px; padding: 0px;
+.emagic .em_event_detail_popup .ep-event-detail-row .ep_event_performers ul {
+    margin: 0px;
+    padding: 0px;
 }
 
-
-.emagic  .em_event_detail_popup .ep_event_detail_popup_head {   
+.emagic .em_event_detail_popup .ep_event_detail_popup_head {
     padding: 10px 10px;
     color: #fff;
     margin-bottom: 15px;
     box-sizing: border-box;
 }
 
-.emagic  .em_event_detail_popup .ep_event_detail_popup_head .ep_event_title {
+.emagic .em_event_detail_popup .ep_event_detail_popup_head .ep_event_title {
     width: 16em;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space:nowrap;
+    white-space: nowrap;
 }
 
-.emagic  .em_event_detail_popup .ep_event_detail_popup_head .ep_event_title a {   
+.emagic .em_event_detail_popup .ep_event_detail_popup_head .ep_event_title a {
     color: rgb(255, 255, 255);
 }
 
-.emagic  .em_event_detail_popup .ep_event_performers ul li { 
+.emagic .em_event_detail_popup .ep_event_performers ul li {
     list-style: none;
     display: inline-block
 }
 
-.emagic  .em_event_detail_popup .ep_event_performers ul li img { 
+.emagic .em_event_detail_popup .ep_event_performers ul li img {
     border-radius: 100%;
     margin: 8px 4px 4px 0px;
     width: 36px;
     height: 36px;
 }
 
-.emagic  .em_event_detail_popup .ep-event-detail-wrap {  
+.emagic .em_event_detail_popup .ep-event-detail-wrap {
     width: 90%;
     max-width: 100%;
     margin: 0px auto;
     display: grid;
 }
 
-.emagic  .em_event_detail_popup .ep-event-detail-row {  
+.emagic .em_event_detail_popup .ep-event-detail-row {
     font-size: 12px;
     color: #000;
     color: rgba(0, 0, 0, 0.70);
     margin-bottom: 12px;
 }
 
-.emagic  .em_event_detail_popup .ep-event-detail-row i {  
+.emagic .em_event_detail_popup .ep-event-detail-row i {
     float: left;
-    margin-right: 5px;}
+    margin-right: 5px;
+}
 
 .emagic .em_event_detail_popup .ep-event-detail-wrap #progressbar {
     width: 100%;
@@ -3652,15 +3648,14 @@ Widgets
     color: rgba(0, 0, 0, 0.73);
 }
 
-.emagic .em_event_detail_popup .ep-event-detail-wrap .ep-book-now button { 
+.emagic .em_event_detail_popup .ep-event-detail-wrap .ep-book-now button {
     background-color: transparent;
 }
 
-.emagic .em_event_detail_popup .ep-event-detail-wrap .ep-book-now a {   
+.emagic .em_event_detail_popup .ep-event-detail-wrap .ep-book-now a {
     padding: 8px 0px;
     float: left;
 }
-
 
 .emagic .em_event_detail_popup .ep-event-detail-wrap .ep-book-now .em_event_expired {
     cursor: default;
@@ -3668,41 +3663,42 @@ Widgets
     color: rgb(248, 112, 112);
 }
 
+
 /*--- Event Slider Widget -----*/
 
 .em_event_slides {
-  position: relative;
-  list-style: none;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  }
+    position: relative;
+    list-style: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
 
 .em_event_slides li {
-  -webkit-backface-visibility: hidden;
-  position: absolute;
-  display: none;
-  width: 100%;
-  left: 0;
-  top: 0;
-  }
+    -webkit-backface-visibility: hidden;
+    position: absolute;
+    display: none;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
 
 .em_event_slides li:first-child {
-  position: relative;
-  display: block;
-  float: left;
-  }
+    position: relative;
+    display: block;
+    float: left;
+}
 
 .em_event_slides img {
-  display: block;
-  height: auto;
-  float: left;
-  width: 100%;
-  border: 0;
-  height: 200px;
-  object-fit: cover;
-  }
-  
+    display: block;
+    height: auto;
+    float: left;
+    width: 100%;
+    border: 0;
+    height: 200px;
+    object-fit: cover;
+}
+
 .kf-widget-slider-meta {
     width: 100%;
     position: absolute;
@@ -3712,25 +3708,34 @@ Widgets
     background-color: rgba(118, 118, 118, 0.5);
     opacity: 0.9;
 }
-.kf-widget-slider-date { font-size: 12px;}
-.em_event_slides { margin-bottom: 20px;}
 
-#em_widget_container {    
+.kf-widget-slider-date {
+    font-size: 12px;
+}
+
+.em_event_slides {
+    margin-bottom: 20px;
+}
+
+#em_widget_container {
     float: left;
     width: 100%;
 }
 
-#em_widget_container ul.em_event_slides {   
+#em_widget_container ul.em_event_slides {
     max-width: 600px;
     margin: 20px auto;
     float: none;
 }
 
-
 .sidebar .widget,
-.widget-widget_eventm_event_countdown {overflow: visible !important;}
+.widget-widget_eventm_event_countdown {
+    overflow: visible !important;
+}
 
-[ng\:cloak], [ng-cloak], .ng-cloak {
+[ng\:cloak],
+[ng-cloak],
+.ng-cloak {
     display: none;
 }
 
@@ -3739,22 +3744,23 @@ Widgets
 
 #colorbox #cboxWrapper #cboxCurrent {
     bottom: -30px;
-    font-size:14px
+    font-size: 14px
 }
 
-#TB_window #TB_closeWindowButton { top:0px!important;}
-
+#TB_window #TB_closeWindowButton {
+    top: 0px!important;
+}
 
 #em_calendar .fc-row .fc-content-skeleton .fc-day-number {
-position: relative;
-z-index: 9;
+    position: relative;
+    z-index: 9;
 }
 
 #em_calendar .fc-row .fc-content-skeleton .fc-day-top.fc-other-month {
-opacity: 1;
-color: rgba(160, 160, 160, 0.60);
-
+    opacity: 1;
+    color: rgba(160, 160, 160, 0.60);
 }
+
 
 /*---- Event Types----*/
 
@@ -3770,7 +3776,7 @@ color: rgba(160, 160, 160, 0.60);
     margin-right: 4%;
 }
 
-.emagic .ep-event-type-cards .ep-event-type-card {   
+.emagic .ep-event-type-cards .ep-event-type-card {
     border-width: 1px;
     -webkit-border-width: 1px;
     -moz-border-width: 1px;
@@ -3779,10 +3785,11 @@ color: rgba(160, 160, 160, 0.60);
 
 .emagic .ep-event-type-cards .ep-event-type-name,
 .emagic .ep-event-type-cards .ep-event-type-age,
-.emagic .ep-event-type-cards .ep-event-type-instructions{
+.emagic .ep-event-type-cards .ep-event-type-instructions {
     padding: 5px 8px;
 }
-.emagic .ep-event-type-cards .ep-event-type-age .ep-event-type-title {   
+
+.emagic .ep-event-type-cards .ep-event-type-age .ep-event-type-title {
     display: inline-block;
     margin-right: 7px;
 }
@@ -3803,13 +3810,13 @@ color: rgba(160, 160, 160, 0.60);
     margin-top: 10px;
 }
 
-.emagic .ep-event-type-card .ep-event-type-cover img { 
+.emagic .ep-event-type-card .ep-event-type-cover img {
     width: 100%;
     object-fit: cover;
     height: 130px
 }
 
-.emagic .ep-event-type-cards .ep-event-type-count{     
+.emagic .ep-event-type-cards .ep-event-type-count {
     position: absolute;
     top: -17px;
     right: 4px;
@@ -3822,19 +3829,19 @@ color: rgba(160, 160, 160, 0.60);
     line-height: 32px;
 }
 
+
 /*---- Single Event Types----*/
 
-
-.emagic .ep-event-type-single .ep-event-type-head {  
+.emagic .ep-event-type-single .ep-event-type-head {
     border-bottom-width: 1px;
     padding-bottom: 15px
 }
 
-.emagic .ep-event-type-single .ep-event-type-head .ep-event-type-name {  
+.emagic .ep-event-type-single .ep-event-type-head .ep-event-type-name {
     font-size: 1.3em
 }
 
-.emagic .ep-event-type-single .ep-event-type-instructions {   
+.emagic .ep-event-type-single .ep-event-type-instructions {
     margin-bottom: 30px;
 }
 
@@ -3877,27 +3884,113 @@ color: rgba(160, 160, 160, 0.60);
     line-height: 20px;
 }
 
+#em_event_search_form #ep-filter-bar-collapse-toggle {
+    display: none;
+}
+
+#em_event_search_form.ep-event-filter-bar #ep-filter-bar-collapse-toggle {
+    display: block;
+    width: 100%;
+}
+
+#em_event_search_form.ep-event-filter-bar {  
+    position: relative;
+}
+
+#em_event_search_form.ep-event-filter-bar-open #ep-event-filterbar {
+    display: block!important;
+}
+
+#em_event_search_form.ep-event-filter-bar #ep-event-filterbar {
+    display: none;
+}
+
+#em_event_search_form.ep-event-filter-bar #ep-filter-bar-collapse-toggle .ep-filters-toggle-text-show {
+    display: block;
+}
+
+#ep-filter-bar-collapse-toggle .ep-filters-toggle-text-show {
+    display: none
+}
+
+#ep-filter-bar-collapse-toggle .ep-filters-toggle-text-hide {
+    display: none;
+}
+
+#em_event_search_form.ep-event-filter-bar #ep-filter-bar-collapse-toggle.ep-filter-bar-open .ep-filters-toggle-text-show {
+    display: none;
+}
+
+#em_event_search_form.ep-event-filter-bar #ep-filter-bar-collapse-toggle.ep-filter-bar-open .ep-filters-toggle-text-hide {
+    display: block;
+}
+
+#em_event_search_form.ep-event-filter-bar #ep-event-filterbar {
+    position: absolute;
+    z-index: 21;
+    float: none;
+    left: auto;
+    padding-top: 5px;
+    overflow: hidden;
+    right: auto;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(0, 0, 0, .2);
+}
+
+#em_event_search_form.ep-event-filter-bar #ep-event-filterbar .ep-event-filter-block {
+    width: 100%;
+    border-right: 0px;
+    border-bottom: 1px solid #f5f5f5;
+}
+
 
 /* --- Responsive --*/
 
-
-@media only screen and (max-width:1600px)  {
-    
-    .emagic .kf-event-buy-tickets button.em_header_button { font-size: 12px;} 
-    
+@media only screen and (max-width:1600px) {
+    .emagic .kf-event-buy-tickets button.em_header_button {
+        font-size: 12px;
+    }
 }
 
-@media only screen and (max-width:1500px)  {
-    .emagic .em_card .em-cards-footer .em_eventpage_register .em_header_button {  
+@media only screen and (max-width:1500px) {
+    .emagic .em_card .em-cards-footer .em_eventpage_register .em_header_button {
         font-size: 13px;
     }
+}
+
+@media only screen and (max-width:979px) {
+    
+    #ui-datepicker-div.ui-datepicker {z-index: 9999 !important;}
     
 }
 
+@media only screen and (max-width:760px) {
+    .ep-event-filter-bar #ep-event-filterbar {
+        display: none;
+    }
+    .emagic #em_calendar .em_event_detail_popup {
+        width: 100%;
+        min-width: 200px;
+        max-width: 250px;
+    }
+    .emagic .em_performer_profile .kf-single-performer img {
+        width: 170px;
+        height: 170px;
+    }
+    
+    
+}
 
-@media only screen and (max-width:979px) {}
-
-
-@media only screen and (max-width:760px) {}
-
-@media only screen and (max-width:479px) {}
+@media only screen and (max-width:479px) {
+    .emagic .em_event_views .ep-event-view-sort {
+        margin: 2px 2px;
+    }
+    .emagic .kf-event-buy-tickets .kf_ticket_price .kf-tickets-button {
+        width: 100%;
+    }
+    .emagic .em_performer_profile .kf-single-performer img {
+        width: 100px;
+        height: 100px;
+    }
+}

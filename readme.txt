@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, event manager, events manager, event book
 Requires at least: 4.8
 Tested up to: 5.2
 Requires PHP: 5.6
-Stable tag: 1.4.6
+Stable tag: 1.4.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.4.7 =
+* Improved responsive layout for Event and Performer directory pages
+
 = 1.4.6 =
 * Events can now be dragged and dropped to past dates from the calendar in backend
 * Clicking on event bar on the front-end calendar will now open its single event page
@@ -284,6 +287,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.7 =
+* Improved responsive layout for Event and Performer frontend directory pages
 
 = 1.4.6 =
 * Events can now be dragged and dropped to past dates from the calendar in backend

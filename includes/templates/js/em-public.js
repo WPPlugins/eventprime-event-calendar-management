@@ -525,7 +525,7 @@ function print_seating_ticket(url){
 function ep_card_width_adjust(performer_cardClass) {
     $ = jQuery;
     ep_card_Width = $(".emagic").innerWidth();
-    if (kfWidth < 720) {
+    if (ep_card_Width < 720) {
         $(".emagic").addClass("narrow");
     }
     switch (true) {
@@ -557,5 +557,31 @@ jQuery(document).ready(function () {
     $ = jQuery;
     ep_card_width_adjust(".em_performer_card");
     ep_card_width_adjust(".em_venue_card");
-
+    
+    $('#ep-filter-bar-collapse-toggle').on('click', function () {
+    $(this).toggleClass('ep-filter-bar-open');
+    $('#ep-event-filterbar').slideToggle('fast');
     });
+    });
+    
+    
+  /*********************** Filters bar ***************/ 
+  
+    var eventFilters  = function() {
+    if ($(".emagic").width() < 728)
+    {
+       $("#em_event_search_form").addClass("ep-event-filter-bar");
+       $("#em_event_search_form").removeClass("ep-event-filter-bar-open");
+    }
+    else
+    {
+        $("#em_event_search_form").removeClass("ep-event-filter-bar");
+        $("#em_event_search_form").addClass("ep-event-filter-bar-open");
+    }
+    };
+
+eventFilters();
+
+$(window).resize(function(){
+    eventFilters();   
+});

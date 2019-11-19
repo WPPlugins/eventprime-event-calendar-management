@@ -34,7 +34,7 @@ if(!empty($request_data['em_s'])){
 <div class="emagic">
     <?php if ((isset($global_settings->disable_filter_options) && $global_settings->disable_filter_options == 0) || !isset($global_settings->disable_filter_options)) { ?>
     <form id="em_event_search_form" class="ep-event_search_form dbfl" name="em_event_search_form" action="<?php echo $form_action; ?>"> 
-        <div class="em_event_views_wrap dbfl">
+        <div class="em_event_views_wrap dbfl" >
             <div class="em_event-filter-reset difl"><a href="<?php echo home_url(add_query_arg(array('events_view'=>$view),$wp->request)); ?>"><?php _e('Reset Filters', 'eventprime-event-calendar-management'); ?></a></div>
             <div class="em_event_views difr">
                 <div class="ep-event-view-sort difl"><?php _e('View as', 'eventprime-event-calendar-management'); ?></div>
@@ -44,12 +44,18 @@ if(!empty($request_data['em_s'])){
                 <div class="ep-event-view-sort difl <?php echo $view == 'list' ? 'ep-active-view' : ''; ?>"><a href="?events_view=list<?php echo $gid; ?>"><span class="difl"><i class="material-icons">view_list</i></span><?php _e('List', 'eventprime-event-calendar-management'); ?></a></div>
                 <div class="ep-event-view-sort difl <?php echo $view == 'card' ? 'ep-active-view' : ''; ?>"><a href="?events_view=card<?php echo $gid; ?>"><span class="difl"><i class="material-icons">view_module</i></span><?php _e('Card', 'eventprime-event-calendar-management'); ?></a></div>
                 <div class="ep-event-view-sort difl <?php echo $view == 'day' ? 'ep-active-view' : ''; ?>"><a href="?events_view=day<?php echo $gid; ?>"><span class="difl"><i class="material-icons">today</i></span><?php _e('Day', 'eventprime-event-calendar-management'); ?></a></div>
-                <div class="ep-event-view-sort difl <?php echo $view == 'week' ? 'ep-active-view' : ''; ?>"><a href="?events_view=week<?php echo $gid; ?>"><span class="difl"><i class="material-icons">today</i></span><?php _e('Week', 'eventprime-event-calendar-management'); ?></a></div>
-                <div class="ep-event-view-sort difl <?php echo $view == 'month' ? 'ep-active-view' : ''; ?>"><a href="?events_view=month<?php echo $gid; ?>"><span class="difl"><i class="material-icons">today</i></span><?php _e('Month', 'eventprime-event-calendar-management'); ?></a></div>
+                <div class="ep-event-view-sort difl <?php echo $view == 'week' ? 'ep-active-view' : ''; ?>"><a href="?events_view=week<?php echo $gid; ?>"><span class="difl"><i class="material-icons">date_range</i></span><?php _e('Week', 'eventprime-event-calendar-management'); ?></a></div>
+                <div class="ep-event-view-sort difl <?php echo $view == 'month' ? 'ep-active-view' : ''; ?>"><a href="?events_view=month<?php echo $gid; ?>"><span class="difl"><i class="material-icons">date_range</i></span><?php _e('Month', 'eventprime-event-calendar-management'); ?></a></div>
             </div>
         </div>
         <!-- Filter -->
-        <div class="ep-event-filters dbfl">           
+           <button id="ep-filter-bar-collapse-toggle"  type="button">
+             <span class="ep-filters-toggle-text-show"><?php _e('Show Event Search', 'eventprime-event-calendar-management'); ?></span>
+             <span class="ep-filters-toggle-text-hide"><?php _e('Hide Event Search', 'eventprime-event-calendar-management'); ?></span>
+	     <span class="tribe-bar-toggle-arrow"></span>
+	    </button>
+
+        <div id="ep-event-filterbar" class="ep-event-filters dbfl">           
             <div class="ep-event-filter-block difl">
                 <div class="ep-event-filter-search">
                     <div class='ep-filter-label dbfl'><?php _e('Search by keyword', 'eventprime-event-calendar-management'); ?></div>
@@ -74,7 +80,7 @@ echo $data; ?>" />
                                 <div class="ep-event-type-block">
                                     <div class="em_radio">
                                         <input type="checkbox" <?php echo !empty($request_data['em_types']) ? in_array($type->id, $request_data['em_types']) ? 'checked' : '' :'' ?> class="em_type_option" name="em_types[]" value="<?php echo $type->id; ?>" <?php if (in_array($type->id, $em_types)) echo 'checked'; ?> id="<?php echo $type->id; ?>"style="background-color: <?php echo '#' . $type->color; ?>" />
-                                <?php echo $type->name; ?>
+                                        <label for="<?php echo $type->id; ?>"><?php echo $type->name; ?></label>
                                     </div>
                                 </div>
                                 <?php
