@@ -35,7 +35,9 @@
     <div class="kf-cards emagic-performers dbfl">
 
         <div class="kf-card difl" ng-repeat="post in data.posts">
-            <div class="kf_cover_image dbfl"><img ng-show="post.cover_image_url" ng-src="{{post.cover_image_url}}" /></div>
+            
+             <div ng-if="post.cover_image_url" class="kf_cover_image dbfl"><img ng-show="post.cover_image_url" ng-src="{{post.cover_image_url}}" /></div>
+             <div ng-if="!post.cover_image_url" class="kf_cover_image dbfl"><img ng-src="<?php echo esc_url(plugins_url('/images/event_dummy.png', __FILE__)) ?>" /></div>
            <div class="kf-card-content dbfl">
                <div class="kf-card-title dbfl kf-wrap"><input type="checkbox" ng-model="post.Selected" ng-click="selectPost(post.id)"  ng-true-value="{{post.id}}" ng-false-value="0" id="{{post.name}}"><label for="{{post.name}}">{{post.name}}</label></div>
                <div class="dbfl">

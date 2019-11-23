@@ -44,6 +44,7 @@
     content: "\f147";
     color: #fff;
     margin: -4px 0 0 -5px;
+    font: normal 21px/1 dashicons;
 }
 
 .kikfyre input[type=checkbox]:checked{  
@@ -118,7 +119,7 @@
     border-width: 1px 1px 2px !important;
     border-radius: 4px !important;
     color: #668eaa !important;
-    color: #668eaa;
+    background-size: 34px 34px;
 }
 
 .kikfyre select.kf-dropdown:hover,
@@ -287,6 +288,7 @@ dir-pagination-controls {display: block; float: right;}
     font-weight: 400;
     color: #23282d !important;
     background-position: 100% 6px;
+    background-size: 36px 27px;
 }
 
 .kikfyre .kf-title select.kf-dropdown:hover { 
@@ -813,7 +815,7 @@ td.row_selection_bar {background-color: beige;}
 .kikfyre ul.emradio li {padding: 10px; width: 80%; padding-top: 0px;}
 .kikfyre ul.emradio li input[type=radio] {
     margin-left: 10px; 
-    height: 20px; 
+    height: 20px;
     width: 20px;
     box-shadow: none;
     -webkit-box-shadow: none;
@@ -821,7 +823,12 @@ td.row_selection_bar {background-color: beige;}
     border-width: 1px;
 }
 
-.kikfyre ul.emradio li input[type=radio]:checked:before {background-color: #0087be; height: 10px; width: 10px;}
+.kikfyre ul.emradio li input[type=radio]:checked:before {
+    background-color: #0087be;
+    height: 10px;
+    width: 10px;
+    margin: 4px 4px;
+}
 
 .kikfyre .ep-performer-shortcode {
     font-size: 13px;
@@ -1494,6 +1501,10 @@ img.content-asset {
 
 .ep-modal-wrap.ep-add-newevent .emrow.kf-popup-button-area {   
     padding: 18px 10px;
+    position: sticky;
+    bottom: 0px;
+    background-color: #fff;
+    z-index: 9999;
 }
 
 .ep-modal-wrap.ep-add-newevent .form_errors {

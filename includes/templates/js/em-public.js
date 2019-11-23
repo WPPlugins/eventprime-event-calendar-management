@@ -568,6 +568,7 @@ jQuery(document).ready(function () {
   /*********************** Filters bar ***************/ 
   
     var eventFilters  = function() {
+    $ = jQuery;
     if ($(".emagic").width() < 728)
     {
        $("#em_event_search_form").addClass("ep-event-filter-bar");

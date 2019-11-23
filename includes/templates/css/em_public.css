@@ -3962,6 +3962,9 @@ Widgets
 @media only screen and (max-width:979px) {
     
     #ui-datepicker-div.ui-datepicker {z-index: 9999 !important;}
+       .emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar { 
+        max-height: 100%;
+    }
     
 }
 
@@ -3980,9 +3983,41 @@ Widgets
     }
     
     
+    .emagic .kf_config_pop_wrap .kf-popup-title { 
+        width: 100%;
+    }
+    
+    .emagic .ep-event-type-cards .ep-event-type-card {
+     flex: 0 0 45%;
+     margin-right: 4%;
+}
+
+   .emNarrow .em-tab-content-main .tab {
+        overflow: auto;
+    }
+    
+    .emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar { 
+        max-height: 100%;
+    }
+    
+    .emagic .kf-popup-title,    
+    .emagic .kf-popup-sub-title {  
+        width: 100%;
+        float: left;
+    }
+    
+    #kf-reconfirm-popup .kf-reconfirm-popup-content {   
+    width: 80%;
+    left: 11%;
+    }
+    
+    .emagic .kf-checkout-footer .kf-final-payment { width: 100%;}
+    
+    
 }
 
 @media only screen and (max-width:479px) {
+    
     .emagic .em_event_views .ep-event-view-sort {
         margin: 2px 2px;
     }
@@ -3993,4 +4028,77 @@ Widgets
         width: 100px;
         height: 100px;
     }
+    
+    .emagic .em_venue_image .em_cover_image .kf-event-single-venue-sidebar {
+        width: 70%;
+        float: right;
+        height: auto;
+        max-height: 80%;
+        position: absolute;
+        bottom: 18px;
+        right: 2%;
+    }
+    .emagic .kf-single-venue-post-title {
+        width: 100%;
+        padding: 5px 0px;
+    }
+    
+    .emagic .kf-venue-address {
+        width: 100%;
+    }
+    
+    .emagic.emagic_archive .ep-venue-description {
+        margin-top: 0px;
+    }
+    
+    .emagic .kf-upcoming-event-row .kf-upcoming-event-thumb {  
+        width: 100%;
+    }
+    
+    .emagic .kf-upcoming-event-row .kf-upcoming-event-title {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .emagic .kf-upcoming-event-row .kf-upcoming-event-title .kf-upcoming-event-post-date {
+        width: 100%;
+    }
+    
+    .emagic .kf-upcoming-event-row .kf-upcoming-event-title .kf-upcoming-event-post-date .em_event_start {
+        width: 100%;
+    }
+    
+    .emagic .kf-upcoming-event-row .kf-upcoming-event-booking { 
+        width: 100%; 
+        text-align: center;
+    }
+    
+    .emagic .event_list .kf-upcoming-event-row {
+        border-bottom: 1px solid rgba(150, 150, 150, 0.3);
+    }
+    
+    .emagic .event_list .kf-upcoming-event-row:last-child {
+        border:0px;
+    }
+
+    
+    .emagic .kf-upcoming-event-row .em_header_button { float: none;}
+
+    .emagic .ep-event-type-cards .ep-event-type-card {    
+        flex: 0 0 100%;
+        margin-right: 0px;
+    }
+    
+    .emNarrow .em-tab-content-main .tab {
+        overflow: auto;
+    }
+    
+
+    
+    .emagic #kf-seat-table-parent .kf-standing-order input { 
+        width: 100%;
+    }
+
+    
+    
 }

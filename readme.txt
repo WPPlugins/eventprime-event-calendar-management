@@ -3,9 +3,9 @@ Contributors: metagauss
 Donate link: http://eventprime.net/
 Tags: event calendar, events calendar, event manager, events manager, event booking, event bookings, booking manager, bookings manager, event organizer, events organizer, event planner, events planner, paid events, event list, events list, event registration, event registrations
 Requires at least: 4.8
-Tested up to: 5.2
+Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 
 == Changelog ==
 
+= 1.4.8 =
+* Improved responsive layout for all directory pages on frontend
+* Compatibility changes added for WP version 5.3
+
 = 1.4.7 =
 * Improved responsive layout for Event and Performer directory pages
 
@@ -287,6 +291,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.8 =
+* Improved responsive layout for all directory pages on frontend
+* Compatibility changes added for WP version 5.3
 
 = 1.4.7 =
 * Improved responsive layout for Event and Performer frontend directory pages
