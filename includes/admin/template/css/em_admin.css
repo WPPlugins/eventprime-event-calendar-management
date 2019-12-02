@@ -617,7 +617,7 @@ dir-pagination-controls {display: block; float: right;}
     padding-top: 4px;}
 
 .kikfyre .eminput select {
- 
+    max-width: 100%;
     padding-right: 40px;
 }
 .kikfyre .kf-saving { cursor: not-allowed !important;
@@ -1379,11 +1379,16 @@ img.content-asset {
 /*-- Payment Processor Global Setting----*/
 
 .kikfyre .kf_pricefield_checkbox ul li{
-    width: auto;
+    width: 100%;
     display: table;
     clear: both;
     min-width: 50%;
     margin-bottom: 10px;
+    border: 1px solid #ddd;
+    padding: 14px 12px 12px 12px;
+    border-radius: 3px;
+    background-color: #fff;
+    max-width: 270px;  
 }
 .kikfyre .kf_pricefield_checkbox ul li > span {   
     width: 140px;
@@ -1824,7 +1829,16 @@ img.content-asset {
 
 .kikfyre .kf_pricefield_checkbox ul li > span.payment_processor_offiline { display: inline-block;}
 
-.kf-payment_offiline-info { padding-left: 0px;}
+.kf-payment_offiline-info {   
+    margin-top: 6px;
+    font-style: italic;
+}
+
+.kikfyre .em-booking-row .ep-refund-label {
+   -ms-transform: translate(10px,-8px); 
+  -webkit-transform: translate(10px, -8px); 
+  transform: translate(10px, -8px);
+}
 
 .kf-hidden { display: none;}
 

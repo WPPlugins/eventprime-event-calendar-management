@@ -611,7 +611,7 @@ class EventM_AJAX {
     public function load_payment_configuration() {
         $response = new stdClass();
         $response->payment_prcoessor = array();
-        $response->is_payment_configured = true;
+        $response->is_payment_configured = em_is_payment_gateway_enabled();
         $event_service= $this->services['event'];
         $setting = $this->services['setting']->load_model_from_db();
         $event_id = $this->request->get_param('event_id');

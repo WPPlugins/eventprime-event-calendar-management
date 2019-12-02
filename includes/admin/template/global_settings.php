@@ -1,5 +1,4 @@
-<?php add_thickbox();
-wp_enqueue_script('em-global-settings-controller'); ?>
+<?php add_thickbox(); wp_enqueue_script('em-global-settings-controller'); ?>
 <div class="kikfyre kf-container" ng-app="eventMagicApp" ng-controller="globalSettingsCtrl" ng-init="initialize()" ng-cloak>
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
     <div class="content kf-hidden" style="{{requestInProgress ?'display:none':'display:block'}}">

@@ -92,7 +92,26 @@ $extension_service = new EventM_Extensions();
                 </div>
             </div>
         </div>
-        
+        <div class="plugin-card ep-ext-card">
+            <div class="plugin-card-top">
+                <div class="name column-name">
+                    <h3>
+                        <a href="https://eventprime.net/extensions/offline-payments/" class=" open-plugin-details-modal" target="_blank">
+                            Offline Payments
+                            <img  class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>ep-offline-payment.png" > 
+                        </a>
+                    </h3> </div>
+                <div class="action-links">
+                    <ul class="plugin-action-buttons">
+                        <li> <a class="install-now button ep-install-now-btn" href="https://eventprime.net/extensions/offline-payments/" target="_blank">MORE INFO</a> </li>
+                    </ul>
+                </div>
+                <div class="desc column-description">
+                    <p class="ep-col-desc">Don't want to use any online payment gateway to collect your event booking payments? Don't worry. With the Offline Payments extension, you can accept event bookings online while you collect booking payments from attendees offline.</p>
+                    <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
+                </div>
+            </div>
+        </div>
         
         
     </div>

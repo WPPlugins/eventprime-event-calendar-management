@@ -143,7 +143,8 @@ function em_get_post_meta($post_id, $key = '', $single = false, $numeric = false
 
 function em_update_post_meta($post_id, $meta_key, $meta_value) {
     $meta_key = "em_" . $meta_key;
-    update_post_meta($post_id, $meta_key, $meta_value);
+    $result = update_post_meta($post_id, $meta_key, $meta_value);
+    return $result;
 }
 
 function em_get_term_meta($term_id, $key = '', $single = false) {
@@ -511,7 +512,7 @@ function em_currency_symbol() {
 function em_is_payment_gateway_enabled() {
     $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
     $setting = $setting_service->load_model_from_db();
-    if ($setting->paypal_processor == 1 || $setting->stripe_processor == 1) {
+    if ($setting->paypal_processor == 1 || (isset($setting->stripe_processor) && $setting->stripe_processor == 1) || (isset($setting->offline_processor) && $setting->offline_processor == 1)) {
         return true;
     } else {
         return false;

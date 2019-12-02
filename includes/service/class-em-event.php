@@ -1194,7 +1194,7 @@ class EventM_Service {
             }
             $venue_address = em_get_term_meta($event->venue, 'address', true);
             $event_arr['address']= !empty($venue_address) ? $venue_address : '';
-            $event_arr['ticket_price']= (abs(floatval($event->ticket_price))<=0) ? __('Free', 'eventprime-event-calendar-management') : em_currency_symbol().$event->ticket_price;
+            $event_arr['ticket_price']= (abs(floatval($event->ticket_price))<=0) ? '' : em_currency_symbol().$event->ticket_price;
             $bookable= $this->is_bookable($event);
             if($bookable){
                 $current_ts = current_time('timestamp');

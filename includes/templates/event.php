@@ -77,11 +77,8 @@
                                                     <i class="fa fa-ticket" aria-hidden="true"></i>
                                                     <?php
                                                         _e('Book Now','eventprime-event-calendar-management');
-                                                        echo " - ";
-                                                        if ($event_model->ticket_price <= 0)
-                                                            _e("Free",'eventprime-event-calendar-management');
-                                                        else
-                                                            echo $currency_symbol.$event_model->ticket_price;
+                                                        if ($event_model->ticket_price > 0)
+                                                            echo " - " . $currency_symbol.$event_model->ticket_price;
                                                     ?>
                                                 </button>
                                                 <input type="hidden" name="event_id" value="<?php echo $event_model->id; ?>" />

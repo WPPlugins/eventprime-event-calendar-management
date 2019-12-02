@@ -1,5 +1,6 @@
-<div class="kikfyre" ng-app="eventMagicApp" ng-controller="bookingCtrl" ng-init="initialize('edit')">
+<div class="kikfyre" ng-app="eventMagicApp" ng-controller="bookingCtrl" ng-init="initialize('edit')" ng-cloak="">
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
+    <div ng-hide="requestInProgress">
     <div class="kf-booking-header dbfl">
         From: {{data.post.user.email}}
     </div>
@@ -48,8 +49,9 @@
         </div>
 
         <div class="em-booking-row" >
-            <span class="em-booking-label"><?php _e('Status', 'eventprime-event-calendar-management'); ?>:</span> <span class="em-booking-detail">{{data.post.status}}</span>
+            <span class="em-booking-label"><?php _e('Booking Status', 'eventprime-event-calendar-management'); ?>:</span> <span class="em-booking-detail">{{data.post.status}}</span>
         </div>
+        <?php do_action('event_magic_admin_offline_handle'); ?>
 
         <div class="em-booking-row kf-bg-light" >
             <span class="em-booking-label"><?php _e('Notifications', 'eventprime-event-calendar-management'); ?>:</span>
@@ -68,10 +70,10 @@
             <span class="em-booking-label"><input type="button" id="display_log" class="btn-primary kf-upload" value="Transaction Log" ng-click="showDiv = !showDiv" /></span>
             <span ng-show="showDiv" class="em-booking-detail" ><pre>{{data.post.payment_log| json}}</pre></span>
         </div>
-        <div>
+        <div class="em-booking-row">
             {{refund_status}}
-            <div  ng-show="data.final_price > 0 && (data.post.status == 'cancelled')" class="em-booking-row">
-                <span class="em-booking-label"></span> <span class="em-booking-detail"><input type="button" value="Refund" ng-click="cancelBooking()" class="btn btn-primary kf-upload" /></span>
+            <div  ng-show="data.final_price > 0 && (data.post.status == 'cancelled')">
+              <span class="em-booking-label"><input type="button" value="Refund" ng-click="cancelBooking()" class="btn btn-primary kf-upload" /></span>
             </div>
 
         </div>
@@ -119,5 +121,6 @@
         <div id="em_printable">
 
         </div>
+    </div>
     </div>
 </div>

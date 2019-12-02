@@ -241,6 +241,7 @@ class EventM_Booking_Service {
         $booking->order_info['payment_gateway'] = $data['payment_gateway'];
         $booking->payment_log = $data;
         $booking->status = $data['payment_status'];
+        
         $booking = $this->dao->save($booking);
         if (!empty($booking)) {
             if (strtolower($data['payment_status']) == "completed") {
@@ -255,11 +256,11 @@ class EventM_Booking_Service {
 
     public function refund_booking($booking_id) {
         $response = new stdClass();
-        $response->msg = __("Something went wrong. Refund transaction was  unsuccessful. Please try from merchant interface.", 'eventprime-event-calendar-management');
+        $response->msg = __("Something went wrong. Refund transaction was unsuccessful. Please try from merchant interface.", 'eventprime-event-calendar-management');
         
         $booking= $this->load_model_from_db($booking_id);
         if(empty($booking->id)){
-            $response->msg = __("Refund process could not completed.", 'eventprime-event-calendar-management');
+            $response->msg = __("Refund process could not be completed.", 'eventprime-event-calendar-management');
             return $response;
         }
         $booking= apply_filters('event_magic_refund_booking',$booking);
@@ -270,7 +271,7 @@ class EventM_Booking_Service {
         }
         else
         {
-            $response->msg = __("Refund process could not completed.", 'eventprime-event-calendar-management');
+            $response->msg = __("Refund process could not be completed.", 'eventprime-event-calendar-management');
         }
         return $response;
     }

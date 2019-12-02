@@ -173,7 +173,7 @@
                             <div class="emwarning"><i class="fa fa-info-circle" aria-hidden="true"></i>
                                 <?php _e(
                                     sprintf(
-                                        'Configure payment gateway from %sGlobal Settings%s before adding booking price here',
+                                        'Configure payment gateway from %sGlobal Settings%s before adding booking price here. Payment gateway is not required for 0 booking price.',
                                         '<a href="' . add_query_arg('page', 'em_global_settings', admin_url().'admin.php') . '" target="_blank">',
                                         '</a>'
                                     ),
@@ -280,7 +280,7 @@
                     <i class="fa fa-info-circle" aria-hidden="true"></i>
                     <?php _e(
                         sprintf(
-                            'Configure payment gateway from %sGlobal Settings%s before adding booking price here',
+                            'Configure payment gateway from %sGlobal Settings%s before adding booking price here. Payment gateway is not required for 0 booking price.',
                             '<a href="' . add_query_arg('page', 'em_global_settings', admin_url().'admin.php') . '" target="_blank">',
                             '</a>'
                         ),

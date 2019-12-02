@@ -9,6 +9,11 @@ class EventM_Constants
                                  'refunded'=>"Refunded"
     );
     
+    static public $offline_status= array('Pending'=>"Pending",
+                                         'Received'=>"Received",
+                                         'Cancelled'=>"Cancelled"
+                                        );
+    
     static public $currencies= array(
             'USD' => 'United States Dollars',
             'EUR' => 'Euros',

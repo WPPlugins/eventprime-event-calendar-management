@@ -149,11 +149,13 @@ class EventM_Booking_DAO extends EventM_Post_Dao{
     public function get($id)
     {
         $post= empty($id) ? 0 : get_post($id);
-        if(empty($post))
-              return new EventM_Booking_Model();
         
+        if(empty($post))
+            return new EventM_Booking_Model();
+            
         $booking= new EventM_Booking_Model($id);
         $meta= $this->get_meta($id,'',true);
+        
         if(!empty($meta)){
             foreach ($meta as $key=>$val) {
                 $key= str_replace('em_','',$key);
@@ -162,8 +164,10 @@ class EventM_Booking_DAO extends EventM_Post_Dao{
                 }
             }
         }
+
         $booking->id= $post->ID;
         $booking->status= $post->post_status;
+        $booking= apply_filters('event_magic_booking_get_model',$booking);
         return $booking;
     }
     

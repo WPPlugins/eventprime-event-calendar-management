@@ -101,7 +101,7 @@ eventMagicApp.controller('bookingCtrl',function($scope, $http,MediaUploader,Post
      */
     $scope.cancelBooking= function()
     {
-        var flag= confirm("Are  you sure you want to refund this transaction");
+        var flag= confirm("Are you sure you want to refund this transaction");
         if(flag)
         {   $scope.progressStart();
             EMRequest.send('em_cancel_booking',$scope.data.post).then(function(response){

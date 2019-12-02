@@ -235,7 +235,7 @@ if (!is_user_logged_in()) {
                                         <th><?php echo __("Event Name", 'eventprime-event-calendar-management'); ?></th>
                                         <th><?php echo __("Amount", 'eventprime-event-calendar-management'); ?></th>
                                         <th><?php echo __("Status", 'eventprime-event-calendar-management'); ?></th>
-                                        <th><?php echo __('BOOKED ON', 'eventprime-event-calendar-management'); ?></th>
+                                        <th><?php echo __('Booked On', 'eventprime-event-calendar-management'); ?></th>
                                     </tr>
 
                                     <?php
