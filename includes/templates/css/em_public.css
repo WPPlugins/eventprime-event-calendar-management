@@ -2510,8 +2510,33 @@ Widgets
 }
 
 #booking_dialog .em_progress_screen {
+    width: 100vw;
+    height: 100vh;
     position: fixed;
-    left: 0px;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999999;
+    background-image: none;
+}
+
+#booking_dialog .em_progress_screen:after{    content: "";
+    border: 8px solid #d4d3d3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    animation: ep-loader-spin 2s linear infinite;
+    position: absolute;
+    top: 40%;
+    left: 45%;
+    z-index: 9999;
+    border-top-color:inherit;
+}
+
+@keyframes ep-loader-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .emagic .kf_cal_disabled {
@@ -3123,6 +3148,24 @@ Widgets
 
 .emagic #kf-seat-table-parent .kf-standing-order {
     padding: 18px;
+}
+
+.emagic #kf-seat-table-parent .kf-standing-order.ep-booking-row {
+    background-color: #f2f2f2;
+    width: 100%;
+}
+
+.emagic #kf-seat-table-parent .ep-booking-quantity,
+.emagic #kf-seat-table-parent .ep-booking-event-name,
+.emagic #kf-seat-table-parent .ep-booking-event-price,
+.emagic #kf-seat-table-parent .ep-booking-event-button{
+    display: inline-block;
+}
+
+.emagic #kf-seat-table-parent .ep-booking-quantity {margin-right: 40px;}
+.emagic #kf-seat-table-parent .ep-booking-event-name{ margin-right: 40px;}
+.emagic #kf-seat-table-parent .ep-booking-quantity input {
+    width: 100px;
 }
 
 

@@ -323,7 +323,8 @@ function em_set_dominent_color()
     style.innerHTML = '.em_bg {background-color:' + emColor + ' !important;} .em_color{color:' + emColor + ' !important;}';
     document.getElementsByTagName('head')[0].appendChild(style);
     $("li").css('border-color', emColor);
-    $(".emagic .em_card .em-cards-footer .em_eventpage_register button.em_event-booking").css('color',emColor)
+    $(".emagic .em_card .em-cards-footer .em_eventpage_register button.em_event-booking").css('color',emColor);
+    $("#booking_dialog .em_progress_screen").css('border-color',emColor)
 }
 
 function em_update_calendar_time_display() {

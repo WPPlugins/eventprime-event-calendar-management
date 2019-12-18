@@ -99,7 +99,7 @@
                        
 
                             <div class="proceed_button_container em_event_row difr">                      
-                                <button class="em_header_button kf-button em_color" id="kf_standing_update" ng-hide="update_cart" ng-disabled="requestInProgress" ng-click="orderStandings()"><?php echo "Proceed"; ?></button>
+                              <!-- <button class="em_header_button kf-button em_color" id="kf_standing_update" ng-hide="update_cart" ng-disabled="requestInProgress" ng-click="orderStandings()"><?php echo "Proceed"; ?></button>-->
                                 <button class="bg_gradient kf-button em_color" id="kf_update_cart" ng-show="update_cart" ng-disabled="requestInProgress" ng-click="updateOrder()"><?php echo __("Update Cart", 'eventprime-event-calendar-management'); ?></button>
                                 <button class="bg_gradient kf-button em_color" ng-click="display_cart(true)" ng-disabled="!(orders.length > 0)"><?php echo __("Show Cart", 'eventprime-event-calendar-management'); ?></button>
                             </div>
@@ -111,8 +111,15 @@
                             <div ng-show="event.venue.type == 'standings'" class="kf-popup-sub-title"><?php _e('Once you are done, click proceed to checkout.', 'eventprime-event-calendar-management'); ?></div>
 
                         </div>
-                        <div class="kf-single-ticket-price"><?php _e('Price', 'eventprime-event-calendar-management'); ?> {{currency_symbol}}{{event.ticket_price}} <?php _e('per seat', 'eventprime-event-calendar-management'); ?></div>
-                        <div class="kf-standing-order difl" ><input type="text" name="quantity" value="1" id="standing_order_quantity" /></div>
+                           <!-- <div class="kf-single-ticket-price"><?php _e('Price', 'eventprime-event-calendar-management'); ?> {{currency_symbol}}{{event.ticket_price}} <?php _e('per seat', 'eventprime-event-calendar-management'); ?></div> -->
+                        <div class="kf-standing-order ep-booking-row difl" >
+                            <div class="ep-booking-quantity"> <input type="number" name="quantity" value="1" id="standing_order_quantity" /></div>
+                            <div  class="ep-booking-event-name">{{event.name}}</div>
+                            <div class="ep-booking-event-price">{{currency_symbol}}{{event.ticket_price}} <?php _e('per booking', 'eventprime-event-calendar-management'); ?></div>
+                             <div class="ep-booking-event-button difr"> <button class="em_header_button" id="kf_standing_update" ng-hide="update_cart" ng-disabled="requestInProgress" ng-click="orderStandings()"><?php echo "Proceed"; ?></button></div>
+                        
+                        
+                        </div>
                         <div id="show_popup_loader"></div>
                     </div>
                 </div>

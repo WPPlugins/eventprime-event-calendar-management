@@ -76,5 +76,19 @@
                 </div>
             </div>
         </div>
+        
+        <div class="ep-sc-blocks dbfl">
+            <div class="ep-sc-block difl">
+                <div class="ep-sc-block-row dbfl ep-sctitle"><?php _e('Processes Event Bookings','eventprime-event-calendar-management') ?></div>
+                <div class="ep-sc-block-row dbfl"><span class="ep-code"><a target="_blank" href="<?php echo admin_url('post.php?post='.$options->booking_page.'&action=edit'); ?>">[em_booking]</a></span></div>
+                <div class="ep-sc-block-row dbfl"> <img class="ep-scimg" src="<?php echo EM_BASE_URL . 'includes/admin/template/images/em-booking-shortcode.png' ?>">
+                    <div class="ep-sc-block-row dbfl ep-scdesc">Add this shortcode to the page on which you want to process your event bookings.</div>
+                </div>
+            </div>
+
+      
+        </div>
+        
+        
     </div>
 </div>

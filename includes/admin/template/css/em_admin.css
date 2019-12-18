@@ -2228,14 +2228,18 @@ img.ep-grid-icon {
 }
 
 .ep-frontend .ep-sc-block {  
-    width: 33.33%;
+    width: 32%;
     padding: 10px;   
     box-sizing: border-box; 
+    float: none;
+    display: inline-block;
 }
 
 .ep-frontend .ep-sc-block-row img.ep-scimg { 
     width: 100%;
 }
+
+.ep-frontend .ep-sc-wrap .ep-sc-blocks { text-align: center;}
 
 
 .ep-frontend .ep-sc-block .ep-sc-block-row .ep-code {   

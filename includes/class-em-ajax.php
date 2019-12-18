@@ -1047,7 +1047,7 @@ class EventM_AJAX {
             if(!empty($msg)) {
                 $message .= $msg."\n\r";
             }
-            $message .= "\n\r EventPrime Version - ".EM_VERSION;
+            $message .= "\n\r EventPrime Version - ".EVENTPRIME_VERSION;
             $headers = "MIME-Version: 1.0\r\n";
             $headers .= "Content-type:text/html;charset=UTF-8\r\n";
             $headers .= 'From:'.$from_email_address."\r\n";

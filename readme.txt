@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, event manager, events manager, event book
 Requires at least: 4.8
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 1.4.9
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ With EventPrime, you now have an event management system to create an event list
 
 EventPrime is an event plugin that supports free event bookings, paid event bookings, single day events, multi-day events, event performers, event sites, event gallery, event registration, event calendar widget and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
 
-> If you want more of EventPrime, do check out its [Extensions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, Stripe Payments and a lot more planned for the future!
+> If you want more of EventPrime, do check out its [Extensions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, Stripe Payments, Offline Payments and a lot more planned for the future!
 
 == EventPrime Back-end ==
 
@@ -153,6 +153,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 12. Single Event View on Frontend
 
 == Changelog ==
+
+= 1.5.0 =
+* Design and UI improvements to the frontend Bookings page
 
 = 1.4.9 =
 * Added compatibility with Offline Payments extension
@@ -296,6 +299,9 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+* Design and UI improvements to the frontend Bookings page
 
 = 1.4.9 =
 * Added compatibility with Offline Payments extension
