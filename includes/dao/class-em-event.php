@@ -252,10 +252,10 @@ class EventM_Event_DAO extends EventM_Post_Dao
         if(is_array($meta)){ 
             foreach($meta as $key=>$val) {
                 $key= str_replace('em_','',$key);
-            if (property_exists($event, $key)) {
-                $event->{$key}= maybe_unserialize($val[0]);
-            } 
-        }
+                if (property_exists($event, $key)) {
+                    $event->{$key}= maybe_unserialize($val[0]);
+                } 
+            }
         }
         
         $event->id= $post->ID;
@@ -263,6 +263,8 @@ class EventM_Event_DAO extends EventM_Post_Dao
         $event->slug=$post->post_name;
         $event->description=$post->post_content;
         $event->status=$post->post_status;
+        
+        $event = apply_filters('eventprime_load_into_event_model', $event, $post);
         return $event;
     }
     

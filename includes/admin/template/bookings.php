@@ -61,12 +61,13 @@
         </div>
 
         <!--*******Side Bar Ends*********-->
-        <table class="kf-table difl">
+        <table class="kf-table ep-attendees-table difl ">
             <tr>
                 <th><input type="checkbox" id="em_bulk_selector" ng-click="markAll()" ng-model="selectedAll"  ng-checked="selections.length == data.posts.length"/></th>
                 <th><?php _e('Booking ID','eventprime-event-calendar-management'); ?></th>
                 <th><?php _e('Username','eventprime-event-calendar-management'); ?></th>
                 <th><?php _e('Email','eventprime-event-calendar-management'); ?></th>
+                <th><?php _e('Event','eventprime-event-calendar-management'); ?></th>
                 <th><?php _e('No. Of Tickets','eventprime-event-calendar-management'); ?></th>
                 <th><?php _e('Actions','eventprime-event-calendar-management'); ?></th>
             </tr>
@@ -76,6 +77,7 @@
                 <td><label for="{{post.id}}">{{post.id}}</label></td>
                 <td>{{post.user.display_name}}</td>
                 <td>{{post.user.email}}</td>
+                <td>{{post.event_name}}</td>
                 <td>{{post.no_tickets}}</td>
                 <td><a href="<?php echo admin_url('/admin.php?page=em_booking_add'); ?>&post_id={{post.id}}"><?php _e('View','eventprime-event-calendar-management'); ?></a></td>
             </tr>

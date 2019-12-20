@@ -67,7 +67,7 @@
                             <?php elseif ($current_ts>$event_model->last_booking_date): ?>
                                    <div class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></div>
                             <?php elseif($current_ts<$event_model->start_booking_date): ?>  
-                                   <div class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings haven't started yet",'eventprime-event-calendar-management'); ?></div>
+                                   <div class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings not started yet",'eventprime-event-calendar-management'); ?></div>
                             <?php else: ?>
                                 <?php if(is_user_logged_in()): ?>
                                     <form action="<?php echo get_permalink($global_settings->booking_page); ?>" method="post" name="em_booking">

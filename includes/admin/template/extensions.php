@@ -112,7 +112,25 @@ $extension_service = new EventM_Extensions();
                 </div>
             </div>
         </div>
-        
-        
+        <div class="plugin-card ep-ext-card">
+            <div class="plugin-card-top">
+                <div class="name column-name">
+                    <h3>
+                        <a href="https://eventprime.net/extensions/offline-payments/" class=" open-plugin-details-modal" target="_blank">
+                            Recurring Events
+                            <img class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>ep-recurring-events-icon.png"> 
+                        </a>
+                    </h3> </div>
+                <div class="action-links">
+                    <ul class="plugin-action-buttons">
+                        <li> <a class="install-now button ep-install-now-btn" href="https://eventprime.net/extensions/recurring-events/" target="_blank">MORE INFO</a> </li>
+                    </ul>
+                </div>
+                <div class="desc column-description">
+                    <p class="ep-col-desc">Create events that recur by your specified numbers of days, weeks, months, or years. Make updates to all recurring events at once by updating the main event. Or make custom changes to individual recurring events, such as different performers, event sites, booking amount etc.</p>
+                    <p class="authors"> <cite>By <a target="_blank" href="https://eventprime.net/">eventprime</a></cite></p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

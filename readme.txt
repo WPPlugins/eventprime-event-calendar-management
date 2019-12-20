@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, event manager, events manager, event book
 Requires at least: 4.8
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ With EventPrime, you now have an event management system to create an event list
 
 EventPrime is an event plugin that supports free event bookings, paid event bookings, single day events, multi-day events, event performers, event sites, event gallery, event registration, event calendar widget and a lot more. Check out our [Starter Guide](https://eventprime.net/starter-guide/) to get up and running with this awesome event manager tool.
 
-> If you want more of EventPrime, do check out its [Extensions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, Stripe Payments, Offline Payments and a lot more planned for the future!
+> If you want more of EventPrime, do check out its [Extensions](http://eventprime.net/extensions/). We have added Live Seating, Event Analytics, Event Sponsors, Stripe Payments, Offline Payments, Recurring Events and a lot more planned for the future!
 
 == EventPrime Back-end ==
 
@@ -107,7 +107,6 @@ EventPrime offers you 4 highly useful widgets to setup anywhere on your site. Th
 
 EventPrime is in active development with a lot of features planned ahead. Here's a quick glimpse of what we have in queue for the future...
 
-* Recurring Events - One of the primary uses of an event planner system is to plan a series of events, that recur at specific intervals, well in advance. EventPrime team understands this and is working on introducing recurring events to its event planner toolset soon.
 * Multiple Payment Gateways - It is always important for an event organiser to accept event booking payments with their choice of payment gateway. EventPrime event booking plugin is going to make it easier for event organiser by adding more payment gateways. In addition to the existing payment gateway support with PayPal.
 * Import/Export Events - No event organiser or event planner tool can work standalone. That is why EventPrime team is going to add Import/Export events feature to work with other popular event management tools.
 * More Event List Widgets - We plan to add more widgets to our event list plugin. Widgets such as Featured Events, Recommended Events, Most Popular Events etc. Our aim with these widgets is to propel EventPrime to become the best event list plugin for WordPress.
@@ -153,6 +152,12 @@ We are always happy to hear your particular needs and requirements. Similar to r
 12. Single Event View on Frontend
 
 == Changelog ==
+
+= 1.5.1 =
+* Added event name to the table of Attendees in backend
+* Design update for info notices in the backend
+* Added event description to event card view on frontend
+* Added compatibility with the Recurring Events extension
 
 = 1.5.0 =
 * Design and UI improvements to the frontend Bookings page
@@ -299,6 +304,12 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+* Added event name to the table of Attendees in backend
+* Design update for info notices in the backend
+* Added event description to event card view on frontend
+* Added compatibility with the Recurring Events extension
 
 = 1.5.0 =
 * Design and UI improvements to the frontend Bookings page

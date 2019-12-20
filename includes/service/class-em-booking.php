@@ -414,16 +414,30 @@ class EventM_Booking_Service {
             $user = get_user_by('id', $booking->user);
             $booking->user= !empty($user) ? array('display_name'=>$user->display_name,'email'=>$user->user_email) : array('email'=>$booking->order_info['user_email']);
             $booking->no_tickets= $booking->order_info['quantity'];
+            $booking->event_name= get_the_title(absint($booking->event));
         }
         $data->posts= $bookings;
 
-        $filter = array('numberposts' => -1, 'post_status' => 'any', 'order' => 'ASC', 'post_type' => EM_EVENT_POST_TYPE);
+        $filter = array(
+            'numberposts' => -1,
+            'post_status' => 'any',
+            'order' => 'DESC',
+            'post_type' => EM_EVENT_POST_TYPE,
+            'meta_query' => array(
+                array(
+                    'key' => em_append_meta_key('enable_booking'),
+                    'value' => 1,
+                    'compare' => '=',
+                    'type' => 'NUMERIC,'
+                ),
+            ),
+        );
         $events = $event_service->get_events($filter);
         $data->filter_between = event_m_get_param('filter_between');
 
         $tmp_status = EventM_Constants::$status;
         $data->status = array();
-        $data->status[] = array("key" => "", "label" => __('Select Status', 'eventprime-event-calendar-management'));
+        $data->status[] = array("key" => "", "label" => __('All', 'eventprime-event-calendar-management'));
 
         foreach ($tmp_status as $key => $label) {
             $tmp = new stdClass();
@@ -433,12 +447,17 @@ class EventM_Booking_Service {
         }
 
         $data->events = array();
-        $data->events[] = array('id' => 0, 'title' => __('Select Event', 'eventprime-event-calendar-management'));
+        $data->events[] = array('id' => 0, 'title' => __('All Events', 'eventprime-event-calendar-management'));
         if (!empty($events)) {
             foreach ($events as $event) {
                 $tmp = new stdClass();
                 $tmp->id = $event->ID;
-                $tmp->title = $event->post_title;
+                if ($event->post_parent > 0) {
+                    $date = em_showDateTime($event_service->get_meta($event->ID,'start_date'),false,"m/d/Y");
+                    $tmp->title = $event->post_title . ' - ' . $date;
+                } else {
+                    $tmp->title = $event->post_title;
+                }
                 $data->events[] = $tmp;
             }
         }

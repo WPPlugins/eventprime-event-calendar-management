@@ -278,6 +278,10 @@ dir-pagination-controls {display: block; float: right;}
     color: #23282d !important;
 }
 
+.kikfyre.ep-all-event .kf-operationsbar { 
+    margin-bottom: 10px;
+}
+
 .kikfyre .kf-title select.kf-dropdown {
     background-image: url(../images/ep-title-icon.png);
     border: 0px;
@@ -2017,12 +2021,15 @@ img.ep-grid-icon {
     margin-left: 10px;
 }
 
-.kikfyre #em-calendar-info {
-    text-align: center;
-    padding: 6px 0px;
+.kikfyre .em-calendar-info {
     font-size: 12px;
     width: 98%;
-    margin: 0 1%;
+
+}
+
+.kikfyre .em-calendar-info.epnotice {    
+    margin: 0px 1% 10px 1%;
+    width: 98%;
 }
 
 /*---- Dashboard sidebar 1------*/
@@ -2958,3 +2965,54 @@ div.joyride-tip-guide {
     font-size: 3em;
     color:#00aadc;
 }
+
+/*--- Recurring Events ----*/
+
+.kikfyre .eminput.ep-recurring-event-head {}
+
+.kikfyre .eminput.ep-recurring-event-head .ep-recurrence-step{   
+    float: left;
+    width: 45%;
+}
+.kikfyre .eminput.ep-recurring-event-head .ep-recurrence-interval {  
+    float: left;
+    width: 45%;
+}
+
+.kikfyre .eminput.ep-recurring-event-head .ep-recurrence-step input {   
+    width: 80%;
+}
+
+.kikfyre .eminput.ep-recurring-event-head .ep-recurrence-interval select {
+    width: 78%;   
+    bottom: 0px;
+}
+
+.kikfyre .epnotice,
+.ep-event-configuration-wrapper .epnotice{
+    width: 100%;
+    float: left;
+    text-align: left;
+    background-color: #fdfdfd;
+    padding: 15px;
+    font-size: 12px;
+    border: 1px solid #f1f1f1;
+    border-left: 4px solid #0087be;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    box-sizing: border-box;
+}
+
+.ep-event-configuration-wrapper .epnotice{
+    max-width: 80%;
+    margin-bottom: 12px;
+}
+
+.kikfyre table.kf-table.ep-attendees-table {}
+
+.kikfyre table.kf-table.ep-attendees-table th:nth-child(1) {width: 5%; }
+.kikfyre table.kf-table.ep-attendees-table th:nth-child(2) {width: 10%; }
+.kikfyre table.kf-table.ep-attendees-table th:nth-child(3) {width: 15%; }
+.kikfyre table.kf-table.ep-attendees-table th:nth-child(4) {width: 25%; }
+.kikfyre table.kf-table.ep-attendees-table th:nth-child(5) {width: 25%; }
+.kikfyre table.kf-table.ep-attendees-table th:nth-child(6) {width: 10%; }
+.kikfyre table.kf-table.ep-attendees-table th:nth-child(7) {width: 10%; }

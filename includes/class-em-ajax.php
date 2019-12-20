@@ -341,7 +341,12 @@ class EventM_AJAX {
         $cal_event['venue']= $event->venue;
         $cal_event['popup']= $this->services['event']->admin_event_hover_popup($event);
         $redirect = admin_url('admin.php?page=em_dashboard&post_id='.$event->id);
-        wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect));
+        $em = event_magic_instance(); 
+        if(in_array('recurring_events',$em->extensions) && !empty(em_get_child_events($event->id))) {
+            wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect,'reload'=>true));
+        } else {
+            wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect,'reload'=>false));
+        }
     }
     
     public function save_popup_event(){
@@ -384,7 +389,12 @@ class EventM_AJAX {
         $cal_event['popup']= $this->services['event']->admin_event_hover_popup($event);
         $cal_event= apply_filters('ep_admin_calendar_event',$cal_event,$event);
         $redirect = admin_url('admin.php?page=em_dashboard&post_id='.$event->id);
-        wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect));
+        $em = event_magic_instance(); 
+        if(in_array('recurring_events',$em->extensions) && !empty(em_get_child_events($event->id))) {
+            wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect,'reload'=>true));
+        } else {
+            wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect,'reload'=>false));
+        }
     }
     
     function delete_posts() {
@@ -395,6 +405,19 @@ class EventM_AJAX {
                 $ids = explode(',', $ids);
             }
             foreach ($ids as $id) {
+                $child_posts = get_posts(
+                    array(
+                        'post_parent' => $id,
+                        'post_type' => EM_EVENT_POST_TYPE,
+                        'status' => 'any'
+                    )
+                );
+                if(!empty($child_posts)) {
+                    foreach ($child_posts as $child_post) {
+                        wp_delete_object_term_relationships($child_post->ID, array(EM_EVENT_VENUE_TAX, EM_EVENT_TYPE_TAX));
+                        wp_delete_post($child_post->ID);
+                    }
+                }
                 wp_delete_object_term_relationships($id, array(EM_EVENT_VENUE_TAX, EM_EVENT_TYPE_TAX));
                 //wp_delete_post($id,true);
                 $post = array(

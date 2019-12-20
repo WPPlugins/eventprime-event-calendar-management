@@ -486,6 +486,16 @@ Events Page
     color: rgb(157, 157, 157);
 }
 
+.emagic .em_event_description {
+    height: 80px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
 .emagic .em_card .em_event_cover .em-compat-object-fit {
     width: 100%;
     height: 100%;

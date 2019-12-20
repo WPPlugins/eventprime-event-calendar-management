@@ -552,7 +552,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                 editable : true,
                 eventDrop: function(event, delta, revertFunc) {
                             if (event.enable_booking==1) {
-                                var confirmed = confirm("Moving this event to a new date will disable its bookings. Are you sure you want to continue?");
+                                var confirmed = confirm("Moving this event to a new date will disable its bookings. You can enable bookings again once the date change is complete. Are you sure you want to continue?");
                                 if (confirmed) {
                                     event.enable_booking=0;
                                     event.start_booking_date='';
@@ -689,28 +689,31 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         EMRequest.send('em_save_dropped_event',$scope.calendarNewEventPopup).then(function(response){
             $scope.progressStop();
             var responseBody= response.data;
-            if(responseBody.success){
+            if (responseBody.success && responseBody.data.reload) {
+                location.reload();
+            }
+            if (responseBody.success) {
                 var ev= responseBody.data.event;
                 if($scope.eventView!='cards'){
-                    if($scope.calendarNewEventPopup.id>0){ // Update event
-                    var similarEvents = $scope.calendarObject.fullCalendar('clientEvents', function(e) { return e.id === ev.id });
-                    for (var i = 0; similarEvents.length > i ; i++){
-                        similarEvents[i].title= ev.title;
-                        similarEvents[i].start= ev.start;
-                        similarEvents[i].end= ev.end;
-                        similarEvents[i].all_day= ev.allDay;
-                        similarEvents[i].enable_booking= ev.enable_booking;
-                        similarEvents[i].ticket_price= ev.ticket_price;
-                        similarEvents[i].start_booking_date= ev.start_booking_date;
-                        similarEvents[i].last_booking_date= ev.last_booking_date;
-                        similarEvents[i].id= ev.id;
-                        similarEvents[i].performer= ev.performer;
-                        similarEvents[i].venue= ev.venue;
-                        similarEvents[i].event_type= ev.event_type;
-                        similarEvents[i].popup= ev.popup;
-                        $(document).trigger('after_dropping_event',[similarEvents[i],ev]);
-                        $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
-                    }
+                    if($scope.calendarNewEventPopup.id>0) { // Update event
+                        var similarEvents = $scope.calendarObject.fullCalendar('clientEvents', function(e) { return e.id === ev.id });
+                        for (var i = 0; similarEvents.length > i ; i++){
+                            similarEvents[i].title= ev.title;
+                            similarEvents[i].start= ev.start;
+                            similarEvents[i].end= ev.end;
+                            similarEvents[i].all_day= ev.allDay;
+                            similarEvents[i].enable_booking= ev.enable_booking;
+                            similarEvents[i].ticket_price= ev.ticket_price;
+                            similarEvents[i].start_booking_date= ev.start_booking_date;
+                            similarEvents[i].last_booking_date= ev.last_booking_date;
+                            similarEvents[i].id= ev.id;
+                            similarEvents[i].performer= ev.performer;
+                            similarEvents[i].venue= ev.venue;
+                            similarEvents[i].event_type= ev.event_type;
+                            similarEvents[i].popup= ev.popup;
+                            $(document).trigger('after_dropping_event',[similarEvents[i],ev]);
+                            $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
+                        }
                     }
                     else 
                     {   // Add new event
@@ -742,32 +745,35 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
             $scope.progressStop();
             $("#em_edit_event_title").html('');
             var responseBody= response.data;
-            if(responseBody.success){
+            if (responseBody.success && responseBody.data.reload) {
+                location.reload();
+            }
+            if(responseBody.success) {
                 var ev= responseBody.data.event;
                 if($scope.eventView!='cards'){
                     if($scope.calendarNewEventPopup.id>0){ // Update event
-                    var similarEvents = $scope.calendarObject.fullCalendar('clientEvents', function(e) { return e.id === ev.id });
-                    for (var i = 0; similarEvents.length > i ; i++){
-                        similarEvents[i].title= ev.title;
-                        similarEvents[i].start= ev.start;
-                        similarEvents[i].end= ev.end;
-                        similarEvents[i].all_day= ev.all_day;
-                        similarEvents[i].enable_booking= ev.enable_booking;
-                        similarEvents[i].ticket_price= ev.ticket_price;
-                        similarEvents[i].start_booking_date= ev.start_booking_date;
-                        similarEvents[i].last_booking_date= ev.last_booking_date;
-                        similarEvents[i].id= ev.id;
-                        similarEvents[i].performer= ev.performer;
-                        similarEvents[i].venue= ev.venue;
-                        similarEvents[i].event_type= ev.event_type;
-                        similarEvents[i].popup= ev.popup;
-                        if($scope.data.colors.hasOwnProperty(ev.event_type)){
-                            similarEvents[i].bg_color= $scope.data.colors[ev.event_type];
-                            similarEvents[i].backgroundColor="#" + $scope.data.colors[ev.event_type];
+                        var similarEvents = $scope.calendarObject.fullCalendar('clientEvents', function(e) { return e.id === ev.id });
+                        for (var i = 0; similarEvents.length > i ; i++){
+                            similarEvents[i].title= ev.title;
+                            similarEvents[i].start= ev.start;
+                            similarEvents[i].end= ev.end;
+                            similarEvents[i].all_day= ev.all_day;
+                            similarEvents[i].enable_booking= ev.enable_booking;
+                            similarEvents[i].ticket_price= ev.ticket_price;
+                            similarEvents[i].start_booking_date= ev.start_booking_date;
+                            similarEvents[i].last_booking_date= ev.last_booking_date;
+                            similarEvents[i].id= ev.id;
+                            similarEvents[i].performer= ev.performer;
+                            similarEvents[i].venue= ev.venue;
+                            similarEvents[i].event_type= ev.event_type;
+                            similarEvents[i].popup= ev.popup;
+                            if($scope.data.colors.hasOwnProperty(ev.event_type)){
+                                similarEvents[i].bg_color= $scope.data.colors[ev.event_type];
+                                similarEvents[i].backgroundColor="#" + $scope.data.colors[ev.event_type];
+                            }
+                            $(document).trigger('after_saving_popup_event',[similarEvents[i],ev]);
+                            $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
                         }
-                        $(document).trigger('after_saving_popup_event',[similarEvents[i],ev]);
-                        $scope.calendarObject.fullCalendar('updateEvent',similarEvents[i]);
-                    }
                     }
                     else 
                     {   // Add new event

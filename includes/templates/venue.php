@@ -211,7 +211,7 @@ if (empty($venue->id))
                                             <?php elseif($today>$event->last_booking_date): ?>
                                                    <div class="em_header_button kf-button"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></div>
                                             <?php elseif($today<$event->start_booking_date): ?>
-                                                   <div class="em_header_button kf-button"><?php _e("Bookings haven't started yet",'eventprime-event-calendar-management'); ?></div>
+                                                   <div class="em_header_button kf-button"><?php _e("Bookings not started yet",'eventprime-event-calendar-management'); ?></div>
                                             <?php else: ?>
                                                 <?php if(is_user_logged_in()): ?>
                                                     <form action="<?php echo get_permalink($global_settings->booking_page); ?>" method="post" name="em_booking">

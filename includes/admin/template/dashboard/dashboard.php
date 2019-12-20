@@ -4,10 +4,9 @@ if (empty($post_id))
     return;
 $booking_service = EventM_Factory::get_service('EventM_Booking_Service');
 $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
+$em = event_magic_instance();
 ?>
-
 <div class="ep-event-configuration-wrapper">
-
     <div class="ep-grid-top dbfl">
         <div class="ep-grid-title difl"><?php echo $event->name; ?></div>
         <span class="ep-fd-form-toggle difr" id="ep_form_toggle">
@@ -20,7 +19,9 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
             </select>
         </span>
     </div>   
-
+    <?php if (isset($event->parent) && $event->parent > 0 && in_array('recurring_events',$em->extensions)) { ?>
+    <div class="epnotice"><?php _e('This is a recurring event. Any custom changes you make to this event will be overridden if you make changes to the main event later. Bookings of this event will remain unaffected.', 'eventprime-event-calendar-management'); ?></div>
+    <?php } ?>
     <div class="ep-grid difl">   
         <div class="ep-grid-section dbfl">
             <div class="ep-grid-section-title dbfl">Configure</div>
@@ -55,6 +56,7 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
 
             <?php do_action('event_magic_dashboard_seating_link', $post_id); ?>
             <?php do_action('event_magic_dashboard_sponser_link', $post_id); ?>
+            <?php do_action('event_magic_dashboard_recurring_link', $post_id); ?>
 
             <div class="ep-grid-icon difl" id="ep-social-integration">
                 <a href="<?php echo admin_url("/admin.php?page=em_dashboard&tab=social&post_id=$post_id") ?>" class="ep-dash-link">    
@@ -66,8 +68,8 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
             </div>
 
             <?php
-            $extensions = event_magic_instance()->extensions;
-            if (!in_array('sponser', $extensions) || !in_array('seating', $extensions)) {
+            $extensions = $em->extensions;
+            if (!in_array('sponser', $extensions) || !in_array('seating', $extensions) || !in_array('recurring_events', $extensions)) {
                 ?>
                 <div class="ep-grid-icon difl" id="ep-event-global-settings">
                     <a href="javascript:void(0)" class="ep-dash-link" onclick="showMore()">    
@@ -100,7 +102,10 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
                                                 <?php endif; ?>
                                                 <?php if (!in_array('sponser', $extensions)): ?>
                                                     <li onmouseover="showExtFeatures(this, 'ep-ext-sponser-features', 'ep-ext-hover-features')"> <img  src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-event-sponser-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
-                                                <?php endif; ?>    
+                                                <?php endif; ?>
+                                                <?php if (!in_array('recurring_events', $extensions)): ?>
+                                                    <li onmouseover="showExtFeatures(this, 'ep-ext-recurring-features', 'ep-ext-hover-features')"> <img src="<?php echo EM_BASE_URL . 'includes/admin/template/images/ep-recurring-events-icon.png' ?>"> <span class="ep-fd-promo-nub" style="display: none;"></span> </li>
+                                                <?php endif; ?>  
                                             </ul>
                                             <?php if (!in_array('seating', $extensions)): ?>
                                                 <div class="ep-ext-hover-features" id="ep-ext-seating-features">
@@ -122,6 +127,11 @@ $bookings = $booking_service->get_by_event($post_id); // Rcent bookings
                                             <?php if (!in_array('sponser', $extensions)): ?>
                                                 <div class="ep-fd-promo-content-wrap ep-ext-hover-features" id="ep-ext-sponser-features" style="display:none">
                                                     <div class="ep-fd-promo-content"><?php _e('Add Sponsor(s) to your events by uploading Sponsor logos. The Sponsor logos will appear on the event page on the frontend.', 'eventprime-event-calendar-management'); ?></div>
+                                                </div>
+                                            <?php endif; ?>
+                                            <?php if (!in_array('recurring_events', $extensions)): ?>
+                                                <div class="ep-fd-promo-content-wrap ep-ext-hover-features" id="ep-ext-recurring-features" style="display:none">
+                                                    <div class="ep-fd-promo-content"><?php _e('Create events that recur by your specified numbers of days, weeks, months, or years. Make updates to all recurring events at once by updating the main event. Or make custom changes to individual recurring events, such as different performers, event sites, booking amount etc.', 'eventprime-event-calendar-management'); ?></div>
                                                 </div>
                                             <?php endif; ?> 
                                         </div>

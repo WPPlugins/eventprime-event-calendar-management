@@ -627,3 +627,15 @@ function em_get_admin_user_email() {
     $email = '<'.$email.'>';
     return $email;
 }
+
+function em_get_child_events($parent_id=-1) {
+    $posts = get_posts(
+        array(
+            'post_parent' => $parent_id,
+            'post_type' => EM_EVENT_POST_TYPE,
+            'post_status' => 'any',
+            'numberposts' => -1
+        )
+    );
+    return $posts;
+}

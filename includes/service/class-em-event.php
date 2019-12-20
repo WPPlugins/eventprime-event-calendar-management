@@ -45,6 +45,9 @@ class EventM_Service {
         $response->post['event_types'] = $this->get_types_dropdown();
         $response->post['ticket_templates'] = $this->get_ticket_dropdown();
         $response->rm_forms = $this->get_rm_forms();
+        
+        $response = apply_filters('eventprime_load_post_response', $response);
+        
         return $response;
     }
 
@@ -1205,7 +1208,7 @@ class EventM_Service {
                     $event_arr['link']='<div class="em_header_button em_booking-closed kf-tickets">'.__("Bookings Closed",'eventprime-event-calendar-management').'</div>';
                 }
                 elseif($current_ts<$event->start_booking_date){
-                    $event_arr['link']='<div class="em_header_button em_not_started kf-tickets">'.__("Bookings haven't started yet",'eventprime-event-calendar-management').'</div>';
+                    $event_arr['link']='<div class="em_header_button em_not_started kf-tickets">'.__("Bookings not started yet",'eventprime-event-calendar-management').'</div>';
                 }
                 else {
                     if (is_user_logged_in()) {

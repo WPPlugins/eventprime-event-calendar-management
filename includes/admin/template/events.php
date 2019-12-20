@@ -3,9 +3,10 @@
     $gs_model = $gs_service->load_model_from_db();
     $frontend_page_link = get_page_link($gs_model->events_page);
     $tour_status = get_option(EM_GLOBAL_SETTINGS)['event_tour'];
+    $em = event_magic_instance(); 
 ?>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<div class="kikfyre" ng-app="eventMagicApp" ng-controller="eventCtrl" ng-init="initialize('list')" ng-cloak>
+<div class="kikfyre ep-all-event" ng-app="eventMagicApp" ng-controller="eventCtrl" ng-init="initialize('list')" ng-cloak>
     <input id="em_tour-status" type="hidden" value="<?php echo $tour_status; ?>">
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
     <div class="kf-operationsbar dbfl" ng-hide="requestInProgress">
@@ -41,10 +42,14 @@
         </div>
     </div>
     <div ng-hide="requestInProgress">
-        <div id="em-calendar-info" class="difl" ng-show="eventView != 'cards'">
-            <i class="fa fa-info-circle" aria-hidden="true"></i>
-            <?php _e('Click on any date in the calendar to create an event starting from that date', 'eventprime-event-calendar-management'); ?>
+        <div class="difl em-calendar-info epnotice" ng-show="eventView != 'cards'">
+            <?php _e('Click on any date in the calendar to create an event starting from that date. Drag and drop events from one date to another for quick date changes.', 'eventprime-event-calendar-management'); ?>
         </div>
+        <?php if (in_array('recurring_events',$em->extensions)) { ?>
+        <div class="difl em-calendar-info epnotice" ng-show="eventView != 'cards'">
+            <?php _e('Any custom changes made to recurring events will be overridden if changes are made to the main event later. Bookings for those recurring events will remain unaffected.', 'eventprime-event-calendar-management'); ?>
+        </div>
+        <?php } ?>
     </div>
     <!-------------------------------- Calendar View ------------------------------------->
     <div ng-show="eventView != 'cards'">

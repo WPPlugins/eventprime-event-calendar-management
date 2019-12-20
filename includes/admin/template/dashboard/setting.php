@@ -4,6 +4,7 @@
         <div class="kf-db-title">
              <?php _e('Event Settings','eventprime-event-calendar-management'); ?>
         </div>
+        <div class="epnotice" ng-show="data.post.parent > 0"><?php _e('This is a recurring event. Any custom changes you make to this event will be overridden if you make changes to the main event later.', 'eventprime-event-calendar-management'); ?></div>
         <div class="form_errors">
             <ul>
                 <li class="emfield_error" ng-repeat="error in  formErrors">

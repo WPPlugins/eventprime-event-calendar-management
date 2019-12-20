@@ -13,12 +13,15 @@ abstract class EventM_Post_Dao
     }
 
     public function save($model)
-    { 
+    {
         $args = array(
             'post_title' => wp_strip_all_tags($model->name),
             'post_content' => isset($model->description) ? $model->description : ' ' ,
             'post_status' => $model->status,
-            'post_type' => $this->post_type);
+            'post_type' => $this->post_type
+        );
+        
+        $args = apply_filters('eventprime_save_into_post_model',$args,$model);
         
         if(isset($model->slug))
         {
@@ -39,12 +42,15 @@ abstract class EventM_Post_Dao
         
         foreach($model as $key=>$val)
         {
-            if(in_array($key,array('id','name','slug','description','status'))){
+            if(in_array($key,array('id','name','slug','description','status','parent'))){
                 continue;
             }
            
             $this->set_meta($post,$key,$val);  
         }
+        
+        do_action('event_magic_update_child_events',$model->id);
+        
         return $post;
     }
     
