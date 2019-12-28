@@ -442,7 +442,7 @@
                                 continue;
                             } ?>
                             <div class="dbfl">
-                                <a href="<?php echo get_permalink($ev->id); ?>" target="_blank"><?php echo $ev->name; ?></a>
+                                <a href="<?php echo add_query_arg('event', $ev->id, get_page_link($global_settings->events_page)); ?>" target="_blank"><?php echo $ev->name; ?></a>
                                 <?php if(current_time('timestamp') > $ev->start_date && current_time('timestamp') <$ev->end_date): ?>
                                     <span class="kf-live em_color"><?php echo __('Live', 'eventprime-event-calendar-management');?></span>
                                 <?php endif; ?>
@@ -454,7 +454,7 @@
         </div>
         <?php do_action('event_magic_event_sponsers',$event_model); ?>
     </div>
-</div>
+
 
 <script>
     document.addEventListener("DOMContentLoaded", function(event) { 

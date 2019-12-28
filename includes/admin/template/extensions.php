@@ -116,7 +116,7 @@ $extension_service = new EventM_Extensions();
             <div class="plugin-card-top">
                 <div class="name column-name">
                     <h3>
-                        <a href="https://eventprime.net/extensions/offline-payments/" class=" open-plugin-details-modal" target="_blank">
+                        <a href="https://eventprime.net/extensions/recurring-events" class=" open-plugin-details-modal" target="_blank">
                             Recurring Events
                             <img class="plugin-icon" alt="" src="<?php echo plugin_dir_url(__DIR__) . 'template/images/'; ?>ep-recurring-events-icon.png"> 
                         </a>
