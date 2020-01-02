@@ -3,7 +3,7 @@
     $gs_model = $gs_service->load_model_from_db();
     $frontend_page_link = get_page_link($gs_model->events_page);
     $tour_status = get_option(EM_GLOBAL_SETTINGS)['event_tour'];
-    $em = event_magic_instance(); 
+    $em = event_magic_instance();
 ?>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 <div class="kikfyre ep-all-event" ng-app="eventMagicApp" ng-controller="eventCtrl" ng-init="initialize('list')" ng-cloak>

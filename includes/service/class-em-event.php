@@ -1249,7 +1249,7 @@ class EventM_Service {
             }
             
             $popup_html = '<div class="em_event_detail_popup" style="display:none">
-                            <a href="'.get_permalink($global_settings->events_page).'?event='.$event->id.'">
+                            <a href="'.add_query_arg('event', $event->id, get_page_link($global_settings->events_page)).'">
                             <div class="ep_event_detail_popup_head em_bg dbfl">
                                 <div class="ep_event_title difl">'.$event_arr['title'].'</div>
                                 <div class="ep_event_price difr">'.$event_arr['ticket_price'].'</div>

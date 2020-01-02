@@ -152,7 +152,7 @@ if (!is_user_logged_in()) {
                     <div class="tab-links em-tab-vertical-menu ">
                         <div class="em-tab-nav">
                             <div class="emtabs_head" data-emt-tabcontent="#tab1"><i class="material-icons">receipt</i><?php echo __("My Bookings", 'eventprime-event-calendar-management'); ?></div>
-                            <div class="emtabs_head" data-emt-tabcontent="#tab2"><i class="material-icons">directions</i>MAP</div>
+                            <div class="emtabs_head" data-emt-tabcontent="#tab2"><i class="material-icons">directions</i><?php echo __("Directions", 'eventprime-event-calendar-management'); ?></div>
                             <div class="emtabs_head" data-emt-tabcontent="#tab3"><i class="material-icons">credit_card</i><?php echo __("Transactions", 'eventprime-event-calendar-management'); ?></div>
                             <div class="emtabs_head" data-emt-tabcontent="#tab4"><i class="material-icons">account_box</i><?php echo __("Account", 'eventprime-event-calendar-management'); ?></div>
                         </div>
@@ -161,14 +161,15 @@ if (!is_user_logged_in()) {
                     <div class="em-tab-content-main">
                         <div id="tab1" class="tab active em_block dbfl">
                             <table class="em_profile_table em_block">
-                                <tbody>
+                                <thead class="em_bg">
                                     <tr>
                                         <th class="em_profile_serial"><?php _e("S.No.", 'eventprime-event-calendar-management'); ?></th>                              
                                         <th><?php _e("Event Name", 'eventprime-event-calendar-management'); ?></th>                                
                                         <th><?php _e("Event Date", 'eventprime-event-calendar-management'); ?></th>
                                         <th></th>
                                     </tr>
-
+                                      </thead>
+                                    <tbody>
                                     <?php
                                     $venues= array();
                                     foreach ($bookings as $index => $single_booking):
@@ -229,7 +230,7 @@ if (!is_user_logged_in()) {
 
                         <div id="tab3" class="tab">
                             <table class="em_profile_table">
-                                <tbody>
+                                <thead class="em_bg">
                                     <tr>
                                         <th class="em_profile_serial"></th>
                                         <th><?php echo __("Event Name", 'eventprime-event-calendar-management'); ?></th>
@@ -237,7 +238,8 @@ if (!is_user_logged_in()) {
                                         <th><?php echo __("Status", 'eventprime-event-calendar-management'); ?></th>
                                         <th><?php echo __('Booked On', 'eventprime-event-calendar-management'); ?></th>
                                     </tr>
-
+                                </thead>
+                                <tbody>
                                     <?php
                                     foreach ($bookings as $booking):
                                         $event = $event_service->load_model_from_db($booking->event);

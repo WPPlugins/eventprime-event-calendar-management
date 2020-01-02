@@ -8,6 +8,7 @@ class EventM_Do_Actions {
         add_action('wp_head',array($this,'twitter_meta'));
         add_filter('tribe_events_rewrite_rules_custom',array($this,'tribe_events_rewrite_rules_custom'),10,3);
         add_filter('event_magic_refund_booking',array($this,'refund_booking'));
+        add_filter('em_cpt_event',array($this,'change_post_type_info'));
     }
     
     public function after_seat_booked($booking){
@@ -98,6 +99,17 @@ class EventM_Do_Actions {
             }
         }
         return $booking;
+    }
+    
+    /*
+     * Resetting publicly queryable for 'events/?event=' frontend URLs. 
+     */
+    
+    function change_post_type_info($info) {
+        if (!empty($info['publicly_queryable'])) {
+            $info['publicly_queryable']= false;
+        }
+        return $info;
     }
 }
 
