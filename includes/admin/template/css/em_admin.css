@@ -589,6 +589,11 @@ dir-pagination-controls {display: block; float: right;}
     display: block;
 }
 
+
+.kikfyre .em-email-settings-form .eminput.emeditor iframe{
+    height: 300px !important;
+}
+
 .kikfyre .emfield {color: #0087be; font-size: 120%; font-weight: lighter; text-transform: capitalize;}
 .kikfyre span.kf_dragger{color: rgb(100,100,100);}
 .kikfyre .eminput input[type=text],

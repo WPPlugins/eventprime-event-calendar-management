@@ -279,9 +279,15 @@ if (!is_user_logged_in()) {
                                 <table>
                                     <tr><th><?php _e('Name', 'eventprime-event-calendar-management'); ?>:</th><td><?php echo $current_user->display_name; ?></td></tr>
                                     <tr><th><?php _e('Email', 'eventprime-event-calendar-management'); ?>:</th><td><?php echo $current_user->user_email; ?></td></tr>
+                                    <?php if(isset($current_user->phone) && !empty($current_user->phone)) { ?>
+                                    <tr><th><?php _e('Phone', 'eventprime-event-calendar-management'); ?>:</th><td><?php echo $current_user->phone; ?></td></tr>
+                                    <?php } ?>
                                     <tr><th><?php _e('Registered On', 'eventprime-event-calendar-management'); ?>:</th><td><?php echo $current_user->user_registered; ?></td></tr>
                                 </table>
-        <?php } ?>
+                            <?php }
+                            if (current_user_can('edit_user', $current_user->ID)) { ?>
+                                <a href="<?php echo admin_url().'profile.php'; ?>"><?php _e('Edit Profile', 'eventprime-event-calendar-management'); ?></a>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>

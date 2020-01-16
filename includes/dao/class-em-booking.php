@@ -173,7 +173,7 @@ class EventM_Booking_DAO extends EventM_Post_Dao{
     
     public function get_all($args= array()){
        $defaults= array('post_type' => $this->post_type,'numberposts'=>-1,'orderby'=>'date','order'=>'ASC','post_status'=>'any');
-       $args = wp_parse_args($args,$defaults); 
+       $args = wp_parse_args($args,$defaults);
        $posts= $this->get_posts($args);
        if(empty($posts))
            return array();

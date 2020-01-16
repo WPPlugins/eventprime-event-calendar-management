@@ -365,6 +365,9 @@ class EventM_Booking_Service {
         $user= get_user_by('id',$booking->user);
         if(!empty($user)){
             $user_info= array('display_name'=>$user->display_name,'email'=>$user->user_email);
+            if(isset($user->phone) && $user->phone != '') {
+                $user_info['phone'] = $user->phone;
+            }
             $booking->user = $user_info;
         }
         else
@@ -388,6 +391,7 @@ class EventM_Booking_Service {
     
     public function load_bookings(){
         $data= new stdClass();
+        $hide_old_bookings = (em_global_settings('hide_old_bookings') == 1) ? true : false;
         $args = array(
             'posts_per_page' => EM_PAGINATION_LIMIT,
             'offset' => ((int)event_m_get_param('paged') - 1) * EM_PAGINATION_LIMIT,
@@ -397,6 +401,24 @@ class EventM_Booking_Service {
             'order'=>'DESC'
         );
         $event_service= EventM_Factory::get_service('EventM_Service');
+        if($hide_old_bookings) {
+            $params = array(
+                'numberposts' => -1,
+                'post_status' => 'publish',
+                'post_type' => EM_EVENT_POST_TYPE,
+                'fields' => 'ids'
+            );
+            $active_event_ids = $event_service->get_events($params);
+            $active_event_ids = array_map('intval', $active_event_ids);
+            $args['meta_query'] = array(
+                array(
+                    'key' => em_append_meta_key('event'),
+                    'value' => $active_event_ids,
+                    'compare' => 'IN',
+                    'type' => 'NUMERIC,'
+                )
+            );
+        }
         $filter = array();
         $filter['event'] = event_m_get_param('event');
         $filter['status'] = event_m_get_param('filter_status');
@@ -408,8 +430,9 @@ class EventM_Booking_Service {
         $data->filter_status = event_m_get_param('filter_status');
         $args = $this->apply_filter($filter, $args,$data);
         $data->selcted_bookings = event_m_get_param('selected_bookings');
-
+        
         $bookings = $this->dao->get_all($args);
+        
         foreach ($bookings as $booking) {
             $user = get_user_by('id', $booking->user);
             $booking->user= !empty($user) ? array('display_name'=>$user->display_name,'email'=>$user->user_email) : array('email'=>$booking->order_info['user_email']);
@@ -417,7 +440,6 @@ class EventM_Booking_Service {
             $booking->event_name= get_the_title(absint($booking->event));
         }
         $data->posts= $bookings;
-
         $filter = array(
             'numberposts' => -1,
             'post_status' => 'any',
@@ -432,6 +454,11 @@ class EventM_Booking_Service {
                 ),
             ),
         );
+        
+        if ($hide_old_bookings) {
+            $filter['post_status'] = 'publish';
+        }
+        
         $events = $event_service->get_events($filter);
         $data->filter_between = event_m_get_param('filter_between');
 

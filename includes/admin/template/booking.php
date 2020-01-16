@@ -16,8 +16,8 @@
             <span class="em-booking-label"><?php _e('Email', 'eventprime-event-calendar-management'); ?>:</span> <span class="em-booking-detail">{{data.post.order_info.user_email}}</span>
         </div>
 
-        <div ng-show="data.user.phone.length > 0" class="em-booking-row" >
-            <span class="em-booking-label"><?php _e('Phone', 'eventprime-event-calendar-management'); ?>:</span> <span class="em-booking-detail">{{data.user.phone}}</span>
+        <div ng-show="data.post.user.phone.length > 0" class="em-booking-row" >
+            <span class="em-booking-label"><?php _e('Phone', 'eventprime-event-calendar-management'); ?>:</span> <span class="em-booking-detail">{{data.post.user.phone}}</span>
         </div>
 
         <div ng-show="data.post.event_name" class="em-booking-row" >

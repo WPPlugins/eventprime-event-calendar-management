@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, event manager, events manager, event book
 Requires at least: 4.8
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 12. Single Event View on Frontend
 
 == Changelog ==
+
+= 1.5.4 =
+* Added option in Global Settings -> Regular Settings to hide bookings of past events
+* Added option in User Profile to add/update phone number for Attendees
 
 = 1.5.3 =
 * Fixed single event URL issue on frontend
@@ -312,6 +316,10 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.5.4 =
+* Added option in Global Settings -> Regular Settings to hide bookings of past events
+* Added option in User Profile to add/update phone number for Attendees
 
 = 1.5.3 =
 * Fixed single event URL issue on frontend

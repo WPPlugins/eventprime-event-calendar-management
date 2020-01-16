@@ -70,7 +70,7 @@
                 <?php do_action('event_magic_gs_settings'); ?>
             </div>
         </div>    
-        <form name="optionForm" ng-submit="saveSettings(optionForm.$valid)" novalidate >
+        <form name="optionForm" ng-submit="saveSettings(optionForm.$valid)" novalidate  class="em-email-settings-form">
             <div ng-show="showPageIntegration">    
                 <div class="emrow">
                     <div class="emfield"><?php _e('Performers Page', 'eventprime-event-calendar-management'); ?></div>
@@ -419,6 +419,20 @@
                     </div>
                     <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
                         <?php _e('This will disable event search, filter and view options that appear on the frontend events page.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div> 
+            </div>
+            
+            <div ng-show="showPageGSettings">
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Hide Bookings of Past Events', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <input type="checkbox" ng-true-value="1" ng-false-value="0" name="hide_old_bookings" id="hide_old_bookings" ng-model="data.options.hide_old_bookings" />
+                    </div>                   
+                    <div class="emfield_error">
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Enabling this option will hide all bookings on the Attendees list in the backend that are for past events. This will also remove past events from the event selection filter on the Attendees list.'); ?>
                     </div>
                 </div> 
             </div>

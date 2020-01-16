@@ -286,6 +286,15 @@ function em_rm_custom_data($user_id) {
         </div>
         <?php
     }
+    if ($data->user->phone) {
+        ?>
+
+        <div class="em-booking-row">
+            <span class="em-booking-label"><?php echo RM_UI_Strings::get('FIELD_TYPE_PHONE'); ?>:</span>
+            <span class="em-booking-detail"><?php echo $data->user->phone; ?></span>
+        </div>
+        <?php
+    }
     if ($data->user->nickname) {
         ?>
 
