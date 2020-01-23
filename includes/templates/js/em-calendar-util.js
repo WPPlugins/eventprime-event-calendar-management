@@ -16,6 +16,7 @@ jQuery(document).ready(function () {
             right: ''
         },
         defaultView: default_view,
+        nextDayThreshold: '00:00:00',
         events: em_calendar_data.events,
         eventClick: function (calEvent, jsEvent, view) {
             //document.location.href= calEvent.link_href;

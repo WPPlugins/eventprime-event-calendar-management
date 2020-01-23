@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, event manager, events manager, event book
 Requires at least: 4.8
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,9 @@ Beginner-friendly Events Calendar plugin to create free as well as paid Events. 
 
 EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin. Using EventPrime, you can now create events with a single click. Just click on a date from the Events Calendar 📅 in the WordPress backend and begin creating an event starting from that date. Create free as well as paid Events by enabling Bookings 🎫 from EventPrime's Event Settings. PayPal payment gateway is supported out-of-the-box. The EventPrime event plugin also allows you to create and assign Event Types, Performer(s), and Event Site(s) to your Events.
 
->EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provides WordPress users the same level of control over event management that RegistrationMagic provides over user registrations. We are eager to get as much feedback from you as possible on our new event booking plugin. Give it a go and let us know how we did.
+>EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provides WordPress users the same level of control over event management that RegistrationMagic provides over user registrations. We are eager to get as much feedback from you as possible on our new event booking plugin.
+
+>For any issues, bugs, feature requests and general help, contact our awesome support!
  
 >Cheers, EventPrime Team
 
@@ -152,6 +154,12 @@ We are always happy to hear your particular needs and requirements. Similar to r
 12. Single Event View on Frontend
 
 == Changelog ==
+
+= 1.5.5 =
+* New Feature: Custom link for Events
+* New Feature: Option to add custom CSS code from Global Settings
+* New Feature: Add address to Event Sites without the need to configure Google Map
+* Improvements: General UI improvements for Attendee page in backend
 
 = 1.5.4 =
 * Added option in Global Settings -> Regular Settings to hide bookings of past events
@@ -316,6 +324,12 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.5.5 =
+* New Feature: Custom link for Events
+* New Feature: Option to add custom CSS code from Global Settings
+* New Feature: Add address to Event Sites without the need to configure Google Map
+* Improvements: General UI improvements for Attendee page in backend
 
 = 1.5.4 =
 * Added option in Global Settings -> Regular Settings to hide bookings of past events

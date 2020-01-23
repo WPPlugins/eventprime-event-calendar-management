@@ -3,7 +3,7 @@
  * Plugin Name: EventPrime - Events Calendar
  * Plugin URI: http://eventprime.net
  * Description: Beginner-friendly Events Calendar plugin to create free as well as paid Events. Includes Event Types, Event Sites & Performers too.
- * Version: 1.5.4
+ * Version: 1.5.5
  * Author: EventPrime
  * Text Domain: eventprime-event-calendar-management
  * Domain Path: /languages
@@ -21,7 +21,7 @@ if (!class_exists('Event_Magic')) {
 
     class Event_Magic {
 
-        public $version = '1.5.3';
+        public $version = '1.5.5';
         public $request_type;
         public $errors = array();
         public $extensions = array();

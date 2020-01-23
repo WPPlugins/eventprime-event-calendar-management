@@ -36,15 +36,16 @@
  
                 <!----Upcoming Events--->
                 
-                <?php if (!empty($events)) { foreach ($events as $event) { $event_model = $event_service->load_model_from_db($event->ID); ?>
+                <?php if (!empty($events)) { foreach ($events as $event) { $event_model = $event_service->load_model_from_db($event->ID);
+                $event_url = (absint($event_model->custom_link_enabled) == 1) ? $event_model->custom_link : add_query_arg('event', $event_model->id, get_page_link($global_settings->events_page)); ?>
                 <div class="kf-upcoming-event-row em_block dbfl <?php echo empty($event_model->enable_booking) ? 'em_event_disabled' : ''; ?>">
                     <div class="kf-upcoming-event-thumb em-col-2 difl">
-                        <a href="<?php echo add_query_arg('event',$event_model->id,get_permalink($global_settings->events_page)); ?>" target="_blank">
+                        <a href="<?php echo $event_url; ?>" target="_blank">
                         <img src="<?php if(isset($event_model->cover_image_id) && $event_model->cover_image_id !== 0) echo wp_get_attachment_image_src(get_post_thumbnail_id($event_model->id), 'thumbnail')[0]; else echo esc_url(plugins_url('/images/dummy_image_thumbnail.png', __FILE__)); ?>" alt="<?php _e('Event Cover Image', 'eventprime-event-calendar-management'); ?>">
                         </a>
                     </div>
                     <div class="kf-upcoming-event-title em-col-5 em-col-pad20 difl">
-                        <a href="<?php echo add_query_arg('event',$event_model->id,get_permalink($global_settings->events_page)); ?>" target="_blank">
+                        <a href="<?php echo $event_url; ?>" target="_blank">
                         <?php echo $event_model->name; ?>
                         </a>
                         <?php if ($today>$event_model->start_date && $today<$event_model->end_date) { ?>
@@ -61,7 +62,7 @@
                   
                     <div class="kf-upcoming-event-booking em-col-5 em-col-pad20 difr">
                         <div class="em_header_button kf-button">
-                        <?php if ($event_service->is_bookable($event_model)): $current_ts = current_time('timestamp'); ?>
+                        <?php if ($event_service->is_bookable($event_model) && absint($event_model->custom_link_enabled) != 1): $current_ts = current_time('timestamp'); ?>
                             <?php if ($event_model->status=='expired'): ?>
                                    <div class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></div>
                             <?php elseif ($current_ts>$event_model->last_booking_date): ?>
@@ -86,7 +87,7 @@
                                         <a class="em_header_button kf-button em_color" target="_blank" href="<?php echo add_query_arg('event_id',$event_model->id,get_permalink($global_settings->profile_page)); ?>"><?php _e('Register for Booking','eventprime-event-calendar-management'); ?></a>
                                     <?php endif; ?>
                                 <?php endif; ?>
-                            <?php else: ?>
+                            <?php elseif(absint($event_model->custom_link_enabled) != 1): ?>
                             <div class="em_event_attr_box em_eventpage_register difl">
                                 <div class="em_header_button em_not_bookable kf-tickets">
                                     <?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?>

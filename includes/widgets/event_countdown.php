@@ -24,11 +24,12 @@ if (!class_exists('EventM_Event_Countdown')):
             $event_id = (int) $instance['event_id'];
             $event_service= EventM_Factory::get_service('EventM_Service');
             $event= $event_service->load_model_from_db($event_id);
+            $event_url = (absint($event->custom_link_enabled) == 1) ? $event->custom_link : add_query_arg('event', $event_id, get_permalink($events_page_id));
             if (!empty($event->id)):
                 ?>
 
                 <?php if ($event->start_date > current_time('timestamp') && $event->hide_event_from_events != 1): ?>
-                    <div class="event_title dbfl"><a href="<?php echo add_query_arg('event', $event_id, get_permalink($events_page_id)); ?>"><?php echo $event->name; ?></a></div> 
+                    <div class="event_title dbfl"><a href="<?php echo $event_url; ?>"><?php echo $event->name; ?></a></div> 
                     <?php $start_date = em_showDateTime($event->start_date, true);
                           wp_enqueue_script("em_countdown_jquery", plugin_dir_url(__DIR__) . 'templates/js/jquery.countdown.min.js', false);
                     ?>

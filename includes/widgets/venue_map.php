@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 class EventM_Venue_Map extends WP_Widget {
 
     function __construct() {
-        parent::__construct('eventm_venue_map', __("EventPrime - Sites Map"), array('description' => __("Map to show all the venue locations", 'eventprime-event-calendar-management'))
+        parent::__construct('eventm_venue_map', __("EventPrime - Sites Map"), array('description' => __("Map to show all the Event Site locations", 'eventprime-event-calendar-management'))
         );
     }
 
@@ -43,7 +43,7 @@ class EventM_Venue_Map extends WP_Widget {
             </script>
             <?php
         else:
-            echo "Please configure Google Map Api keys";
+            echo __("Please configure Google Map API key","eventprime-event-calendar-management");
         endif;
         echo $args['after_widget'];
     }

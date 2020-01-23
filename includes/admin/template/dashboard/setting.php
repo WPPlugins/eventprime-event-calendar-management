@@ -159,6 +159,23 @@
             </div>
             
             <div class="emrow">
+                <div class="emfield"><?php _e('Enable Custom Link','eventprime-event-calendar-management'); ?></div>
+                <div class="eminput">
+                    <input type="checkbox" name="custom_link_enabled"  ng-model="data.post.custom_link_enabled"  ng-true-value="1" ng-false-value="0">
+                </div>
+            </div>
+        
+            <div class="emrow" ng-show="data.post.custom_link_enabled">
+                <div class="emfield"><?php _e('Custom Link','eventprime-event-calendar-management'); ?></div>
+                <div class="eminput">
+                    <input required type="text" name="custom_link"  ng-model="data.post.custom_link">
+                </div>
+                <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <?php _e('Add custom link for this event here. Attendees will be directed to this link when clicking the event from the frontend.','eventprime-event-calendar-management'); ?>
+                </div>
+            </div>
+        
+            <div class="emrow">
                 <div class="emfield"><?php _e('Enable Bookings','eventprime-event-calendar-management'); ?></div>
                 <div class="eminput">
                     <input type="checkbox" name="enable_booking"  ng-model="data.post.enable_booking"  ng-true-value="1" ng-false-value="0">

@@ -292,6 +292,11 @@ class EventM_AJAX {
                     $errors[]=__('Start booking date must be earlier than end booking date.','eventprime-event-calendar-management');
                 }
             }
+            if(absint(event_m_get_param('custom_link_enabled')) == 1){
+                if(!preg_match('/^(http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/',event_m_get_param('custom_link'))){
+                    $errors[]=__('Incorrect custom link. Please update custom link to a correct URL format.','eventprime-event-calendar-management');
+                }
+            }
             $errors= apply_filters('em_event_settings_validation',$errors);
             if(!empty($errors)){
                 wp_send_json_error(array('errors'=>$errors));

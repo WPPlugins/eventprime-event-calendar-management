@@ -46,7 +46,7 @@
                     <div class="em_event_list">
                         <?php 
                             foreach ($upcoming_events as $event):
-                                $event_url= add_query_arg("event",$event->id,get_permalink(em_global_settings("events_page")));
+                                $event_url= (absint($event->custom_link_enabled) == 1) ? $event->custom_link : add_query_arg('event', $event->id, get_page_link($global_settings->events_page));
                         ?>
                                 <div class="kf-upcoming-event-row em_block dbfl <?php echo empty($event->enable_booking) ? 'em_event_disabled' : ''; ?>">
                                     <div class="kf-upcoming-event-thumb em-col-2 difl">
@@ -96,7 +96,7 @@
                                     </div>
                                   
                                     <div class="kf-upcoming-event-booking em-col-5 em-col-pad20 difl">
-                                        <?php if($event_service->is_bookable($event)): $current_ts= current_time('timestamp');?>
+                                        <?php if($event_service->is_bookable($event) && absint($event->custom_link_enabled) != 1): $current_ts= current_time('timestamp');?>
                                             <?php if($event->status=='expired'):?>
                                                    <div class="em_header_button kf-button"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></div>
                                             <?php elseif($current_ts>$event->last_booking_date): ?>
@@ -110,8 +110,8 @@
                                                             <i class="fa fa-ticket" aria-hidden="true"></i>
                                                             <?php
                                                                 _e('Book Now','eventprime-event-calendar-management');
-                                                                if ($event_model->ticket_price > 0)
-                                                                    echo " - " . $currency_symbol.$event_model->ticket_price;
+                                                                if ($event->ticket_price > 0)
+                                                                    echo " - " . $currency_symbol.$event->ticket_price;
                                                             ?>
                                                         </button>
                                                         <input type="hidden" name="event_id" value="<?php echo $event->id; ?>" />
@@ -121,7 +121,7 @@
                                                     <a class="em_header_button kf-button em_color" target="_blank" href="<?php echo add_query_arg('event_id',$event->id,get_permalink($global_settings->profile_page)); ?>"><?php _e('Register for Booking','eventprime-event-calendar-management'); ?></a>
                                                 <?php endif; ?>
                                             <?php endif; ?>
-                                        <?php else: ?>
+                                        <?php elseif(absint($event->custom_link_enabled) != 1): ?>
                                             <div class="em_event_attr_box em_eventpage_register difl">
                                                 <button class="em_header_button kf-button em_color"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></button>
                                             </div>

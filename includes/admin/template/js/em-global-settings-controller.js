@@ -10,6 +10,7 @@ eventMagicApp.controller('globalSettingsCtrl', function ($scope, $http,EMRequest
     $scope.showPageIntegration= false;
     $scope.showPayments= false;
     $scope.showNotification= false;
+    $scope.showCustomCSS= false;
     $scope.showOptions= true;
     $scope.configure_paypal=false;
    
@@ -112,6 +113,7 @@ eventMagicApp.controller('globalSettingsCtrl', function ($scope, $http,EMRequest
         $scope.showExternalIntegration= false;
         $scope.showPageIntegration= false;
         $scope.showPageGSettings= false;
+        $scope.showCustomCSS= false;
         
         // ng-hide thickboxes
         $scope.configure_paypal = false;

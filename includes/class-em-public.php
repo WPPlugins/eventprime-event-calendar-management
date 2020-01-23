@@ -8,6 +8,7 @@ class EventM_Public {
     private static $instance = null;
     private function __construct() {
         add_action('wp_enqueue_scripts', array($this, 'enqueues'));
+        add_action('wp_head', array($this, 'custom_styles'), 100);
     }
     
     public static function get_instance()
@@ -47,6 +48,13 @@ class EventM_Public {
         wp_register_script("fontawesome", plugin_dir_url(__DIR__) . 'includes/js/font_awesome.js',array('jquery'));
          
         wp_localize_script('em-public', 'em_js_vars', em_global_js_strings());
+    }
+    
+    function custom_styles() {
+        $custom_css = em_global_settings('custom_css');
+        if($custom_css != false) {
+            echo '<style type="text/css">' . $custom_css . '</style>';
+        }
     }
 
 }

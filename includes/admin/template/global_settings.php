@@ -13,7 +13,7 @@
                 </li>
             </ul>  
         </div>
-        <div class="kf-global-settings dbfl" ng-hide="showNotification || showPayments || showExternalIntegration || showPageIntegration || showPageGSettings">
+        <div class="kf-global-settings dbfl" ng-hide="showNotification || showPayments || showExternalIntegration || showPageIntegration || showPageGSettings || showCustomCSS">
             <div class="kf-settings-icon-area dbfl">
                 <a href="javascript:void(0)" ng-click="showNotification = true">
                     <div class="em-settings-box">
@@ -65,6 +65,17 @@
                         </div>
                         <div class="em-settings-subtitle"><?php _e('Regular Settings', 'eventprime-event-calendar-management'); ?></div>
                         <span><?php _e('Regular Settings', 'eventprime-event-calendar-management'); ?></span>
+                    </div>
+                </a>
+                
+                <a href="javascript:void(0)" ng-click="showCustomCSS = true">
+                    <div class="em-settings-box">
+                        <img class="em-settings-icon"  ng-src="<?php echo EM_BASE_URL; ?>/includes/admin/template/images/ep-custom-css-icon.png">
+                        <div class="em-settings-description">
+
+                        </div>
+                        <div class="em-settings-subtitle"><?php _e('Custom CSS', 'eventprime-event-calendar-management'); ?></div>
+                        <span><?php _e('Add custom CSS code', 'eventprime-event-calendar-management'); ?></span>
                     </div>
                 </a>
                 <?php do_action('event_magic_gs_settings'); ?>
@@ -554,13 +565,24 @@
                     <div class="emnote GSnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
                         <?php _e('Select your payment gateway.', 'eventprime-event-seating'); ?>
                     </div>
-                </div>   
-
+                </div>
+            </div>
+            
+            <div ng-show="showCustomCSS">
+                <div class="emrow">
+                    <div class="emfield emeditor"><?php _e('Custom CSS', 'eventprime-event-seating'); ?></div>
+                    <div class="eminput emeditor">
+                        <textarea id="custom_css" name="custom_css" ng-model="data.options.custom_css"></textarea>
+                    </div>                        
+                    <div class="emnote emeditor"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Add your very own custom CSS code here to change the appearance of EventPrime frontend according to your preference.', 'eventprime-event-seating'); ?>
+                    </div>
+                </div>
             </div>
             
             <?php do_action('event_magic_gs_popup'); ?>
 
-            <div class="dbfl kf-buttonarea" ng-show="showNotification || showExternalIntegration || showPageIntegration || showPageGSettings">
+            <div class="dbfl kf-buttonarea" ng-show="showNotification || showExternalIntegration || showPageIntegration || showPageGSettings || showCustomCSS">
                 <div class="em_cancel"><a class="kf-cancel" href="javascript:void(0)" ng-click="showSettingOptions()"><?php _e('Go to Settings Area', 'eventprime-event-calendar-management'); ?></a></div>
                 <button type="submit" class="btn btn-primary" ng-disabled="postForm.$invalid"><?php _e('Save', 'eventprime-event-calendar-management'); ?></button>
             </div>

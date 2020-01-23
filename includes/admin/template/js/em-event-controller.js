@@ -266,8 +266,10 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
     {
         var minDate= new Date();
         var maxDate;
-        $('#event_start_date').datetimepicker({controlType: 'select',oneLine: true,changeYear: true,minDate: new Date()});
-        $("#event_end_date").datetimepicker({controlType: 'select',changeYear: true,oneLine: true,timeFormat: 'HH:mm',minDate: new Date()});
+        //$('#event_start_date').datetimepicker({controlType: 'select',oneLine: true,changeYear: true,minDate: new Date()});
+        //$("#event_end_date").datetimepicker({controlType: 'select',changeYear: true,oneLine: true,timeFormat: 'HH:mm',minDate: new Date()});
+        $('#event_start_date').datetimepicker({controlType: 'select',oneLine: true,changeYear: true});
+        $("#event_end_date").datetimepicker({controlType: 'select',changeYear: true,oneLine: true,timeFormat: 'HH:mm'});
         $("#event_start_booking_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
         $("#event_last_booking_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
     }
@@ -581,6 +583,7 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                             
                 },
                 defaultView: default_view,
+                nextDayThreshold: '00:00:00',
                 events: $scope.data.events,
                 eventClick: function (calEvent, jsEvent, view){
                                 if(eventDashLinkClicked)

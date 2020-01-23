@@ -906,10 +906,20 @@ td.row_selection_bar {background-color: beige;}
     padding: 20px;
     background-color: #FFF;
     margin-top: 25px;
+    width: 98%;
+    margin: 1%;
 }
 
 .kikfyre .em-booking-row {
     padding: 10px;
+}
+
+.kikfyre .em-booking-detail-wrap .em-booking-row {   
+    display: block;
+    float: left;
+    width: 100%;
+    padding: 15px;
+    border-bottom: 1px dotted #e1e1e1;
 }
 
 .kikfyre .em-booking-row .em-booking-label {
@@ -917,11 +927,60 @@ td.row_selection_bar {background-color: beige;}
     font-weight: bold;
     min-width: 20%;
     vertical-align: top;
+    line-height: 24px;
+    padding: 5px 0px
 }
 
-.kikfyre .em-booking-row .em-booking-detail { display: inline-block; vertical-align: top;}
+.kikfyre .em-booking-row .em-booking-detail { 
+    display: inline-block;
+    vertical-align: top;
+    color: #647a88;
+    background-color: #e6ecf1;
+    padding: 4px 8px;
+    border-radius: 2px;
+}
+
+.kikfyre .em-booking-row .em-booking-detail.ep-booking-bg-light {   
+    background-color: transparent;
+}
+
+.kikfyre .em-booking-detail-wrap .em-booking-row select#offline_status {    
+    box-shadow: 0 0 0 1px #007cba;
+}
+
+.kikfyre .em-booking-row .em-booking-detail ul li {}
+
 .kikfyre .em-booking-row .em-booking-detail ul { margin: 0px;}
 .kikfyre .em_booking_buttons, .kikfyre .em-sticky-note-wrap {padding: 20px; background-color: #fafafa;}
+.kikfyre .em-sticky-note-wrap {   
+    width: 98%;
+    margin: 0% 1% 0px 1%;
+}
+
+.kikfyre .ep-booking-footer {    
+    background-color: #fff;
+    border: 0px;
+    width: 98%;
+    margin: 1% 1% 0px 1%;
+    padding: 25px;
+}
+
+.kikfyre .em-sticky-note .em-booking-textarea textarea {   
+    width: 80%;
+    height: 100px;
+    background-color: #fff;
+    border: 1px solid #8d96a0;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.kikfyre .em-sticky-note-wrap .emheader {   
+    float: left;
+    width: 100%;
+    padding: 10px 10px 0px 10px;
+    margin: 0px 10px 0px 10px;
+    font-size: 14px;
+}
 .kikfyre .em_booking_buttons > a { margin-left: 10px; }
 .kikfyre .em-booking-textarea textarea {width: 500px; height: 100px;}
 .kikfyre .em-notes-row li {
@@ -3021,3 +3080,10 @@ div.joyride-tip-guide {
 .kikfyre table.kf-table.ep-attendees-table th:nth-child(5) {width: 25%; }
 .kikfyre table.kf-table.ep-attendees-table th:nth-child(6) {width: 10%; }
 .kikfyre table.kf-table.ep-attendees-table th:nth-child(7) {width: 10%; }
+
+/*--- Custom CSS option for Global Setting -----*/
+
+.kikfyre .eminput textarea#custom_css { 
+    width: 100%;
+    height: 200px;
+}

@@ -40,8 +40,9 @@ if (!class_exists('EventM_calendar')) {
             if (!empty($events)) {
                 for ($i = 0; $i < min(5, count($events)); $i++) {
                     $event= $events[$i];
+                    $event_url = (absint($event->custom_link_enabled) == 1) ? $event->custom_link : add_query_arg('event', $event->id, get_permalink($events_page_id));
                     ?>
-                                <div class="em_upcoming_event"><a href="<?php echo get_permalink($event->id); ?>">
+                                <div class="em_upcoming_event"><a href="<?php echo $event_url; ?>">
                                 <?php echo $events[$i]->name; ?></a>
                                     <?php if ($today > $event->start_date && $today <$event->end_date): ?>
                                         <span class="kf-live"><?php _e('Live', 'eventprime-event-calendar-management'); ?></span>

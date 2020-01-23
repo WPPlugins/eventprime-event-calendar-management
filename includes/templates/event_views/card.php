@@ -9,18 +9,18 @@
     <?php if (!empty($posts)) : ?>
         <div class="em_cards">
             <!-- the loop -->
-            <?php foreach ($posts as $post) :  $event= $service->load_model_from_db($post->ID);  ?>
+            <?php foreach ($posts as $post) :  $event= $service->load_model_from_db($post->ID); $event->url= (absint($event->custom_link_enabled) == 1) ? $event->custom_link : add_query_arg('event', $event->id, get_page_link($global_settings->events_page)); ?>
                 <div class="em_card difl <?php if (em_is_event_expired($event->id)) echo 'emcard-expired'; ?> <?php echo empty($event->enable_booking) ? 'em_event_disabled' : ''; ?>">
                     <div class="em_event_cover dbfl">
                         <?php if (!empty($event->cover_image_id)): ?>                            
-                            <a href="<?php echo add_query_arg("event",$event->id, get_permalink($global_settings->events_page)); ?>"><?php echo get_the_post_thumbnail($event->id,'large'); ?></a>
+                            <a href="<?php echo $event->url; ?>"><?php echo get_the_post_thumbnail($event->id,'large'); ?></a>
                         <?php else: ?>
-                            <a href="<?php echo add_query_arg("event",$event->id, get_permalink($global_settings->events_page)); ?>"><img src="<?php echo esc_url(EM_BASE_FRONT_IMG_URL.'dummy_image.png'); ?>" alt="<?php _e('Dummy Image','eventprime-event-calendar-management'); ?>" ></a>
+                            <a href="<?php echo $event->url; ?>"><img src="<?php echo esc_url(EM_BASE_FRONT_IMG_URL.'dummy_image.png'); ?>" alt="<?php _e('Dummy Image','eventprime-event-calendar-management'); ?>" ></a>
                         <?php endif; ?>
                     </div>
                     
                     <div class="dbfl em-card-description">
-                        <div class="em_event_title em_block dbfl em_wrap"  title="<?php  echo $event->name; ?>"><a href="<?php echo add_query_arg("event",$event->id, get_permalink($global_settings->events_page)); ?>"><?php echo $event->name; ?></a></div>
+                        <div class="em_event_title em_block dbfl em_wrap"  title="<?php  echo $event->name; ?>"><a href="<?php echo $event->url; ?>"><?php echo $event->name; ?></a></div>
                         <?php   $start_date = null; $end_date = null; $start_time = null; $end_time = null; $day = null;
                                 if (em_compare_event_dates($event->id)){
                                     $day = date(get_option('date_format'),$event->start_date);
@@ -89,12 +89,12 @@
                     </div>
                     <div class="em-cards-footer dbfl">
                         <div class="em_event_price  difl">
-                            <?php echo !empty($event->ticket_price) ? $currency_symbol.$event->ticket_price : __('Free','eventprime-event-calendar-management');?>
+                            <?php echo !empty($event->ticket_price) ? $currency_symbol.$event->ticket_price : ''; ?>
                         </div>
                         
                         <div class="kf-tickets-button difr">
                             <div class="em_event_attr_box em_eventpage_register difl">
-                                <?php if($event_service->is_bookable($event)): $current_ts= current_time('timestamp');?>
+                                <?php if($event_service->is_bookable($event) && absint($event->custom_link_enabled) != 1): $current_ts= current_time('timestamp');?>
                                     <?php if($event->status=='expired'):?>
                                            <div class="em_header_button em_event_expired kf-tickets"><?php _e("Bookings Expired",'eventprime-event-calendar-management'); ?></div>
                                     <?php elseif($current_ts>$event->last_booking_date): ?>
@@ -112,7 +112,7 @@
                                             <a class="em_header_button kf-tickets" target="_blank" href="<?php echo add_query_arg('event_id',$event->id,get_permalink($global_settings->profile_page)); ?>"><?php _e('Register for Booking','eventprime-event-calendar-management'); ?></a>
                                         <?php endif; ?>  
                                     <?php endif; ?>
-                                <?php else: ?>
+                                <?php elseif($event->status == 'publish'): ?>
                                     <div class="em_event_attr_box em_eventpage_register difl">
                                         <div class="em_header_button em_not_bookable kf-tickets"><?php _e("Bookings Closed",'eventprime-event-calendar-management'); ?></div>
                                     </div>

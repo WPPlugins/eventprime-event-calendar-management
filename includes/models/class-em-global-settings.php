@@ -35,4 +35,5 @@ class EventM_Global_Settings_Model extends EventM_Array_Model
     public $default_cal_view= 'month';
     public $disable_filter_options;
     public $hide_old_bookings;
+    public $custom_css='';
 }

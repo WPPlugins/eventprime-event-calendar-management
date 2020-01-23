@@ -35,7 +35,7 @@ class EventM_Venue_Service {
             $venue->map_configured = true;
         } else {
             $venue->map_configured = false;
-            $venue->map_notice = __("Location field is not active as Google Map API not configured. You can confiure it from Global Settings", 'eventprime-event-calendar-management');
+            $venue->map_notice = __("Location Map field is not active as Google Map API is not configured. You can confiure it from the Global Settings.", 'eventprime-event-calendar-management');
         }
         $venue->addresses= array();
         $venue->types = $this->seating_options();

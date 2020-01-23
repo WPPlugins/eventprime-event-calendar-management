@@ -42,6 +42,8 @@ class EventM_Event_Model extends EventM_Array_Model
     public $enable_booking = 0;
     public $en_ticket = 0;
     public $all_day=0;
+    public $custom_link_enabled=0;
+    public $custom_link="";
     
     public function __construct(){
         $dynamic_properties = apply_filters('ep_event_model_fields',array());

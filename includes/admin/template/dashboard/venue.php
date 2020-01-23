@@ -1,8 +1,8 @@
 <?php   
-        $gmap_api_key= em_global_settings('gmap_api_key');
-        if(!empty($gmap_api_key)){
-            wp_enqueue_script ('google_map_key', 'https://maps.googleapis.com/maps/api/js?key='.$gmap_api_key.'&libraries=places');
-        }
+    $gmap_api_key= em_global_settings('gmap_api_key');
+    if(!empty($gmap_api_key)){
+        wp_enqueue_script('google_map_key', 'https://maps.googleapis.com/maps/api/js?key='.$gmap_api_key.'&libraries=places');
+    }
 ?>
 <div class="kikfyre kf-container"  ng-controller="eventCtrl" ng-app="eventMagicApp" ng-cloak ng-init="initialize('event_venue')">
     <div class="kf_progress_screen" ng-show="requestInProgress"></div>
@@ -19,8 +19,6 @@
         </div>
         <!-- FORM -->
         <form  name="postForm" ng-submit="savePost(postForm.$valid)" novalidate>
-
-            
             <div class="emrow">
                 <div class="emfield"><?php _e('Event Site','eventprime-event-calendar-management'); ?></div>
                 <div class="eminput">
@@ -43,33 +41,35 @@
                     <?php _e('Name of the Venue where Event will be hosted.','eventprime-event-calendar-management'); ?>
                 </div>
                 
-                <?php if(!empty($gmap_api_key)) : ?>
-                    <div class="emrow kf-bg-light">
-                        <div class="emfield emeditor"><?php _e('Address','eventprime-event-calendar-management'); ?></div>
-                        <div class="eminput emeditor">
-                            <input id="em-pac-input" ng-required="data.post.venue=='new_venue'" name="new_venue_address" ng-model="data.post.new_venue_address" class="em-map-controls" type="text" >
-                            <div id="map"></div>
-                            <div id="type-selector" class="em-map-controls" style="display:none">
-                                <input type="radio" name="type" id="changetype-all" checked="checked">
-                                <label for="changetype-all"><?php _e('All','eventprime-event-calendar-management'); ?></label>
+                <div class="emrow kf-bg-light">
+                    <div class="emfield emeditor"><?php _e('Address','eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput emeditor">
+                        <input id="em-pac-input" ng-required="data.post.venue=='new_venue'" name="new_venue_address" ng-model="data.post.new_venue_address" class="em-map-controls" type="text">
+                        <?php if(!empty($gmap_api_key)) : ?>
+                        <div id="map"></div>
+                        <div id="type-selector" class="em-map-controls" style="display:none">
+                            <input type="radio" name="type" id="changetype-all" checked="checked">
+                            <label for="changetype-all"><?php _e('All','eventprime-event-calendar-management'); ?></label>
 
-                                <input type="radio" name="type" id="changetype-establishment">
-                                <label for="changetype-establishment"><?php _e('Established','eventprime-event-calendar-management'); ?></label>
+                            <input type="radio" name="type" id="changetype-establishment">
+                            <label for="changetype-establishment"><?php _e('Established','eventprime-event-calendar-management'); ?></label>
 
-                                <input type="radio" name="type" id="changetype-address">
-                                <label for="changetype-address"><?php _e('Addresses','eventprime-event-calendar-management'); ?></label>
+                            <input type="radio" name="type" id="changetype-address">
+                            <label for="changetype-address"><?php _e('Addresses','eventprime-event-calendar-management'); ?></label>
 
-                                <input type="radio" name="type" id="changetype-geocode">
-                                <label for="changetype-geocode"><?php _e('Geocodes','eventprime-event-calendar-management'); ?></label>
-                            </div>
+                            <input type="radio" name="type" id="changetype-geocode">
+                            <label for="changetype-geocode"><?php _e('Geocodes','eventprime-event-calendar-management'); ?></label>
                         </div>
-                        <div class="emnote ep-map-note"><i class="fa fa-info-circle" aria-hidden="true"></i>
-
-                        </div>
-                        <input type="hidden" name="new_venue_lat" ng-model="data.post.new_venue_lat" id="em_venue_lat"/>
-                        <input type="hidden" name="new_venue_lng" ng-model="data.post.new_venue_lng" id="em_venue_lng"/>
+                        <?php endif; ?>
                     </div>
-                <?php endif; ?>
+                    <?php if(!empty($gmap_api_key)) : ?>
+                    <div class="emnote ep-map-note"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Mark map location for the Event Site. This will be displayed on Event page.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                    <input type="hidden" name="new_venue_lat" ng-model="data.post.new_venue_lat" id="em_venue_lat"/>
+                    <input type="hidden" name="new_venue_lng" ng-model="data.post.new_venue_lng" id="em_venue_lng"/>
+                    <?php endif; ?>
+                </div>
                 
             </div>
             

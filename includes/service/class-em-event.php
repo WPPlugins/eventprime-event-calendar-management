@@ -47,7 +47,7 @@ class EventM_Service {
         $response->rm_forms = $this->get_rm_forms();
         
         $response = apply_filters('eventprime_load_post_response', $response);
-        
+                
         return $response;
     }
 
@@ -343,6 +343,8 @@ class EventM_Service {
         $event->audience_notice= wp_kses_post(stripslashes(event_m_get_param('audience_notice')));
         $event->status= event_m_get_param('status');
         $event->ticket_price= (float) event_m_get_param('ticket_price');
+        $event->custom_link_enabled= absint(event_m_get_param('custom_link_enabled'));
+        $event->custom_link= event_m_get_param('custom_link');
         $event_id = $this->dao->save($event);
         return $event_id;
     }
@@ -803,15 +805,16 @@ class EventM_Service {
 
         $events = $this->dao->get_events($args);
         foreach ($events as $event){
-            $image_id = get_post_thumbnail_id($event->ID);
+            $event = $this->load_model_from_db($event->ID);
+            $image_id = get_post_thumbnail_id($event->id);
             if (!empty($image_id)) {
                 $data->image_ids[] = $image_id;
             } else {
                 $data->image_ids[] = '';
             }
-            $data->links[] = get_permalink($global_settings->events_page).'?event='.$event->ID;
+            $data->links[] = (absint($event->custom_link_enabled) == 1) ? $event->custom_link : add_query_arg('event', $event->id, get_page_link($global_settings->events_page));
 
-            $data->ids[] = $event->ID;
+            $data->ids[] = $event->id;
         }     
         return $data;
     }
@@ -1105,6 +1108,7 @@ class EventM_Service {
         $model->seating_capacity= absint($model->seating_capacity);
         $model->ticket_price= (float) $model->ticket_price;
         $model->all_day= absint($model->all_day);
+        $model->custom_link_enabled= absint($model->custom_link_enabled);
         // Checking for Seating extension for ticket prices
         $em= event_magic_instance(); 
         if(!in_array('seating',$em->extensions) || empty($model->en_ticket)){
@@ -1247,9 +1251,9 @@ class EventM_Service {
                     $event_arr['performers'] .= '</ul>';
                 }
             }
-            
+            $event_arr['url']= (absint($event->custom_link_enabled) == 1) ? $event->custom_link : add_query_arg('event', $post->ID, get_page_link($global_settings->events_page));
             $popup_html = '<div class="em_event_detail_popup" style="display:none">
-                            <a href="'.add_query_arg('event', $event->id, get_page_link($global_settings->events_page)).'">
+                            <a href="'.$event_arr['url'].'">
                             <div class="ep_event_detail_popup_head em_bg dbfl">
                                 <div class="ep_event_title difl">'.$event_arr['title'].'</div>
                                 <div class="ep_event_price difr">'.$event_arr['ticket_price'].'</div>
@@ -1265,7 +1269,7 @@ class EventM_Service {
                 $popup_html .= '<div class="ep-event-performers ep-event-detail-row dbfl"><span class="ep-event-performers-title">'.__('Performers','eventprime-event-calendar-management').'</span><div class="ep_event_performers">'.$event_arr['performers'].'</div></div>';
             }
             
-            if(!empty($event_arr['booking_status'])){
+            if(!empty($event_arr['booking_status']) && absint($event->custom_link_enabled) != 1){
                 $popup_html .= '<div class="event_booking_details ep-event-detail-row">'.
                                     __("Booking Status", 'eventprime-event-calendar-management').
                                 '<div class="status">'.$event_arr['booking_status']['stats'].'</div>
@@ -1277,14 +1281,13 @@ class EventM_Service {
             }
                                  
             
-            if(!empty($event->enable_booking)){
+            if(!empty($event->enable_booking) && absint($event->custom_link_enabled) != 1){
                 $popup_html .= '<div class="ep-book-now dbfl">'.$event_arr['link'].'</div>';
             }
             
             $popup_html .= '</div></div>';
             
             $event_arr['popup_html']=  $popup_html;
-            $event_arr['url']= add_query_arg('event', $post->ID, get_page_link($global_settings->events_page));
             array_push($events, $event_arr);
         }
         return $events;

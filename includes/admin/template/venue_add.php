@@ -68,11 +68,11 @@
                 </div>
             </div>
 
-            <div class="emrow kf-bg-light" ng-show="data.term.map_configured">
+            <div class="emrow kf-bg-light">
                 <div class="emfield emeditor"><?php _e('Address', 'eventprime-event-calendar-management'); ?></div>
                 <div class="eminput emeditor">
                     <input id="em-pac-input" name="address" ng-model="data.term.address" class="em-map-controls" type="text" >
-                    <div id="map"></div>
+                    <div id="map" ng-show="data.term.map_configured"></div>
                     <div id="type-selector" class="em-map-controls" style="display:none">
                         <input type="radio" name="type" id="changetype-all" checked="checked">
                         <label for="changetype-all"><?php _e('All', 'eventprime-event-calendar-management'); ?></label>
@@ -87,11 +87,11 @@
                         <label for="changetype-geocode"><?php _e('Geocodes', 'eventprime-event-calendar-management'); ?></label>
                     </div>
                 </div>
-                <div class="emnote emeditor"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                <div class="emnote emeditor" ng-show="data.term.map_configured"><i class="fa fa-info-circle" aria-hidden="true"></i>
                     <?php _e('Mark map location for the Event Site. This will be displayed on Event page.', 'eventprime-event-calendar-management'); ?>
                 </div>
                 
-                <div class="emrow">
+                <div class="emrow" ng-show="data.term.map_configured">
                     <div class="emfield"><?php _e('Latitude', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
                         <input  type="text" name="lat"  ng-model="data.term.lat" id="em_venue_lat">
@@ -101,7 +101,7 @@
                     </div>
                 </div>
                 
-                <div class="emrow">
+                <div class="emrow" ng-show="data.term.map_configured">
                     <div class="emfield"><?php _e('Longitude', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
                         <input  type="text" name="lng"  ng-model="data.term.lng" id="em_venue_long">
