@@ -7,7 +7,7 @@
         <div class="epnotice" ng-show="data.post.parent > 0"><?php _e('This is a recurring event. Any custom changes you make to this event will be overridden if you make changes to the main event later.', 'eventprime-event-calendar-management'); ?></div>
         <div class="form_errors">
             <ul>
-                <li class="emfield_error" ng-repeat="error in  formErrors">
+                <li class="emfield_error" ng-repeat="error in formErrors">
                     <span>{{error}}</span>
                 </li>
             </ul>  
@@ -168,7 +168,7 @@
             <div class="emrow" ng-show="data.post.custom_link_enabled">
                 <div class="emfield"><?php _e('Custom Link','eventprime-event-calendar-management'); ?></div>
                 <div class="eminput">
-                    <input required type="text" name="custom_link"  ng-model="data.post.custom_link">
+                    <input type="text" name="custom_link" ng-model="data.post.custom_link">
                 </div>
                 <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
                     <?php _e('Add custom link for this event here. Attendees will be directed to this link when clicking the event from the frontend.','eventprime-event-calendar-management'); ?>
