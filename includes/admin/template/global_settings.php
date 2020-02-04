@@ -448,6 +448,21 @@
                 </div> 
             </div>
             
+            <div ng-show="showPageGSettings">
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Time Format', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <select name="time_format" ng-model="data.options.time_format" ng-options="key as value for (key, value) in data.options.time_formats">
+                        </select>
+                    </div>                   
+                    <div class="emfield_error">
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Select the time format in which the event time will display on the event calendar. Note: This will only affect the time format of events on the calendar. Please also change date and time formats from WordPress General Settings to fully change time formats according to your preference.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div> 
+            </div>
+            
             <div ng-show="showPayments">
                 <div class="emrow kf_pricefield_checkbox">
                     <div class="emfield"> <?php _e('Payment Processor', 'eventprime-event-seating'); ?></div>

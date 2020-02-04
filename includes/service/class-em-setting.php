@@ -25,11 +25,12 @@ class EventM_Setting_Service {
      */
     public function load_edit_page()
     {
-        $options=  $this->load_model_from_db();
+        $options= $this->load_model_from_db();
         $options= apply_filters('em_load_gs_ext_options',$options);
         $options->pages= $this->load_global_pages();
         $options->base_path= EM_BASE_URL.'includes/admin/template/';
         $options->currencies= em_array_to_options(EventM_Constants::$currencies);
+        $options->time_formats= $this->load_time_formats();
         return $options;
     }
 
@@ -56,6 +57,15 @@ class EventM_Setting_Service {
             }
        }
        return $list; 
+    }
+    
+    public function load_time_formats() {
+        $list = array(
+            'h:mmt' => __('12-hour','eventprime-event-calendar-management'),
+            'HH:mm' => __('24-hour','eventprime-event-calendar-management')
+        );
+        
+        return $list;
     }
     
     public function load_model_from_db()

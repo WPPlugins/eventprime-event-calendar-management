@@ -330,7 +330,10 @@ function em_set_dominent_color()
 function em_update_calendar_time_display() {
     $ = jQuery;
     $('span.fc-time').each(function(index) {
-        $(this).text($(this).text() + "m");
+        var str = $(this).text();
+        if(str.charAt(str.length-1) == 'a' || str.charAt(str.length-1) == 'p') {
+            $(this).text(str + 'm');
+        }
     });
 }
 //CSS Manipulation

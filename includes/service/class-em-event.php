@@ -1163,6 +1163,9 @@ class EventM_Service {
         $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
         $global_settings= $setting_service->load_model_from_db();
         $currency_symbol = "";
+        $date_format = get_option('date_format');
+        $time_format = get_option('time_format');
+        $date_time_format = $date_format . ' ' . $time_format;
         if ($global_settings->currency) {
             $all_currency_symbols = EventM_Constants::get_currency_symbol();
             $currency_symbol = $all_currency_symbols[$global_settings->currency];
@@ -1184,13 +1187,15 @@ class EventM_Service {
             $start_date = em_showDateTime($event->start_date,true,"m/d/Y");
             $end_date = em_showDateTime($event->end_date,true,"m/d/Y");
             if (em_compare_event_dates($post->ID)) {
-                $day = date('D, M d, Y',$event->start_date);
-                $start_time = date('g:i a',$event->start_date);
-                $end_time = date('g:i a',$event->end_date);
+                //$day = date('D, M d, Y',$event->start_date);
+                $day = date($date_format,$event->start_date);
+                $start_time = date($time_format,$event->start_date);
+                $end_time = date($time_format,$event->end_date);
+                
                 $time_str .= $day . ' ' . $start_time . ' to ' . $end_time;
             } 
             else {
-                $time_str .= date('D, M d, Y, ga',$event->start_date) . ' - ' . date('D, M d, Y, ga',$event->end_date);
+                $time_str .= date($date_time_format,$event->start_date) . ' - ' . date($date_time_format,$event->end_date);
             }
             $link_href = add_query_arg("event", $event->id, get_permalink($global_settings->events_page));
             $event_arr = array('title' => $event->name, 'start' => $start_date, 'end' => $end_date, 'id' => $post->ID,
@@ -1344,17 +1349,24 @@ class EventM_Service {
     }
     
     public function admin_event_hover_popup($event){
+        $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
+        $global_settings= $setting_service->load_model_from_db();
+        $date_format = get_option('date_format');
+        $time_format = get_option('time_format');
+        $date_time_format = $date_format . ' ' . $time_format;
         $price= (abs(floatval($event->ticket_price))<=0) ? __('Free', 'eventprime-event-calendar-management') : em_currency_symbol().$event->ticket_price;
         $time_str = '';
-        if (em_compare_event_dates($event->id)){
-            $day = date('D, M d, Y',$event->start_date);
-            $start_time = date('g:i a',$event->start_date);
-            $end_time = date('g:i a',$event->end_date);
+        if (em_compare_event_dates($event->id)) {
+            //$day = date('D, M d, Y',$event->start_date);
+            $day = date($date_format,$event->start_date);
+            $start_time = date($time_format,$event->start_date);
+            $end_time = date($time_format,$event->end_date);
+
             $time_str .= $day . ' ' . $start_time . ' to ' . $end_time;
         } 
         else
         {
-            $time_str .= date('D, M d, Y, ga',$event->start_date) . ' - ' . date('D, M d, Y, ga',$event->end_date);
+            $time_str .= date($date_time_format,$event->start_date) . ' - ' . date($date_time_format,$event->end_date);
         }
         $venue_address = em_get_term_meta($event->venue,'address',true);
         $address= !empty($venue_address) ? $venue_address : '';

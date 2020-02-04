@@ -17,6 +17,8 @@ jQuery(document).ready(function () {
         },
         defaultView: default_view,
         nextDayThreshold: '00:00:00',
+        timeFormat: em_calendar_data.settings.time_format,
+        firstDay: em_calendar_data.week_start,
         events: em_calendar_data.events,
         eventClick: function (calEvent, jsEvent, view) {
             //document.location.href= calEvent.link_href;

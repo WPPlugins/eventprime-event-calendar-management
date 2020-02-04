@@ -68,7 +68,10 @@ class EventM_Event {
     }
     
     protected function events() {
+        $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
+        $gs = $setting_service->load_model_from_db();
         wp_enqueue_script('em-event-controller');
+        wp_localize_script('em-event-controller','em_calendar_data',array('time_format'=>$gs->time_format,'week_start'=>get_option('start_of_week')));
         wp_enqueue_script('em-full-calendar');
         wp_enqueue_style('em-full-calendar-css');
         include_once('template/events.php');

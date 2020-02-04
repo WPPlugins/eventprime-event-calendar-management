@@ -566,8 +566,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                             }
                             // Saving updated event details.
                             $scope.resetCalendarNewEventPopup();
-                            $scope.calendarNewEventPopup.start_date= event.start.format('MM/DD/YYYY H:mm');
-                            $scope.calendarNewEventPopup.end_date= event.end.format('MM/DD/YYYY H:mm');
+                            $scope.calendarNewEventPopup.start_date= event.start.format('MM/DD/YYYY HH:mm');
+                            $scope.calendarNewEventPopup.end_date= event.end.format('MM/DD/YYYY HH:mm');
                             $scope.calendarNewEventPopup.id=event.id;
                             $scope.calendarNewEventPopup.title=event.title;
                             $scope.calendarNewEventPopup.enable_booking=event.enable_booking;
@@ -584,6 +584,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                 },
                 defaultView: default_view,
                 nextDayThreshold: '00:00:00',
+                timeFormat: em_calendar_data.time_format,
+                firstDay: em_calendar_data.week_start,
                 events: $scope.data.events,
                 eventClick: function (calEvent, jsEvent, view){
                                 if(eventDashLinkClicked)
@@ -612,12 +614,12 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
                                 if(calEvent.id>0){ // Fill existing event data in popup
                                     $scope.resetCalendarNewEventPopup();
                                     $scope.calendarDayClicked = true;
-                                    var start_date= moment(calEvent.start,'MM/DD/YYYY h:mm');
-                                    var end_date= moment(calEvent.end,'MM/DD/YYYY h:mm');
+                                    var start_date= moment(calEvent.start,'MM/DD/YYYY HH:mm');
+                                    var end_date= moment(calEvent.end,'MM/DD/YYYY HH:mm');
                                     $("#calendar_start_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
                                     $("#calendar_end_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
-                                    $scope.calendarNewEventPopup.start_date= start_date.format('MM/DD/YYYY h:mm');
-                                    $scope.calendarNewEventPopup.end_date= end_date.format('MM/DD/YYYY h:mm');
+                                    $scope.calendarNewEventPopup.start_date= start_date.format('MM/DD/YYYY HH:mm');
+                                    $scope.calendarNewEventPopup.end_date= end_date.format('MM/DD/YYYY HH:mm');
                                     $scope.calendarNewEventPopup.id=calEvent.id;
                                     $scope.calendarNewEventPopup.all_day=calEvent.all_day;
                                     $scope.calendarNewEventPopup.enable_booking=calEvent.enable_booking;
@@ -1031,8 +1033,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         $scope.resetCalendarNewEventPopup();
         $scope.addNewClicked = true;
         date.set({h:12,m:00});
-        var startDate= date.format('MM/DD/YYYY h:mm');
-        var endDate= date.add('1','day').format('MM/DD/YYYY h:mm');
+        var startDate= date.format('MM/DD/YYYY HH:mm');
+        var endDate= date.add('1','day').format('MM/DD/YYYY HH:mm');
         $("#new_calendar_start_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
         $("#new_calendar_end_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
         $scope.calendarNewEventPopup.start_date= startDate;
@@ -1052,8 +1054,8 @@ eventMagicApp.controller('eventCtrl', function ($scope, $http, MediaUploader, Se
         $scope.resetCalendarNewEventPopup();
         $("#em_edit_event_title").html('');
         $scope.calendarDayClicked = true;
-        var startDate= date.format('MM/DD/YYYY h:mm');
-        var endDate= date.add('1','day').format('MM/DD/YYYY h:mm');
+        var startDate= date.format('MM/DD/YYYY HH:mm');
+        var endDate= date.add('1','day').format('MM/DD/YYYY HH:mm');
         $("#calendar_start_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
         $("#calendar_end_date").datetimepicker({controlType: 'select',oneLine: true,timeFormat: 'HH:mm',changeYear: true});
         $scope.calendarNewEventPopup.start_date= startDate;

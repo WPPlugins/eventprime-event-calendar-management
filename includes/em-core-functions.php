@@ -205,11 +205,17 @@ function is_registration_magic_active() {
 function em_compare_event_dates($event_id) {
     $start_date = em_showDateTime(em_get_post_meta($event_id, 'start_date', true), false);
     $end_date = em_showDateTime(em_get_post_meta($event_id, 'end_date', true), false);
-
-    if (strtotime($start_date) == strtotime($end_date))
-        return true;
-    else
-        return false;
+    if(get_option('time_format') != 'm/d/Y') {
+        if ($start_date == $end_date)
+            return true;
+        else
+            return false;
+    } else {
+        if (strtotime($start_date) == strtotime($end_date))
+            return true;
+        else
+            return false;
+    }
 }
 
 function em_is_event_expired($event_id) {
