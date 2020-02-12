@@ -4164,3 +4164,169 @@ Widgets
         width: 100%;
     }
 }
+
+/*--- Event Submit Form -----*/
+
+#ui-datepicker-div dd[class*="hide"], #ui-datepicker-div dt[class*="hide"] {
+    display: none;
+}
+#ui-datepicker-div {
+    z-index: 99999 !important;
+} 
+#ui-datepicker-div dl {
+    display: block;
+    width: 100%;
+    float: left;
+}
+#ui-datepicker-div dd,
+#ui-datepicker-div dt {
+    display: inline-block;
+    width: 40%;
+}
+
+.ep-event-submit-form .ep_event_form form { 
+    padding: 20px;
+    float: left;
+    width: 100%;
+}
+
+.ep-event-submit-form .ep_event_form form .em_input_row {    margin: 10px 0px 10px 0px;}
+
+.ep-event-submit-form .ep_event_form form .em_input_row input.em_input_field,
+.ep-event-submit-form .ep_event_form form .em_input_row select{
+    width: 100%;
+}
+
+.ep-event-submit-form .ep_event_form form .em_input_row .emfield_error {   
+    color: #ff0000;
+}
+
+.ep-event-submit-form .form_errors ul { 
+    margin: 0px;
+     padding: 0px 20px;
+}
+
+.ep-event-submit-form .form_errors ul li {    
+    list-style: none;
+    color: #a94442;
+    background-color: #f2dede;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+.ep-event-submit-form .ep-success-message {  
+    color: #3c763d;
+    background-color: #dff0d8;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #d6e9c6;
+    border-radius: 4px;
+}
+
+.em_progress_screen.ep-progress-loader {   
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999999;
+    background-image: none;
+}
+
+.em_progress_screen.ep-progress-loader:after {
+    content: "";
+    border: 8px solid #d4d3d3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    animation: ep-loader-spin 2s linear infinite;
+    position: absolute;
+    top: 40%;
+    left: 45%;
+    z-index: 9999;
+    border-top-color: inherit;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-datepicker-header {   
+    background-image: none;
+    background-color: #767676;
+    border: 0px;
+}
+
+
+#ui-datepicker-div.ep-datepicker .ui-datepicker-header select.ui-datepicker-year {
+    color: rgb(173, 172, 172);
+    margin: 4px;
+    width: 43%;
+    height: 20px;
+    border: 0px;
+    font-size: 12px;
+    display: inline-block;
+    padding: 2px 5px;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-default {   
+    background-color: transparent;
+    background-image: none;
+    border: 0px;  
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-default.ui-state-highlight {
+    background-color: #767676;
+    color: #fff;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-default.ui-state-active {
+    border: 1px solid #767676;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-timepicker-div.ui-timepicker-oneLine { 
+    width: 100%; 
+    float: left;
+    margin-top: 22px;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-timepicker-div.ui-timepicker-oneLine .ui_tpicker_time input.ui_tpicker_time_input {width: 100%;}
+
+#ui-datepicker-div.ep-datepicker .ui-timepicker-div.ui-timepicker-oneLine dt {   
+    font-size: 15px;
+    font-weight: normal;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-timepicker-div.ui-timepicker-oneLine dd select {   
+    background-image: none;
+    height: 30px;
+    margin: 5px 0px;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-datepicker-buttonpane button {    
+    background-image: none;
+    font-weight: normal;
+    font-size: 14px;
+    background-color: #767676;
+    color: #ffffff;
+}
+
+#ui-datepicker-div.ep-datepicker .ui-datepicker-header .ui-datepicker-title .ui-datepicker-month {
+    color: #fff;
+}
+
+
+/*--- Login Form---- */
+
+
+.ep-login-form form#loginform {
+    margin-top: 20px;
+}
+
+
+.ep-login-form form#loginform input[type="text"],
+.ep-login-form form#loginform input[type="password"]{
+    width:100%;
+}

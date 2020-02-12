@@ -31,6 +31,10 @@ class EventM_Setting_Service {
         $options->base_path= EM_BASE_URL.'includes/admin/template/';
         $options->currencies= em_array_to_options(EventM_Constants::$currencies);
         $options->time_formats= $this->load_time_formats();
+        $options->status_list= array(
+            "publish" => __('Active','eventprime-event-calendar-management'),
+            "draft" => __('Draft','eventprime-event-calendar-management')
+        );
         return $options;
     }
 
@@ -78,8 +82,25 @@ class EventM_Setting_Service {
         $model->profile_page= absint($model->profile_page);
         $model->venues_page= absint($model->venues_page);
         $model->booking_page= absint($model->booking_page);
+        $model->event_submit_form= absint($model->event_submit_form);
         $model->paypal_processor= absint($model->paypal_processor);
         $model->payment_test_mode= absint($model->payment_test_mode);
+        if(empty($model->event_submitted_email) || is_null($model->event_submitted_email)){
+            ob_start();
+            include(EM_BASE_DIR . 'includes/mail/event_submitted.html');
+            $model->event_submitted_email = ob_get_clean();
+        }
+        if(empty($model->event_approved_email) || is_null($model->event_approved_email)){
+            ob_start();
+            include(EM_BASE_DIR . 'includes/mail/event_approved.html');
+            $model->event_approved_email = ob_get_clean();
+        }
+        if(empty($model->ues_confirm_message)){
+            $model->ues_confirm_message = __('Thank you for submitting your event. We will review and publish it soon.','eventprime-event-calendar-management');
+        }
+        if(empty($model->ues_login_message)){
+            $model->ues_login_message = __('Please login to submit your event.','eventprime-event-calendar-management');
+        }
         return $model;
     }
     
@@ -91,12 +112,16 @@ class EventM_Setting_Service {
         $model->profile_page= absint($model->profile_page);
         $model->venues_page= absint($model->venues_page);
         $model->booking_page= absint($model->booking_page);
+        $model->event_submit_form= absint($model->event_submit_form);
         $model->paypal_processor= empty($model->paypal_processor) ? 0 : 1;
         $model->payment_test_mode= empty($model->payment_test_mode) ? 0 : 1;
         $model->paypal_email=  sanitize_email($model->paypal_email);
         $model->paypal_api_username= sanitize_text_field($model->paypal_api_username);
         $model->paypal_api_password= sanitize_text_field($model->paypal_api_password);
         $model->paypal_api_sig= sanitize_text_field($model->paypal_api_sig);
+        $model->ues_confirm_message= sanitize_text_field($model->ues_confirm_message);
+        $model->ues_login_message= sanitize_text_field($model->ues_login_message);
+        $model->ues_default_status= sanitize_text_field($model->ues_default_status);
         return $model;
     }
     

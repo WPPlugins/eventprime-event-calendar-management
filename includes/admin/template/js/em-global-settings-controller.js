@@ -11,6 +11,7 @@ eventMagicApp.controller('globalSettingsCtrl', function ($scope, $http,EMRequest
     $scope.showPayments= false;
     $scope.showNotification= false;
     $scope.showCustomCSS= false;
+    $scope.showUserEventSubmit= false;
     $scope.showOptions= true;
     $scope.configure_paypal=false;
    
@@ -34,6 +35,9 @@ eventMagicApp.controller('globalSettingsCtrl', function ($scope, $http,EMRequest
             if(!responseBody.success)
                 return;
             $scope.data= responseBody.data;
+            if ($scope.data.options.event_submit_form == 0) {
+                $scope.data.options.event_submit_form = $scope.data.options.pages[0].id;
+            }
         })
       
     };
@@ -103,6 +107,16 @@ eventMagicApp.controller('globalSettingsCtrl', function ($scope, $http,EMRequest
             $scope.data.options.reset_password_mail= tinymce.get('reset_password_mail').getContent();   
         else
             $scope.data.options.reset_password_mail= jQuery('#reset_password_mail').val();
+        
+        if(typeof tinymce !== 'undefined' && tinymce.get('event_submitted_email')!=null)
+            $scope.data.options.event_submitted_email= tinymce.get('event_submitted_email').getContent();   
+        else
+            $scope.data.options.event_submitted_email= jQuery('#event_submitted_email').val();
+        
+        if(typeof tinymce !== 'undefined' && tinymce.get('event_approved_email')!=null)
+            $scope.data.options.event_approved_email= tinymce.get('event_approved_email').getContent();   
+        else
+            $scope.data.options.event_approved_email= jQuery('#event_approved_email').val();
 
     }
     
@@ -114,6 +128,7 @@ eventMagicApp.controller('globalSettingsCtrl', function ($scope, $http,EMRequest
         $scope.showPageIntegration= false;
         $scope.showPageGSettings= false;
         $scope.showCustomCSS= false;
+        $scope.showUserEventSubmit= false;
         
         // ng-hide thickboxes
         $scope.configure_paypal = false;

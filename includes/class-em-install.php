@@ -122,6 +122,23 @@ class EventM_Install {
                 $global_options['event_types'] = $page_id;
             }
         }
+        
+        $sql = "SELECT ID FROM $wpdb->posts WHERE POST_CONTENT like '%[em_event_submit_form]%' AND POST_TYPE IN ('page','post')";
+        $page_id = $wpdb->get_var($sql);
+        if (!empty($page_id)) {
+            $global_options['event_submit_form'] = $page_id;
+        } else {
+            // Creating Events page
+            $args = array("post_content" => "[em_event_submit_form]",
+                "post_title" => "Submit Event",
+                "post_status" => "publish",
+                "post_type" => "page");
+            $page_id = wp_insert_post($args);
+            if (!is_wp_error($page_id)) {
+                $global_options['event_submit_form'] = $page_id;
+            }
+        }
+        
         // Update settings
         update_option(EM_GLOBAL_SETTINGS, $global_options);
     }
@@ -202,6 +219,20 @@ class EventM_Install {
             ob_start();
             include(EM_BASE_DIR . 'includes/mail/refund.html');
             $global_options['booking_refund_email'] = ob_get_clean();
+        }
+        
+        $event_submitted_email = em_global_settings('event_submitted_email');
+        if (empty($event_submitted_email)) {
+            ob_start();
+            include(EM_BASE_DIR . 'includes/mail/event_submitted.html');
+            $global_options['event_submitted_email'] = ob_get_clean();
+        }
+        
+        $event_approved_email = em_global_settings('event_approved_email');
+        if (empty($event_approved_email)) {
+            ob_start();
+            include(EM_BASE_DIR . 'includes/mail/event_approved.html');
+            $global_options['event_approved_email'] = ob_get_clean();
         }
 
         // Update settings

@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, event manager, events manager, event book
 Requires at least: 4.8
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 1.5.7
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,9 @@ Beginner-friendly Events Calendar plugin to create free as well as paid Events. 
 
 == Description ==
 
-EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin. Using EventPrime, you can now create events with a single click. Just click on a date from the Events Calendar 📅 in the WordPress backend and begin creating an event starting from that date. Create free as well as paid Events by enabling Bookings 🎫 from EventPrime's Event Settings. PayPal payment gateway is supported out-of-the-box. The EventPrime event plugin also allows you to create and assign Event Types, Performer(s), and Event Site(s) to your Events.
+EventPrime is an easy to use, beginner-friendly WordPress Events Calendar plugin. Using EventPrime, you can now create events with a single click. Just click on a date from the Events Calendar 📅 in the WordPress backend and begin creating an event starting from that date. Create free as well as paid Events by enabling Bookings 🎫 from EventPrime's Event Settings. PayPal payment gateway is supported out-of-the-box. You can also allow frontend submission of events by your website users.
+
+The EventPrime event plugin also allows you to create and assign Event Types, Performer(s), and Event Site(s) to your Events.
 
 >EventPrime is the newest event plugin built by the RegistrationMagic plugin team and in active development since past 12 months. EventPrime provides WordPress users the same level of control over event management that RegistrationMagic provides over user registrations. We are eager to get as much feedback from you as possible on our new event booking plugin.
 
@@ -154,6 +156,11 @@ We are always happy to hear your particular needs and requirements. Similar to r
 12. Single Event View on Frontend
 
 == Changelog ==
+
+= 1.6.0 =
+* New Feature: Added new shortcode to allow frontend event submissions
+* New Feature: Added new option to change event status from the backend
+* New Feature: Now using the Site Language setting from WordPress General Settings to change display of events calendar according to that locale
 
 = 1.5.7 =
 * New Feature: Option to change time format on event calendar from Global Settings -> Regular Settings
@@ -331,6 +338,11 @@ We are always happy to hear your particular needs and requirements. Similar to r
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+* New Feature: Added new shortcode to allow frontend event submissions
+* New Feature: Added new option to change event status from the backend
+* New Feature: Now using the Site Language setting from WordPress General Settings to change display of events calendar according to that locale
 
 = 1.5.7 =
 * New Feature: Option to change time format on event calendar from Global Settings -> Regular Settings

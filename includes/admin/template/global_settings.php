@@ -13,7 +13,7 @@
                 </li>
             </ul>  
         </div>
-        <div class="kf-global-settings dbfl" ng-hide="showNotification || showPayments || showExternalIntegration || showPageIntegration || showPageGSettings || showCustomCSS">
+        <div class="kf-global-settings dbfl" ng-hide="showNotification || showPayments || showExternalIntegration || showPageIntegration || showPageGSettings || showCustomCSS || showUserEventSubmit">
             <div class="kf-settings-icon-area dbfl">
                 <a href="javascript:void(0)" ng-click="showNotification = true">
                     <div class="em-settings-box">
@@ -78,6 +78,17 @@
                         <span><?php _e('Add custom CSS code', 'eventprime-event-calendar-management'); ?></span>
                     </div>
                 </a>
+                
+                <a href="javascript:void(0)" ng-click="showUserEventSubmit = true">
+                    <div class="em-settings-box">
+                        <img class="em-settings-icon"  ng-src="<?php echo EM_BASE_URL; ?>/includes/admin/template/images/event-submission-icon.png">
+                        <div class="em-settings-description">
+
+                        </div>
+                        <div class="em-settings-subtitle"><?php _e('Frontend Event Submission', 'eventprime-event-calendar-management'); ?></div>
+                        <span><?php _e('Configure settings for frontend event submissions.', 'eventprime-event-calendar-management'); ?></span>
+                    </div>
+                </a>
                 <?php do_action('event_magic_gs_settings'); ?>
             </div>
         </div>    
@@ -86,7 +97,7 @@
                 <div class="emrow">
                     <div class="emfield"><?php _e('Performers Page', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
-                        <select id="em_page" name="performers_page" ng-model="data.options.performers_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
+                        <select name="performers_page" ng-model="data.options.performers_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
                     </div>                        
                     <div class="emfield_error">
                     </div>
@@ -99,7 +110,7 @@
                 <div class="emrow">
                     <div class="emfield"><?php _e('Event Sites', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
-                        <select id="em_page" name="venues_page" ng-model="data.options.venues_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
+                        <select name="venues_page" ng-model="data.options.venues_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
                     </div>                        
 
                     <div class="emfield_error">
@@ -112,7 +123,7 @@
                 <div class="emrow">
                     <div class="emfield"><?php _e('Events Page', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
-                        <select id="em_page"  name="events_page" ng-model="data.options.events_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
+                        <select name="events_page" ng-model="data.options.events_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
                     </div>                        
 
                     <div class="emfield_error">
@@ -126,7 +137,7 @@
                 <div class="emrow">
                     <div class="emfield"> <?php _e('Bookings Page', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
-                        <select id="em_page"  name="booking_page" ng-model="data.options.booking_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
+                        <select name="booking_page" ng-model="data.options.booking_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
                     </div>                        
 
                     <div class="emfield_error">
@@ -140,7 +151,7 @@
                 <div class="emrow">
                     <div class="emfield"><?php _e('Profile Page', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
-                        <select id="em_page"  name="profile_page" ng-model="data.options.profile_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
+                        <select name="profile_page" ng-model="data.options.profile_page"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
                     </div>                        
                     <div class="emfield_error">
                     </div>
@@ -152,8 +163,17 @@
                 <div class="emrow">
                     <div class="emfield"><?php _e('Event Types Page', 'eventprime-event-calendar-management'); ?></div>
                     <div class="eminput">
-                        <select id="em_page"  name="event_types" ng-model="data.options.event_types"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
+                        <select name="event_types" ng-model="data.options.event_types"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
                     </div>                        
+                    <div class="emfield_error">
+                    </div>
+                </div>
+                
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Submit Event Page', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <select name="event_submit_form" ng-model="data.options.event_submit_form"  ng-options="pages.id as pages.name for pages in data.options.pages"></select>
+                    </div>
                     <div class="emfield_error">
                     </div>
                 </div>
@@ -383,6 +403,48 @@
                         <?php _e('Refund Mail is sent to the user when admin accepts cancellation request and issues a refund.', 'eventprime-event-calendar-management'); ?>
                     </div>
                 </div>
+                
+                <div class="emrow">
+                    <div class="emfield emeditor"><?php _e('Event Submitted Email', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput emeditor">
+                        <?php
+                        $content = em_global_settings('event_submitted_email');
+                        if(empty($content) || is_null($content)){
+                            ob_start();
+                            include(EM_BASE_DIR . 'includes/mail/event_submitted.html');
+                            $content = ob_get_clean();
+                        }
+                        em_add_editor('event_submitted_email', $content);
+                        ?>    
+                        <div class="emfield_error">
+
+                        </div>
+                    </div>
+                    <div class="emnote emeditor GSnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Event Submitted Email is sent to the admin when a user has submitted an event from the frontend.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div>
+                
+                <div class="emrow">
+                    <div class="emfield emeditor"><?php _e('Event Approved Email', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput emeditor">
+                        <?php
+                        $content = em_global_settings('event_approved_email');
+                        if(empty($content) || is_null($content)){
+                            ob_start();
+                            include(EM_BASE_DIR . 'includes/mail/event_approved.html');
+                            $content = ob_get_clean();
+                        }
+                        em_add_editor('event_approved_email', $content);
+                        ?>    
+                        <div class="emfield_error">
+
+                        </div>
+                    </div>
+                    <div class="emnote emeditor GSnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('Event Approved Email is sent to the user that submitted the event when the event is approved by the admin and published on the frontend.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div>
 
             </div>
 
@@ -595,9 +657,45 @@
                 </div>
             </div>
             
+            <div ng-show="showUserEventSubmit">
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Thank You Message', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <input type="text" name="ues_confirm_message" ng-model="data.options.ues_confirm_message">
+                        <div class="emfield_error">
+                        </div>
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('This message will display to the user after event has been submitted.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div>
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Login Message', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <input type="text" name="ues_login_message" ng-model="data.options.ues_login_message">
+                        <div class="emfield_error">
+                        </div>
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('This message will display to the user if he/she is not logged in to submit event.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div>
+                <div class="emrow">
+                    <div class="emfield"><?php _e('Status', 'eventprime-event-calendar-management'); ?></div>
+                    <div class="eminput">
+                        <select name="ues_default_status" ng-model="data.options.ues_default_status" ng-options="key as label for (key,label) in data.options.status_list"></select>
+                    </div>                        
+                    <div class="emfield_error">
+                    </div>
+                    <div class="emnote"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <?php _e('This will be the status of the event once it is submitted from the frontend. Setting this to "Active" will publish the event on frontend as soon as it is submitted.', 'eventprime-event-calendar-management'); ?>
+                    </div>
+                </div> 
+            </div>
+            
             <?php do_action('event_magic_gs_popup'); ?>
 
-            <div class="dbfl kf-buttonarea" ng-show="showNotification || showExternalIntegration || showPageIntegration || showPageGSettings || showCustomCSS">
+            <div class="dbfl kf-buttonarea" ng-show="showNotification || showExternalIntegration || showPageIntegration || showPageGSettings || showCustomCSS || showUserEventSubmit">
                 <div class="em_cancel"><a class="kf-cancel" href="javascript:void(0)" ng-click="showSettingOptions()"><?php _e('Go to Settings Area', 'eventprime-event-calendar-management'); ?></a></div>
                 <button type="submit" class="btn btn-primary" ng-disabled="postForm.$invalid"><?php _e('Save', 'eventprime-event-calendar-management'); ?></button>
             </div>

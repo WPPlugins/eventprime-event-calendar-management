@@ -40,7 +40,11 @@ class EventM_Service {
         // Loading Currency symbol
         $global_settings = new EventM_Global_Settings_Model();
         $response->post['currency'] = em_currency_symbol();
-        $response->post['status_list'] = em_array_to_options(array("publish" => "Active", "expired" => "Unpublished"));
+        $response->post['status_list'] = em_array_to_options(array(
+            "publish" => __('Active','eventprime-event-calendar-management'),
+            "expired" => __('Unpublished','eventprime-event-calendar-management'),
+            "draft" => __('Draft','eventprime-event-calendar-management')
+        ));
         $response->post['performers'] = $this->get_performers_dropdown();
         $response->post['event_types'] = $this->get_types_dropdown();
         $response->post['ticket_templates'] = $this->get_ticket_dropdown();
@@ -48,6 +52,41 @@ class EventM_Service {
         
         $response = apply_filters('eventprime_load_post_response', $response);
                 
+        return $response;
+    }
+    
+    public function load_frontend_event_submit_page() {
+        $global_settings = new EventM_Global_Settings_Model();
+        $response = array();
+        $response['date_format'] = "mm/dd/yy";
+        $response['currency'] = em_currency_symbol();
+        $response['venues'] = $this->get_venues_dropdown();
+        foreach($response['venues'] as $id => $venue){
+            if(is_string($venue->id)){
+                unset($response['venues'][$id]);
+            }
+        }
+        $response['performers'] = $this->get_performers_dropdown();
+        foreach($response['performers'] as $id => $performer){
+            if(is_string($performer->id)){
+                unset($response['performers'][$id]);
+            }
+        }
+        $response['event_types'] = $this->get_types_dropdown();
+        foreach($response['event_types'] as $id => $type){
+            if(is_string($type->id)){
+                unset($response['event_types'][$id]);
+            }
+        }
+        $response['enable_booking'] = 0;
+        $response['ticket_price'] = 0.00;
+        $response['all_day'] = 0;
+        $response['user_submitted'] = 1;
+        $response['user'] = get_current_user_id();
+        $response['rm_forms'] = $this->get_rm_forms();
+        
+        $response = apply_filters('eventprime_frontend_event_submit_response', $response);
+
         return $response;
     }
 
@@ -76,7 +115,7 @@ class EventM_Service {
         $response->hideExpired = $gs_model->hide_expired_from_admin;
         $post_status = 'any';		
         if ($gs_model->hide_expired_from_admin == 1) {		
-            $post_status = 'publish';		
+            $post_status = array('publish','draft');		
         }
         
         $args = array(		
@@ -137,6 +176,11 @@ class EventM_Service {
         }
         $types = $type_service->get_types();
         $event_types = array();
+        $status_list = em_array_to_options(array(
+            "publish" => __('Active','eventprime-event-calendar-management'),
+            "expired" => __('Unpublished','eventprime-event-calendar-management'),
+            "draft" => __('Draft','eventprime-event-calendar-management')
+        ));
         $colors= array();
         if(!empty($types)){
             // Insert default value 
@@ -154,6 +198,7 @@ class EventM_Service {
         }
         $response->event_types=$event_types;
         $response->colors=$colors;
+        $response->status_list=$status_list;
         
         return $response;
     }
@@ -176,6 +221,7 @@ class EventM_Service {
             $event['venue']= $ev->venue;
             $event['event_type']= $ev->event_type;
             $event['all_day']= $ev->all_day;
+            $event['status']= $ev->status;
             $event['popup']= $this->admin_event_hover_popup($ev);
             if (!empty($ev->event_type)) {
                 $type_model = $type_service->load_model_from_db($ev->event_type);
@@ -197,6 +243,11 @@ class EventM_Service {
         }
         $types = $type_service->get_types();
         $event_types = array();
+        $status_list = em_array_to_options(array(
+            "publish" => __('Active','eventprime-event-calendar-management'),
+            "expired" => __('Unpublished','eventprime-event-calendar-management'),
+            "draft" => __('Draft','eventprime-event-calendar-management')
+        ));
         $colors= array();
         if(!empty($types)){
             // Insert default value 
@@ -213,6 +264,7 @@ class EventM_Service {
             }
         }
         $data['event_types']=$event_types;
+        $data['status_list']=$status_list;
         $data['colors']=$colors;
         wp_send_json_success($data);
     }
@@ -428,6 +480,47 @@ class EventM_Service {
         return $event_id;
     }
     
+    public function save_user_submitted_event(){
+        // Loading model
+        $event = new EventM_Event_Model(0);
+        $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
+        $gs = $setting_service->load_model_from_db();
+        
+        $event->name = sanitize_text_field(event_m_get_param('name'));
+        $event->description = wp_kses_post(stripslashes(event_m_get_param('description')));
+        
+        $event->event_type = absint(event_m_get_param('event_type'));
+        
+        // Event Dates
+        $start_date = sanitize_text_field(event_m_get_param('start_date'));
+        $event->start_date = !empty($start_date) ? em_timestamp($start_date) : '';
+        $end_date = sanitize_text_field(event_m_get_param('end_date'));
+        $event->end_date = !empty($end_date) ? em_timestamp($end_date) : '';
+        $start_booking_date = sanitize_text_field(event_m_get_param('start_booking_date'));
+        $event->start_booking_date = !empty($start_booking_date) ? em_timestamp($start_booking_date) : $event->start_date;
+        $last_booking_date = sanitize_text_field(event_m_get_param('last_booking_date'));
+        $event->last_booking_date = !empty($last_booking_date) ? em_timestamp($last_booking_date) : $event->end_date;
+        
+        $event->enable_booking = absint(event_m_get_param('enable_booking'));
+        //$event->rm_form = absint(event_m_get_param('rm_form'));
+        $event->all_day = absint(event_m_get_param('all_day'));
+        //$event->audience_notice = wp_kses_post(stripslashes(event_m_get_param('audience_notice')));
+        $event->status = $gs->ues_default_status;
+        $event->ticket_price = (float) event_m_get_param('ticket_price');
+        //$event->custom_link_enabled= absint(event_m_get_param('custom_link_enabled'));
+        //$event->custom_link= event_m_get_param('custom_link');
+        $event->user_submitted = absint(event_m_get_param('user_submitted'));
+        
+        $event->performer = event_m_get_param('performer');
+        if(!empty($event->performer)){
+            $event->enable_performer = 1;
+        }
+        $event->venue = absint(event_m_get_param('venue'));
+        
+        $event_id = $this->dao->save($event);
+        return $event_id;
+    }
+    
     public function save_popup_event($event){
         $old_event= clone $event;
         $event->all_day=absint(event_m_get_param('all_day'));
@@ -474,6 +567,7 @@ class EventM_Service {
         $event->performer= event_m_get_param('performer');     
         $event->name= sanitize_text_field(strip_tags(event_m_get_param('title')));
         $event->enable_performer= absint(event_m_get_param('performer'));
+        $event->status= event_m_get_param('status');
         $event = apply_filters('ep_before_saving_popup_event',$event);
         $event_id = $this->dao->save($event);
         do_action('ep_popup_event_saved',$old_event,$event_id);
@@ -1109,6 +1203,8 @@ class EventM_Service {
         $model->ticket_price= (float) $model->ticket_price;
         $model->all_day= absint($model->all_day);
         $model->custom_link_enabled= absint($model->custom_link_enabled);
+        $model->user_submitted= absint($model->user_submitted);
+        $model->user= absint($model->user);
         // Checking for Seating extension for ticket prices
         $em= event_magic_instance(); 
         if(!in_array('seating',$em->extensions) || empty($model->en_ticket)){
@@ -1155,7 +1251,11 @@ class EventM_Service {
         $event->cover_image_url= $this->get_event_cover_image($id);
         $event->images = $this->get_event_images($response->post['gallery_image_ids']);
         $event->rm_forms = $this->get_rm_forms();
-        $event->status_list = em_array_to_options(array("publish" =>__('Active','eventprime-event-calendar-management'), "expired" => __('Unpublished','eventprime-event-calendar-management')));
+        $event->status_list = em_array_to_options(array(
+            "publish" =>__('Active','eventprime-event-calendar-management'),
+            "expired" => __('Unpublished','eventprime-event-calendar-management'),
+            "draft" =>__('Draft','eventprime-event-calendar-management')
+        ));
         return $event;
     }
 
@@ -1181,6 +1281,7 @@ class EventM_Service {
             return $events;
         
         $posts = apply_filters('ep_filter_front_events',$posts,$params);
+        $posts = array_filter($posts, function($post){ return $post->post_status !== 'draft'; });
         foreach ($posts as $post) {
             $event = $this->load_model_from_db($post->ID);
             $time_str = '';

@@ -209,6 +209,13 @@
                             </div>
                         </div>
                         
+                        <div class="emrow">
+                            <div class="emlabel"><?php _e('Status','eventprime-event-calendar-management'); ?></div>
+                            <div class="eminput">
+                                <select name="status" ie-select-fix="calendarNewEventPopup.status_list" ng-model="calendarNewEventPopup.status" ng-options="status_list.key as status_list.label for status_list in calendarNewEventPopup.status_list"></select>
+                            </div>
+                        </div>
+                        
                         <div class="form_errors">
                             <ul>
                                 <li class="emfield_error" ng-repeat="error in  formErrors">
@@ -316,6 +323,13 @@
                 <div class="epinputicon ep-add-location"><i class="material-icons">style</i></div>
                 <div class="eminput">
                     <select name="event_type" ie-select-fix="calendarNewEventPopup.event_types" ng-model="calendarNewEventPopup.event_type" ng-options="event_type.id as event_type.name for event_type in calendarNewEventPopup.event_types"></select>
+                </div>
+            </div>
+            
+            <div class="emrow">
+                <div class="epinputicon ep-add-location"><i class="material-icons">new_releases</i></div>
+                <div class="eminput">
+                    <select name="status" ie-select-fix="calendarNewEventPopup.status_list" ng-model="calendarNewEventPopup.status" ng-options="status_list.key as status_list.label for status_list in calendarNewEventPopup.status_list"></select>
                 </div>
             </div>
             

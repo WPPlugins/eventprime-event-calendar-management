@@ -1,7 +1,15 @@
 <?php
     $events = $event_service->get_events_for_calendar_view($atts);
     $week_start = absint(get_option('start_of_week'));
-    $js_data = array('events'=>$events,'view'=>$view,'settings'=>$global_settings,'week_start'=>$week_start);
+    $locale = get_locale();
+    $locale = (empty($locale) || is_null($locale)) ? 'en' : $locale;
+    $js_data = array(
+        'events'=>$events,
+        'view'=>$view,
+        'settings'=>$global_settings,
+        'week_start'=>$week_start,
+        'locale'=>$locale
+    );
     wp_localize_script('em-calendar-util','em_calendar_data',$js_data);
     wp_enqueue_script('em-calendar-util');
     wp_enqueue_style('em-full-calendar-css');

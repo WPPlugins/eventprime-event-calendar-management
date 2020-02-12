@@ -75,6 +75,10 @@ class EventM_AJAX {
             'event_tour_completed' => false,
             'load_admin_events'=> false,
             'deactivation_feedback'=> false,
+            'frontend_event_submit_form_strings' => true,
+            'submit_frontend_event' => true,
+            'event_submitted_mail' => true,
+            'event_approved_mail' => false
         );
         foreach ($ajax_events as $ajax_event => $nopriv) {
             add_action('wp_ajax_em_' . $ajax_event, array($this, $ajax_event));
@@ -358,6 +362,7 @@ class EventM_AJAX {
         $this->check_permission();
         $id = absint(event_m_get_param('id'));
         $event= $this->services['event']->load_model_from_db($id);
+        $old_status= $event->status;
         $errors= array();
         // Data validation
         $name= event_m_get_param('title');
@@ -378,6 +383,7 @@ class EventM_AJAX {
         
         $event_id = $this->services['event']->save_popup_event($event);
         $event= $this->services['event']->load_model_from_db($event_id);
+        $new_status= $event->status;
         $cal_event= array();
         $cal_event['id']= $event->id;
         $cal_event['title']= $event->name;
@@ -391,15 +397,30 @@ class EventM_AJAX {
         $cal_event['performer']= $event->performer;
         $cal_event['venue']= $event->venue;
         $cal_event['event_type']= $event->event_type;
+        $cal_event['status']= $event->status;
         $cal_event['popup']= $this->services['event']->admin_event_hover_popup($event);
         $cal_event= apply_filters('ep_admin_calendar_event',$cal_event,$event);
         $redirect = admin_url('admin.php?page=em_dashboard&post_id='.$event->id);
-        $em = event_magic_instance(); 
-        if(in_array('recurring_events',$em->extensions) && !empty(em_get_child_events($event->id))) {
-            wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect,'reload'=>true));
+        $em = event_magic_instance();
+        
+        $response = array(
+            'event'=>$cal_event,
+            'redirect'=>$redirect
+        );
+        
+        if($old_status == 'draft' && $new_status == 'publish' && $event->user_submitted == 1) {
+            $response['status_changed'] = true;
         } else {
-            wp_send_json_success(array('event'=>$cal_event,'redirect'=>$redirect,'reload'=>false));
+            $response['status_changed'] = false;
         }
+        
+        if(in_array('recurring_events',$em->extensions) && !empty(em_get_child_events($event->id))) {
+            $response['reload'] = true;
+        } else {
+            $response['reload'] = false;
+        }
+        
+        wp_send_json_success($response);
     }
     
     function delete_posts() {
@@ -1009,6 +1030,18 @@ class EventM_AJAX {
         $booking_id = event_m_get_param('post_id');
         EventM_Notification_Service::booking_pending($booking_id);
     }
+    
+    public function event_submitted_mail() {
+        $event_id = absint(event_m_get_param('post_id'));
+        EventM_Notification_Service::event_submitted($event_id);
+        wp_send_json_success();
+    }
+    
+    public function event_approved_mail() {
+        $event_id = absint(event_m_get_param('id'));
+        EventM_Notification_Service::event_approved($event_id);
+        wp_send_json_success();
+    }
 
     public function load_event_for_booking() {
         if (!is_user_logged_in())
@@ -1085,6 +1118,64 @@ class EventM_AJAX {
                 wp_send_json_error();
         }
     }
+    
+    public function frontend_event_submit_form_strings() {
+        $response = $this->services['event']->load_frontend_event_submit_page();
+        wp_send_json_success(array('settings'=>$response));
+    }
+    
+    public function submit_frontend_event() {
+        $errors = array();
+        
+        // Event name validation
+        $event_name = sanitize_text_field(event_m_get_param('name'));
+        if (empty($event_name)) {
+            $errors[]= __('Event Name cannot be empty.','eventprime-event-calendar-management');
+        }
+            
+        // Dates validation
+        $start_date = em_timestamp(event_m_get_param('start_date'));
+        $end_date = em_timestamp(event_m_get_param('end_date'));
+        if ($start_date > $end_date) {
+            $errors[]= __('Event Start Date should be prior to the End Date.','eventprime-event-calendar-management');
+        }
+        
+        $enable_booking = absint(event_m_get_param('enable_booking'));
+        if (!empty($enable_booking)){
+            $start_booking_date =  em_timestamp(event_m_get_param('start_booking_date'));
+            $last_booking_date = em_timestamp(event_m_get_param('last_booking_date'));
+            if (!empty($start_booking_date) && !empty($last_booking_date)) {
+                if ($last_booking_date > $end_date) {
+                    $errors[]=__('Last Booking Date can not be greater than Event End Date.','eventprime-event-calendar-management');
+                }
+                if ($start_booking_date > $last_booking_date) {
+                    $errors[]=__('Start Booking Date should be earlier than the Last Booking Date.','eventprime-event-calendar-management');
+                }
+                if ($start_booking_date > $start_date) {
+                    $errors[]=__('Start Booking Date must be earlier than the Event Start Date.','eventprime-event-calendar-management');
+                }
+                if ($start_booking_date == $last_booking_date) {
+                    $errors[]=__('Start Booking Date must be earlier than the Last Booking Date.','eventprime-event-calendar-management');
+                }
+            } else {
+                $errors[]=__('Start Booking Date and Last Booking Date cannot be empty','eventprime-event-calendar-management');
+            }
+        }
+        /*
+        if (absint(event_m_get_param('custom_link_enabled')) == 1){
+            if(!preg_match('/^(http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/',event_m_get_param('custom_link'))){
+                $errors[]=__('Incorrect custom link. Please update custom link to a correct URL format.','eventprime-event-calendar-management');
+            }
+        }
+        */
+        if(!empty($errors)){
+            wp_send_json_error(array('errors'=>$errors));
+        }
+        
+        $response = $this->services['event']->save_user_submitted_event();
+        wp_send_json_success(array('post_id'=>$response));
+    }
+
     
     private function check_permission(){
         if(!em_is_user_admin()){

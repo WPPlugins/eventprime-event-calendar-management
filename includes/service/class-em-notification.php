@@ -261,10 +261,61 @@ class EventM_Notification_Service {
         return false;
     }
     
+    public static function event_submitted($event_id)
+    {  
+        $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
+        $event_service = EventM_Factory::get_service('EventM_Service');
+        $gs = $setting_service->load_model_from_db();
+        
+        if(empty($gs->event_submitted_email) || is_null($gs->event_submitted_email)) {
+            ob_start();
+            include(EM_BASE_DIR . 'includes/mail/event_submitted.html');
+            $gs->event_submitted_email = ob_get_clean();
+        }
+        
+        self::configure_mail();
+        $mail_body = $gs->event_submitted_email;
+        $mail_body = str_replace("@UserEmail",wp_get_current_user()->user_email,$mail_body);
+        $mail_body = str_replace("@EventName",get_the_title($event_id),$mail_body);
+        $mail_body = str_replace("@EventStartDate",em_showDateTime(em_get_post_meta($event_id,'start_date',true),true),$mail_body);
+        $mail_body = str_replace("@EventEndDate",em_showDateTime(em_get_post_meta($event_id,'end_date',true),true),$mail_body);
+       
+        /* Send Mail to Admin */    
+        $to = get_option('admin_email');
+        $subject = __('New Event Submitted','eventprime-event-calendar-management');
+        wp_mail($to, $subject, $mail_body);
+    }
+    
+    public static function event_approved($event_id)
+    {  
+        $setting_service = EventM_Factory::get_service('EventM_Setting_Service');
+        $event_service = EventM_Factory::get_service('EventM_Service');
+        $gs = $setting_service->load_model_from_db();
+        $event = $event_service->load_model_from_db($event_id);
+        
+        if(empty($gs->event_approved_email) || is_null($gs->event_approved_email)) {
+            ob_start();
+            include(EM_BASE_DIR . 'includes/mail/event_approved.html');
+            $gs->event_submitted_email = ob_get_clean();
+        }
+        
+        self::configure_mail();
+        $mail_body = $gs->event_approved_email;
+        $mail_body = str_replace("@UserName",get_the_author_meta('display_name',$event->user),$mail_body);
+        $mail_body = str_replace("@EventName",$event->name,$mail_body);
+        $mail_body = str_replace("@SiteURL",site_url(),$mail_body);
+        $mail_body = str_replace("@EventLink",add_query_arg(array('event'=>$event->id),get_permalink($gs->events_page)),$mail_body);
+
+        /* Send Mail to Event Author */
+        $to = get_the_author_meta('user_email',$event->user);
+        $subject = __('Event Published','eventprime-event-calendar-management');
+        wp_mail($to, $subject, $mail_body);
+    }
+    
     private static function configure_mail()
     {  
         add_filter('wp_mail_content_type', 'em_set_mail_content_type_html');
-        add_filter( 'wp_mail_from', 'em_set_mail_from' );
-        add_filter( 'wp_mail_from_name', 'em_set_mail_from_name' );
+        add_filter('wp_mail_from', 'em_set_mail_from');
+        add_filter('wp_mail_from_name', 'em_set_mail_from_name');
     }  
 }

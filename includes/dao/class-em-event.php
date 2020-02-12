@@ -263,6 +263,7 @@ class EventM_Event_DAO extends EventM_Post_Dao
         $event->slug=$post->post_name;
         $event->description=$post->post_content;
         $event->status=$post->post_status;
+        $event->user=$post->post_author;
         
         $event = apply_filters('eventprime_load_into_event_model', $event, $post);
         return $event;

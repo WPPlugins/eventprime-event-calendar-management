@@ -3,6 +3,7 @@
     $the_query = $event_service->get_events_the_query();
     $posts= $the_query->posts;
     $posts = apply_filters('ep_filter_front_events',$posts,$atts);
+    $posts = array_filter($posts, function($post){ return $post->post_status !== 'draft'; });
     $service= EventM_Factory::get_service('EventM_Service');
 ?>  
 <div class="emagic">

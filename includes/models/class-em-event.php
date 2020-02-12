@@ -44,6 +44,8 @@ class EventM_Event_Model extends EventM_Array_Model
     public $all_day=0;
     public $custom_link_enabled=0;
     public $custom_link="";
+    public $user_submitted=0;
+    public $user;
     
     public function __construct(){
         $dynamic_properties = apply_filters('ep_event_model_fields',array());

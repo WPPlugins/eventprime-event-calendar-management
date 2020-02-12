@@ -11,7 +11,8 @@ if (!class_exists('EM_Shortcodes')) {
         private static $instance = null;
         public $codes = array('em_events' => 'load_events', 'em_performers' => 'load_performers', 'em_event_types' => 'load_event_types',
             'em_sites' => 'load_venues', 'em_booking' => "load_booking", 'em_profile' => "load_profile", 'em_event' => 'load_single_event',
-            'em_event_type' => 'load_single_event_type', 'em_performer' => 'load_single_performer', 'em_event_site' => 'load_single_venue');
+            'em_event_type' => 'load_single_event_type', 'em_performer' => 'load_single_performer', 'em_event_site' => 'load_single_venue',
+            'em_event_submit_form' => 'load_event_submit_form');
 
         public static function get_instance() {
             if (self::$instance === null) {
@@ -160,6 +161,12 @@ if (!class_exists('EM_Shortcodes')) {
             } else {
                 include('templates/event_types.php');
             }
+            return ob_get_clean();
+        }
+        
+        public function load_event_submit_form($atts) {
+            ob_start();
+            include('templates/event_submit_form.php');
             return ob_get_clean();
         }
         

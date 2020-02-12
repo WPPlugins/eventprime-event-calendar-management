@@ -73,7 +73,7 @@ function em_get_time($datetime) {
 }
 
 function em_showDateTime($datetime, $time = true, $format = null) {
-    if (empty($format))
+    if (empty($format) || is_null($format))
         $format = get_option('date_format');
 
     if (empty($datetime))

@@ -15,6 +15,7 @@ jQuery(document).ready(function () {
             center: 'prev,title,next',
             right: ''
         },
+        locale: em_calendar_data.locale,
         defaultView: default_view,
         nextDayThreshold: '00:00:00',
         timeFormat: em_calendar_data.settings.time_format,

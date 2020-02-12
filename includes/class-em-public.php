@@ -28,10 +28,13 @@ class EventM_Public {
         wp_localize_script('em-angular-module', 'em_ajax_object', array('ajax_url' => admin_url('admin-ajax.php')));
         wp_register_script('em-booking-controller', plugin_dir_url(__DIR__) . 'includes/templates/js/em-booking-controller.js', array('em-angular-module'));
         wp_register_script('em-user-register-controller', plugin_dir_url(__DIR__) . 'includes/templates/js/em-register-controller.js', array('em-angular-module'));
+        wp_register_script('em-timepicker', EM_BASE_URL . 'includes/admin/template/js/timepicker-addon.js', array('jquery-ui-datepicker','jquery-ui-slider'));
+        wp_register_script('em-event-submit-controller', plugin_dir_url(__DIR__) . 'includes/templates/js/em-event-submit-controller.js', array('em-angular-module','em-timepicker'));
         wp_register_script('em-public', plugin_dir_url(__DIR__) . 'includes/templates/js/em-public.js', array('jquery', 'jquery-ui-datepicker'));
         wp_register_script('moment', EM_BASE_URL . 'includes/templates/js/moment.min.js');
         wp_register_script('em-full-calendar', EM_BASE_URL . 'includes/templates/js/calendar-3.9.0.js', array('jquery', 'moment'));
-        wp_register_script('em-calendar-util', EM_BASE_URL . 'includes/templates/js/em-calendar-util.js', array('em-full-calendar', 'em-public'));
+        wp_register_script('em-full-calendar-locales', EM_BASE_URL . 'includes/templates/js/calendar-locales-3.9.0.js', array('em-full-calendar'));
+        wp_register_script('em-calendar-util', EM_BASE_URL . 'includes/templates/js/em-calendar-util.js', array('em-full-calendar', 'em-public', 'em-full-calendar-locales'));
         wp_register_script("jquery-colorbox", plugin_dir_url(__DIR__) . 'includes/templates/js/jquery.colorbox.js', array('jquery'));
         wp_register_script('font-awesome', plugin_dir_url(__DIR__) . 'includes/js/font_awesome.js', false);
         wp_register_script('em-google-map', plugin_dir_url(__DIR__) . 'includes/js/em-map.js', false);

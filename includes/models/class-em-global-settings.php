@@ -15,6 +15,8 @@ class EventM_Global_Settings_Model extends EventM_Array_Model
     public $booking_cancelation_email;
     public $booking_refund_email;
     public $reset_password_mail;
+    public $event_submitted_email;
+    public $event_approved_email;
     public $social_sharing;
     public $gcal_sharing;
     public $hide_past_events;
@@ -23,6 +25,7 @@ class EventM_Global_Settings_Model extends EventM_Array_Model
     public $events_page;
     public $booking_page;
     public $profile_page;
+    public $event_submit_form;
     public $currency = 'USD';
     public $hide_expired_from_admin = 0;
     public $event_types;
@@ -37,4 +40,7 @@ class EventM_Global_Settings_Model extends EventM_Array_Model
     public $hide_old_bookings;
     public $custom_css='';
     public $time_format='h:mmt';
+    public $ues_confirm_message='';
+    public $ues_login_message='';
+    public $ues_default_status='draft';
 }
